@@ -5,6 +5,8 @@ import { SortingParams } from '../../common/sorting.params'
 import { toSnakeCase } from '../../utils/helperFuns'
 import { IComictype } from './comictype.interface'
 import { BaseController } from '../../core/controllers/base.controller'
+import { WhereCondition } from '../../core/ports/RepositoryOptions'
+import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
 
 export class ComictypeController extends BaseController<
   IComictype,
@@ -13,6 +15,26 @@ export class ComictypeController extends BaseController<
   constructor(comictypeService: ComictypeService) {
     super(comictypeService)
   }
+
+  findAllForManagement = catchAsync(async (req, res, next) => {
+    const filters: WhereCondition<IComictype> = res.locals.filterQueries
+    const pagination: PaginationParams = res.locals.pagination
+    const sorting: SortingParams<IComictype> = res.locals.sorting
+
+    const [comictypes, total] = await this.service.findAllWithMangaCount(
+      filters,
+      pagination,
+      sorting
+    )
+
+    new OkResponseWithMetadata(
+      res,
+      comictypes,
+      pagination.offset,
+      pagination.limit,
+      total
+    ).send()
+  })
 
   findComictypeAndManga = catchAsync(async (req, res, next) => {
     const { id } = req.params
