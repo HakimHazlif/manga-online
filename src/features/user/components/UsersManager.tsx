@@ -9,16 +9,16 @@ import { user as currentUser } from '@/store/slices/user.slice';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { LuUsers } from 'react-icons/lu';
+import { useUserMutations } from '../hooks/useUserMutations';
+import { ManagedUser } from '../types/userManagement';
+import { getModerationRights } from '../utils/userProtection';
 import UserDeleteDialog from './UserDeleteDialog';
 import UserRow from './UserRow';
-import UsersFilters from './UsersFilters';
-
-import { ManagedUser } from '../types/userManagement';
-import { useUserMutations } from '../hooks/useUserMutations';
-import { UserStatus } from '../enums/user.enum';
-import { useManagedUsers } from '../hooks/userManagedUsers';
-import { isModeratable } from '../utils/userProtection';
 import UserStatusDialog from './UserStatusDialog';
+import UsersFilters from './UsersFilters';
+import { useManagedUsers } from '../hooks/useManagedUsers';
+import { UserStatus } from '../enums/user.enum';
+
 type DialogState =
   | { type: 'status'; user: ManagedUser }
   | { type: 'delete'; user: ManagedUser }
@@ -50,10 +50,6 @@ const UsersManager = () => {
   const users = data?.data ?? [];
   const totalPages = data?.pagination.pages ?? 0;
 
-  // Changing a status and deleting are two separate rights.
-  const canChangeStatus = permissions.has('edit_users');
-  const canDelete = permissions.has('delete_users');
-
   const closeDialog = () => setDialog(null);
 
   // A new filter shows its first page.
@@ -62,7 +58,9 @@ const UsersManager = () => {
 
     const params = new URLSearchParams(searchParams.toString());
     params.delete('page');
-    router.replace(`${pathname}?${params.toString()}`);
+    const query = params.toString();
+
+    router.replace(query ? `${pathname}?${query}` : pathname);
   };
 
   return (
@@ -115,15 +113,19 @@ const UsersManager = () => {
               </thead>
               <tbody>
                 {users.map((user) => {
-                  const actionable = isModeratable(user, currentUserId);
+                  // Changing a status and deleting are two separate rights.
+                  const rights = getModerationRights(
+                    user,
+                    currentUserId,
+                    permissions,
+                  );
 
                   return (
                     <UserRow
                       key={user.id}
                       user={user}
                       isSelf={user.id === currentUserId}
-                      canChangeStatus={canChangeStatus && actionable}
-                      canDelete={canDelete && actionable}
+                      {...rights}
                       onChangeStatus={() => setDialog({ type: 'status', user })}
                       onDelete={() => setDialog({ type: 'delete', user })}
                     />
