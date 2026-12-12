@@ -5,9 +5,9 @@ import SolidButton from '@/components/ui/buttons/SolidButton';
 import Spinner from '@/components/ui/loading/Spinner';
 import { useId, useState } from 'react';
 import {
+  UserStatus,
   USER_STATUS_HINTS,
   USER_STATUS_LABELS,
-  UserStatus,
 } from '../enums/user.enum';
 import { ManagedUser } from '../types/userManagement';
 
@@ -37,7 +37,8 @@ const UserStatusDialog = ({
           aria-labelledby={titleId}
           onSubmit={(e) => {
             e.preventDefault();
-            if (!unchanged) onSave(status);
+            // a request already in flight is never doubled
+            if (!unchanged && !isSaving) onSave(status);
           }}
           onKeyDown={(e) => e.key === 'Escape' && onClose()}
           className="flex flex-col gap-5"
@@ -58,6 +59,8 @@ const UserStatusDialog = ({
                   name="status"
                   value={value}
                   checked={status === value}
+                  // focus enters the dialog, so Escape works from the first key
+                  autoFocus={value === user.status}
                   onChange={() => setStatus(value)}
                   className="mt-1 accent-primary-500"
                 />
