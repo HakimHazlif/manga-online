@@ -1,15 +1,12 @@
 import Avatar from '@/components/ui/images/Avatar';
-import { LOCALE } from '@/lib/number.helpers';
 import { LuShieldCheck, LuTrash2, LuUserCog } from 'react-icons/lu';
 import { ManagedUser } from '../types/userManagement';
+import { formatUserDate } from '../utils/formatUserDate';
 import { isAdminUser } from '../utils/userProtection';
 import UserStatusBadge from './UserStatusBadge';
 
 const ACTION_BUTTON =
   'flex size-10 cursor-pointer items-center justify-center rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-primary-400';
-
-const formatDate = (value: string) =>
-  new Date(value).toLocaleDateString(LOCALE, { dateStyle: 'medium' });
 
 type UserRowProps = {
   user: ManagedUser;
@@ -29,6 +26,9 @@ const UserRow = ({
   onDelete,
 }: UserRowProps) => {
   const admin = isAdminUser(user);
+  // Last line of defence: whatever the parent grants, an ADMIN row and the
+  // signed-in user's own row never offer a moderation action.
+  const protectedRow = admin || isSelf;
 
   return (
     <tr className="border-t border-color-6/20 hover:bg-surface-hover">
@@ -65,15 +65,15 @@ const UserRow = ({
         )}
       </td>
       <td className="p-2 text-sm text-color-3">
-        <bdi>{formatDate(user.createdAt)}</bdi>
+        <bdi>{formatUserDate(user.createdAt)}</bdi>
       </td>
       <td className="p-2 text-sm text-color-3">
-        <bdi>{formatDate(user.lastLogin)}</bdi>
+        <bdi>{formatUserDate(user.lastLogin)}</bdi>
       </td>
       <td className="p-2">
         <div className="flex items-center justify-end gap-1">
           {admin && <span className="text-xs text-color-4">حساب محمي</span>}
-          {canChangeStatus && (
+          {canChangeStatus && !protectedRow && (
             <button
               type="button"
               onClick={onChangeStatus}
@@ -83,7 +83,7 @@ const UserRow = ({
               <LuUserCog size={18} aria-hidden="true" />
             </button>
           )}
-          {canDelete && (
+          {canDelete && !protectedRow && (
             <button
               type="button"
               onClick={onDelete}
