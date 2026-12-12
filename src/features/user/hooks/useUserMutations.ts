@@ -1,9 +1,9 @@
 import { DASHBOARD_QUERY_KEY } from '@/features/dashboard/utils/queryKeys';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
-import { UserApiService } from '../services/user.api.service';
-import { MANAGED_USERS_QUERY_KEY } from './userManagedUsers';
 import { UserStatus } from '../enums/user.enum';
+import { UserApiService } from '../services/user.api.service';
+import { MANAGED_USERS_QUERY_KEY } from './useManagedUsers';
 
 const toastError = (fallback: string) => (error: Error) =>
   toast.error(error.message || fallback);
