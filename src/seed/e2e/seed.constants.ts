@@ -118,7 +118,11 @@ export const PERMISSION_ACTIONS = [
   'add_post',
   'view_all_users',
   'edit_user',
-  'delete_user'
+  'delete_user',
+  'manage_comictypes',
+  'add_comictype',
+  'edit_comictype',
+  'delete_comictype'
 ] as const
 
 // ---------------------------------------------------------------- users
