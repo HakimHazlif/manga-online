@@ -35,7 +35,8 @@ const UserDeleteDialog = ({
           aria-labelledby={titleId}
           onSubmit={(e) => {
             e.preventDefault();
-            if (confirmed) onDelete();
+            // a request already in flight is never doubled
+            if (confirmed && !isDeleting) onDelete();
           }}
           onKeyDown={(e) => e.key === 'Escape' && onClose()}
           className="flex flex-col items-center gap-5"
@@ -65,6 +66,8 @@ const UserDeleteDialog = ({
               value={typed}
               onChange={(e) => setTyped(e.target.value)}
               autoComplete="off"
+              // focus enters the dialog, so Escape works from the first key
+              autoFocus
               dir="ltr"
               className="rounded-lg border border-color-6/40 bg-surface-2 px-3 py-2 text-color-1 focus-visible:outline-2 focus-visible:outline-primary-400"
             />
