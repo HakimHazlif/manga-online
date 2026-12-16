@@ -13,20 +13,21 @@ describe('PopularManga render test', () => {
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(
       'One Piece',
     );
-    expect(screen.getByRole('heading', { level: 3 })).toHaveTextContent(
-      'ون بيس',
-    );
+    expect(screen.getByText('ون بيس')).toBeInTheDocument();
     const listItems = screen.getAllByRole('listitem');
     expect(listItems).toHaveLength(2);
     listItems.forEach((item, i) => {
-      expect(item).toHaveTextContent(mangaListTest[0].categories[i].name);
+      expect(item).toHaveTextContent(
+        mangaListTest[0].categories?.[i]?.name || '',
+      );
     });
 
     const dotButtons = screen.queryAllByTestId('dot-button');
     expect(dotButtons).toHaveLength(mangaListTest.length);
-    expect(dotButtons[0]).toHaveClass('bg-slate-700 dark:bg-slate-200 w-5');
+    expect(dotButtons[0]).toHaveClass('bg-primary-400 w-5');
     const arrowButtons = screen.getAllByTestId('arrow-button');
-    expect(arrowButtons).toHaveLength(2);
+    // One pair for small screens and one for larger screens
+    expect(arrowButtons).toHaveLength(4);
   });
 
   it('Should clicking on the next button render the second manga item', async () => {
@@ -45,16 +46,16 @@ describe('PopularManga render test', () => {
       expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(
         'Naruto',
       );
-      expect(screen.getByRole('heading', { level: 3 })).toHaveTextContent(
-        'ناروتو',
-      );
+      expect(screen.getByText('ناروتو')).toBeInTheDocument();
       const listItems = screen.getAllByRole('listitem');
       expect(listItems).toHaveLength(3);
       listItems.forEach((item, i) => {
-        expect(item).toHaveTextContent(mangaListTest[1].categories[i].name);
+        expect(item).toHaveTextContent(
+          mangaListTest[1].categories?.[i]?.name || '',
+        );
       });
 
-      expect(dotButtons[1]).toHaveClass('bg-slate-700 dark:bg-slate-200 w-5');
+      expect(dotButtons[1]).toHaveClass('bg-primary-400 w-5');
     });
   });
 
@@ -74,14 +75,17 @@ describe('PopularManga render test', () => {
       expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(
         'Bleach',
       );
-      expect(screen.getByRole('heading', { level: 3 })).toHaveTextContent('');
+      expect(screen.queryByText('ون بيس')).not.toBeInTheDocument();
+      expect(screen.queryByText('ناروتو')).not.toBeInTheDocument();
       const listItems = screen.getAllByRole('listitem');
       expect(listItems).toHaveLength(1);
       listItems.forEach((item, i) => {
-        expect(item).toHaveTextContent(mangaListTest[2].categories[i].name);
+        expect(item).toHaveTextContent(
+          mangaListTest[2].categories?.[i]?.name || '',
+        );
       });
 
-      expect(dotButtons[2]).toHaveClass('bg-slate-700 dark:bg-slate-200 w-5');
+      expect(dotButtons[2]).toHaveClass('bg-primary-400 w-5');
     });
   });
 
@@ -100,16 +104,16 @@ describe('PopularManga render test', () => {
       expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(
         'Naruto',
       );
-      expect(screen.getByRole('heading', { level: 3 })).toHaveTextContent(
-        'ناروتو',
-      );
+      expect(screen.getByText('ناروتو')).toBeInTheDocument();
       const listItems = screen.getAllByRole('listitem');
       expect(listItems).toHaveLength(3);
       listItems.forEach((item, i) => {
-        expect(item).toHaveTextContent(mangaListTest[1].categories[i].name);
+        expect(item).toHaveTextContent(
+          mangaListTest[1].categories?.[i]?.name || '',
+        );
       });
 
-      expect(dotButtons[1]).toHaveClass('bg-slate-700 dark:bg-slate-200 w-5');
+      expect(dotButtons[1]).toHaveClass('bg-primary-400 w-5');
     });
 
     fireEvent.click(dotButtons[0]);
@@ -122,16 +126,16 @@ describe('PopularManga render test', () => {
       expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(
         'One Piece',
       );
-      expect(screen.getByRole('heading', { level: 3 })).toHaveTextContent(
-        'ون بيس',
-      );
+      expect(screen.getByText('ون بيس')).toBeInTheDocument();
       const listItems = screen.getAllByRole('listitem');
       expect(listItems).toHaveLength(2);
       listItems.forEach((item, i) => {
-        expect(item).toHaveTextContent(mangaListTest[0].categories[i].name);
+        expect(item).toHaveTextContent(
+          mangaListTest[0].categories?.[i]?.name || '',
+        );
       });
 
-      expect(dotButtons[0]).toHaveClass('bg-slate-700 dark:bg-slate-200 w-5');
+      expect(dotButtons[0]).toHaveClass('bg-primary-400 w-5');
     });
 
     fireEvent.click(dotButtons[2]);
@@ -144,14 +148,17 @@ describe('PopularManga render test', () => {
       expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(
         'Bleach',
       );
-      expect(screen.getByRole('heading', { level: 3 })).toHaveTextContent('');
+      expect(screen.queryByText('ون بيس')).not.toBeInTheDocument();
+      expect(screen.queryByText('ناروتو')).not.toBeInTheDocument();
       const listItems = screen.getAllByRole('listitem');
       expect(listItems).toHaveLength(1);
       listItems.forEach((item, i) => {
-        expect(item).toHaveTextContent(mangaListTest[2].categories[i].name);
+        expect(item).toHaveTextContent(
+          mangaListTest[2].categories?.[i]?.name || '',
+        );
       });
 
-      expect(dotButtons[2]).toHaveClass('bg-slate-700 dark:bg-slate-200 w-5');
+      expect(dotButtons[2]).toHaveClass('bg-primary-400 w-5');
     });
   });
 });
