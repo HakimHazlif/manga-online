@@ -19,7 +19,7 @@ import { CreatePageDto } from '../page/dto/create-page.dto'
 export class CreateChapterDto {
   @Expose()
   @IsNotEmpty()
-  @Length(3, 250)
+  @Length(1, 250)
   @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/)
   slug: string
 
