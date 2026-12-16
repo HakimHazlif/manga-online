@@ -235,7 +235,7 @@ const CategoriesTab = ({
             <button
               type="button"
               onClick={addNew}
-              className="flex h-11 cursor-pointer items-center justify-center gap-1 rounded-md border border-primary-500 px-4 text-primary-500 hover:bg-primary-500/10 focus-visible:outline-2 focus-visible:outline-primary-400"
+              className="flex cursor-pointer items-center justify-center gap-1 rounded-md border border-primary-500 px-4 py-2.5 text-primary-500 hover:bg-primary-500/10 focus-visible:outline-2 focus-visible:outline-primary-400"
             >
               <LuPlus aria-hidden="true" />
               إضافة
