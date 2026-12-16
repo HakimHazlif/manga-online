@@ -69,7 +69,7 @@ const MangaPicker = ({ canAddToAnyManga }: MangaPickerProps) => {
     return (
       <div>
         <p className="block text-sm font-medium text-color-2">المانجا</p>
-        <div className="mt-1 flex items-center justify-between gap-2 rounded-md border border-color-5 px-3 py-2.5">
+        <div className="mt-1 flex items-center justify-between gap-2 rounded-md border border-color-5 px-3 py-1">
           <span className="truncate font-semibold">
             <bdi>{selected.name}</bdi>
           </span>
