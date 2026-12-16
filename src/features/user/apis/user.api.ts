@@ -25,7 +25,7 @@ export const USER_APIS = {
 
   // `edit_users`. The ADMIN role is refused by the server.
   updateStatus: {
-    url: (id: string) => `${USER_ROUTE}/${id}/status`,
+    url: (id: string) => `${USER_ROUTE}/${encodeURIComponent(id)}/status`,
     options: (status: UserStatus) => ({
       method: 'PATCH',
       credentials: 'include',
@@ -35,7 +35,7 @@ export const USER_APIS = {
 
   // `delete_users`: removes the row for good.
   deleteCompletely: {
-    url: (id: string) => `${USER_ROUTE}/${id}`,
+    url: (id: string) => `${USER_ROUTE}/${encodeURIComponent(id)}`,
     options: { method: 'DELETE', credentials: 'include' },
   } satisfies EndpointRequest<string>,
 };
