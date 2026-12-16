@@ -15,7 +15,7 @@ export const updateChapterSchema = yup.object({
     .string()
     .trim()
     .required('المعرّف (slug) مطلوب')
-    .min(3, 'المعرّف يجب أن لا يقل عن 3 أحرف')
+    .min(1, 'المعرّف يجب أن لا يقل عن حرف واحد')
     .max(250, 'المعرّف يجب أن لا يزيد عن 250 حرفا')
     .matches(
       SLUG_PATTERN,
