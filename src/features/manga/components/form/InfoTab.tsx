@@ -1,13 +1,15 @@
 'use client';
 
 import InputField from '@/components/ui/inputs/InputField';
+import Selector from '@/components/ui/inputs/Selector';
 import TextArea from '@/components/ui/inputs/TextArea';
 import { useComictypes } from '@/features/comictype/hooks/useComictypes';
 import { useMangaStatuses } from '@/features/dashboard/hooks/useMangaStatuses';
-import { ErrorMessage, Field } from 'formik';
+import { useFormikContext } from 'formik';
+import { MangaFormData } from '../../schema/manga.schema';
 
-const SELECT_CLASS =
-  'mt-1 block w-full rounded-md border border-color-5 bg-surface-1 px-3 py-2.5 sm:text-base';
+/** Matches the labels of the other inputs in the form. */
+const SELECTOR_LABEL_CLASS = 'text-sm font-medium text-color-2 mb-1';
 
 const InfoTab = () => {
   const {
@@ -20,6 +22,10 @@ const InfoTab = () => {
     isLoading: typesLoading,
     isError: typesError,
   } = useComictypes();
+  const { values, setFieldValue } = useFormikContext<MangaFormData>();
+
+  const statusPlaceholder = statusesLoading ? 'جار التحميل...' : 'اختر الحالة';
+  const typePlaceholder = typesLoading ? 'جار التحميل...' : 'بدون نوع';
 
   return (
     <div className="flex flex-col gap-4">
@@ -42,70 +48,41 @@ const InfoTab = () => {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label
-            htmlFor="statusId"
-            className="block text-sm font-medium text-color-2"
-          >
-            الحالة
-          </label>
-          <Field
-            as="select"
-            id="statusId"
-            name="statusId"
-            disabled={!canReadStatuses || statusesLoading}
-            className={SELECT_CLASS}
-          >
-            <option value="">
-              {statusesLoading ? 'جار التحميل...' : 'اختر الحالة'}
-            </option>
-            {statuses.map(({ id, label }) => (
-              <option key={id} value={id}>
-                {label}
-              </option>
-            ))}
-          </Field>
-          {!canReadStatuses && !statusesLoading && (
-            <p className="mt-1 text-sm text-color-4">
-              لا تملك صلاحية قراءة حالات المانجا.
-            </p>
-          )}
-          <ErrorMessage
-            name="statusId"
-            component="p"
-            className="mt-1 text-sm text-red-600"
-          />
-        </div>
+        <Selector
+          title="الحالة"
+          selectedValue={values.statusId}
+          setSelectedValue={(value) => setFieldValue('statusId', value)}
+          options={[
+            { value: '', label: statusPlaceholder },
+            ...statuses.map(({ id, label }) => ({ value: String(id), label })),
+          ]}
+          placeholder={statusPlaceholder}
+          disabled={!canReadStatuses || statusesLoading}
+          note={
+            !canReadStatuses && !statusesLoading
+              ? 'لا تملك صلاحية قراءة حالات المانجا.'
+              : undefined
+          }
+          errorName="statusId"
+          className=""
+          labelClassName={SELECTOR_LABEL_CLASS}
+        />
 
-        <div>
-          <label
-            htmlFor="typeId"
-            className="block text-sm font-medium text-color-2"
-          >
-            النوع (اختياري)
-          </label>
-          <Field
-            as="select"
-            id="typeId"
-            name="typeId"
-            disabled={typesLoading}
-            className={SELECT_CLASS}
-          >
-            <option value="">
-              {typesLoading ? 'جار التحميل...' : 'بدون نوع'}
-            </option>
-            {types.map(({ id, label }) => (
-              <option key={id} value={id}>
-                {label}
-              </option>
-            ))}
-          </Field>
-          {typesError && (
-            <p className="mt-1 text-sm text-red-600">
-              تعذر تحميل أنواع المانجا
-            </p>
-          )}
-        </div>
+        <Selector
+          title="النوع (اختياري)"
+          selectedValue={values.typeId ?? ''}
+          setSelectedValue={(value) => setFieldValue('typeId', value)}
+          options={[
+            { value: '', label: typePlaceholder },
+            ...types.map(({ id, label }) => ({ value: String(id), label })),
+          ]}
+          placeholder={typePlaceholder}
+          disabled={typesLoading}
+          note={typesError ? 'تعذر تحميل أنواع المانجا' : undefined}
+          noteTone="error"
+          className=""
+          labelClassName={SELECTOR_LABEL_CLASS}
+        />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">

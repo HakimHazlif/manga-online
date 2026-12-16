@@ -1,7 +1,7 @@
 import { renderInFormik } from '@/__test__/utils/renderInFormik';
 import { useComictypes } from '@/features/comictype/hooks/useComictypes';
 import { useMangaStatuses } from '@/features/dashboard/hooks/useMangaStatuses';
-import { screen } from '@testing-library/react';
+import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import InfoTab from './InfoTab';
 
@@ -27,6 +27,17 @@ const loaded = () => {
     isAllowed: true,
   });
   types.mockReturnValue({ data: TYPES, isLoading: false, isError: false });
+};
+
+const open = (label: string) =>
+  userEvent.click(screen.getByRole('combobox', { name: label }));
+
+const optionLabels = () =>
+  screen.getAllByRole('option').map((option) => option.textContent);
+
+const choose = async (label: string, option: string) => {
+  await open(label);
+  await userEvent.click(screen.getByRole('option', { name: option }));
 };
 
 describe('InfoTab', () => {
@@ -63,8 +74,10 @@ describe('InfoTab', () => {
     expect(screen.getByLabelText('المعرّف في الرابط (slug)')).toHaveValue(
       'one-piece',
     );
-    expect(screen.getByLabelText('الحالة')).toHaveValue('s2');
-    expect(screen.getByLabelText('النوع (اختياري)')).toHaveValue('t2');
+    expect(screen.getByLabelText('الحالة')).toHaveTextContent('مكتمل');
+    expect(screen.getByLabelText('النوع (اختياري)')).toHaveTextContent(
+      'مانهوا',
+    );
     expect(screen.getByLabelText('المؤلف (اختياري)')).toHaveValue('Oda');
   });
 
@@ -77,13 +90,12 @@ describe('InfoTab', () => {
   });
 
   describe('status', () => {
-    it('offers the existing statuses', () => {
+    it('offers the existing statuses', async () => {
       renderInFormik(<InfoTab />);
 
-      const options = Array.from(
-        screen.getByLabelText('الحالة').querySelectorAll('option'),
-      ).map((option) => option.textContent);
-      expect(options).toEqual(['اختر الحالة', 'مستمر', 'مكتمل']);
+      await open('الحالة');
+
+      expect(optionLabels()).toEqual(['اختر الحالة', 'مستمر', 'مكتمل']);
     });
 
     it('is disabled, with an explanation, when the user may not read the statuses', () => {
@@ -114,29 +126,38 @@ describe('InfoTab', () => {
     it('stores the chosen status', async () => {
       const { values } = renderInFormik(<InfoTab />);
 
-      await userEvent.selectOptions(screen.getByLabelText('الحالة'), 's1');
+      await choose('الحالة', 'مستمر');
 
+      expect(values().statusId).toBe('s1');
+    });
+
+    it('can be chosen with the keyboard, and Escape only closes the list', async () => {
+      const { values } = renderInFormik(<InfoTab />);
+      const status = screen.getByRole('combobox', { name: 'الحالة' });
+
+      act(() => status.focus());
+      await userEvent.keyboard('{ArrowDown}{ArrowDown}{Enter}');
+      expect(values().statusId).toBe('s1');
+
+      await userEvent.keyboard('{Enter}{Escape}');
+      expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
       expect(values().statusId).toBe('s1');
     });
   });
 
   describe('type', () => {
-    it('only offers existing types, plus "no type"', () => {
+    it('only offers existing types, plus "no type"', async () => {
       renderInFormik(<InfoTab />);
 
-      const options = Array.from(
-        screen.getByLabelText('النوع (اختياري)').querySelectorAll('option'),
-      ).map((option) => option.textContent);
-      expect(options).toEqual(['بدون نوع', 'مانجا', 'مانهوا']);
+      await open('النوع (اختياري)');
+
+      expect(optionLabels()).toEqual(['بدون نوع', 'مانجا', 'مانهوا']);
     });
 
     it('stores the chosen type, and an empty value for "no type"', async () => {
       const { values } = renderInFormik(<InfoTab />, { typeId: 't1' });
 
-      await userEvent.selectOptions(
-        screen.getByLabelText('النوع (اختياري)'),
-        '',
-      );
+      await choose('النوع (اختياري)', 'بدون نوع');
 
       expect(values().typeId).toBe('');
     });

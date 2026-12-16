@@ -125,7 +125,8 @@ const fillRequired = async (user: ReturnType<typeof userEvent.setup>) => {
   const info = within(panel('المعلومات'));
   await user.type(info.getByLabelText('الاسم'), 'Naruto');
   await user.type(info.getByLabelText('المعرّف في الرابط (slug)'), 'naruto');
-  await user.selectOptions(info.getByLabelText('الحالة'), 's1');
+  await user.click(info.getByLabelText('الحالة'));
+  await user.click(info.getByRole('option', { name: 'مستمر' }));
 };
 
 /** The only payload a mutation was started with. */
@@ -208,8 +209,10 @@ describe('MangaFormDialog', () => {
       const { user } = setup({ manga: storedManga() });
 
       expect(screen.getByLabelText('الاسم')).toHaveValue('One Piece');
-      expect(screen.getByLabelText('الحالة')).toHaveValue('s1');
-      expect(screen.getByLabelText('النوع (اختياري)')).toHaveValue('t1');
+      expect(screen.getByLabelText('الحالة')).toHaveTextContent('مستمر');
+      expect(screen.getByLabelText('النوع (اختياري)')).toHaveTextContent(
+        'مانجا',
+      );
       await user.click(tab('التصنيفات'));
       expect(screen.getByRole('button', { name: 'أكشن' })).toHaveAttribute(
         'aria-pressed',
@@ -416,7 +419,8 @@ describe('MangaFormDialog', () => {
         '  Kishimoto ',
       );
       await user.type(screen.getByLabelText('سنة الإصدار (اختياري)'), '1999');
-      await user.selectOptions(screen.getByLabelText('النوع (اختياري)'), 't2');
+      await user.click(screen.getByLabelText('النوع (اختياري)'));
+      await user.click(screen.getByRole('option', { name: 'مانهوا' }));
       await user.click(tab('التصنيفات'));
       await user.click(screen.getByRole('button', { name: 'دراما' }));
       await user.click(tab('الإعدادات'));
@@ -549,7 +553,8 @@ describe('MangaFormDialog', () => {
 
     it('sends an empty type to clear the type', async () => {
       const { user } = setup({ manga: storedManga() });
-      await user.selectOptions(screen.getByLabelText('النوع (اختياري)'), '');
+      await user.click(screen.getByLabelText('النوع (اختياري)'));
+      await user.click(screen.getByRole('option', { name: 'بدون نوع' }));
 
       await user.click(submit('حفظ التعديلات'));
 
