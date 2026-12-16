@@ -5,4 +5,5 @@
  */
 export function getCoverUrlFormat(slug: string): string {
   return `/img/manga/${slug}/cover.webp`;
+  return `https://onma.me/uploads/manga/${slug}/cover/cover_250x350.jpg`;
 }
