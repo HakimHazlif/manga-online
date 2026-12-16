@@ -53,17 +53,19 @@ describe('chapter form schema', () => {
   });
 
   describe('slug', () => {
-    it.each(['chapter-12', 'abc', 'a1-b2-c3'])('accepts %j', async (slug) => {
-      expect(await errorsOf(updateChapterSchema, { ...valid, slug })).toEqual(
-        [],
-      );
-    });
+    it.each(['chapter-12', 'abc', 'a1-b2-c3', '1'])(
+      'accepts %j',
+      async (slug) => {
+        expect(await errorsOf(updateChapterSchema, { ...valid, slug })).toEqual(
+          [],
+        );
+      },
+    );
 
     // The slug names the image folder on the server, so it must stay a
     // single, lower-case path segment.
     it.each([
       ['empty', ''],
-      ['too short', 'ab'],
       ['upper case', 'Chapter-1'],
       ['spaces', 'chapter 1'],
       ['trailing dash', 'chapter-'],
