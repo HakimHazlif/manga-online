@@ -21,5 +21,6 @@ export const mangaSortingParams = [
   'author',
   'artist',
   'releaseDate',
+  'views',
   ...commonSortingParams
 ]
