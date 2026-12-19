@@ -12,6 +12,7 @@ const mockUsePermissions = jest.fn();
 const mockRemoveMutate = jest.fn();
 let mockRemoveState = { isPending: false };
 
+// TODO: fix this TypeError: (0 , _navigation.usePathname) is not a function
 jest.mock('next/navigation', () => ({
   useSearchParams: () => mockSearchParams,
 }));
