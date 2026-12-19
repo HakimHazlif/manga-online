@@ -7,8 +7,10 @@ import {
   LuImagePlus,
   LuTrash2,
 } from 'react-icons/lu';
-import { PAGE_IMAGE_TYPES } from '../hooks/usePageDrafts';
+import ProgressBar from '@/components/ui/loading/ProgressBar';
+import { useSimulatedProgress } from '@/hooks/useSimulatedProgress';
 import { PageDraft } from '../types/chapterManagement';
+import { PAGE_IMAGE_TYPES } from '../hooks/usePageDrafts';
 
 const ICON_BUTTON =
   'flex size-8 cursor-pointer items-center justify-center rounded-md bg-surface-1/90 text-color-2 shadow-sm transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-primary-400 disabled:cursor-not-allowed disabled:opacity-40';
@@ -19,6 +21,8 @@ type PagesEditorProps = {
   onRemove: (key: string) => void;
   onMove: (from: number, to: number) => void;
   disabled?: boolean;
+  /** The pages are being sent to the server: every image shows a (simulated) progress bar. */
+  pending?: boolean;
   error?: string;
 };
 
@@ -28,8 +32,10 @@ const PagesEditor = ({
   onRemove,
   onMove,
   disabled = false,
+  pending = false,
   error,
 }: PagesEditorProps) => {
+  const progress = useSimulatedProgress(pending);
   const inputId = useId();
   const hintId = useId();
   const [dragIndex, setDragIndex] = useState<number | null>(null);
@@ -135,11 +141,19 @@ const PagesEditor = ({
                   className="aspect-2/3 w-full object-cover"
                 />
 
-                <span className="absolute inset-s-1.5 top-1.5 rounded-md bg-black/70 px-2 py-0.5 text-sm font-bold text-white">
+                {pending && (
+                  <ProgressBar
+                    value={progress}
+                    label={`جار إرسال الصفحة ${number}`}
+                    className="absolute inset-x-0 top-0"
+                  />
+                )}
+
+                <span className="absolute inset-s-1.5 top-3 rounded-md bg-black/70 px-2 py-0.5 text-sm font-bold text-white">
                   <bdi>{number}</bdi>
                 </span>
                 {page.kind === 'new' && (
-                  <span className="absolute inset-e-1.5 top-1.5 rounded-md bg-primary-500 px-1.5 py-0.5 text-xs font-semibold text-white">
+                  <span className="absolute inset-e-1.5 top-3 rounded-md bg-primary-500 px-1.5 py-0.5 text-xs font-semibold text-white">
                     جديدة
                   </span>
                 )}
