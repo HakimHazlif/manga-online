@@ -15,6 +15,7 @@ import { RatingService } from '../rating/rating.service'
 import HttpRequest from '../../common/interfaces/HttpRequest'
 import { UpdateMangaDto } from './dto/update-manga.dto'
 import { CreateMangaDto } from './dto/create-manga.dto'
+import { PermissionsService } from '../permission/permissions.service'
 
 const FORBIDDEN_MESSAGE = 'غير مسموح لك بالقيام بهذا الإجراء'
 
@@ -26,10 +27,19 @@ const hasPermission = (req: HttpRequest, name: string): boolean =>
   req.user?.role?.name === 'ADMIN' ||
   (req.permissions ?? []).some((permission) => permission.name === name)
 
+/** What decides whether a user may manage a manga (see `authorizeManage`). */
+const MANAGE_MANGA_PERMISSIONS = [
+  'edit_manga',
+  'edit_any_manga',
+  'delete_manga',
+  'delete_any_manga'
+]
+
 export class MangaController extends BaseController<IManga, MangaService> {
   constructor(
     mangaService: MangaService,
-    private readonly ratingService: RatingService
+    private readonly ratingService: RatingService,
+    private readonly permissionService: PermissionsService
   ) {
     super(mangaService)
   }
@@ -148,6 +158,22 @@ export class MangaController extends BaseController<IManga, MangaService> {
   })
 
   /**
+   * The management permissions of the logged-in user. `req.permissions`
+   * holds only what the route's `restrictTo` asked for, so the role is
+   * checked here.
+   */
+  private async managementPermissions(req: HttpRequest): Promise<Set<string>> {
+    const user = req.user
+
+    return user
+      ? await this.permissionService.grantedPermissions(
+          { id: user.roleId, name: user.role?.name },
+          MANAGE_MANGA_PERMISSIONS
+        )
+      : new Set()
+  }
+
+  /**
    * Middleware for `GET /manga/mine`: limits the list to the manga of the
    * logged-in user, unless they may edit or delete any manga.
    */
@@ -156,17 +182,75 @@ export class MangaController extends BaseController<IManga, MangaService> {
 
     if (!user) return next(new AppError(FORBIDDEN_MESSAGE, 403))
 
+    const granted = await this.managementPermissions(req)
     const canManageAny =
-      hasPermission(req, 'edit_any_manga') ||
-      hasPermission(req, 'delete_any_manga')
+      granted.has('edit_any_manga') || granted.has('delete_any_manga')
 
     const filters: WhereCondition<IManga> = res.locals.filterQueries ?? {}
 
+    // The scope comes last: a `userId` or `username` in the query cannot widen it.
     res.locals.filterQueries = canManageAny
       ? filters
       : { ...filters, userId: user.id }
 
     next()
+  })
+
+  /** `GET /manga/mine`: the dashboard list (filters, search, sorting, pages). */
+  findManaged = catchAsync(async (req, res, next) => {
+    const filters: WhereCondition<IManga> = res.locals.filterQueries
+    const pagination: PaginationParams = res.locals.pagination
+    const sorting: SortingParams<IManga> = res.locals.sorting
+    const search: string | undefined = res.locals.search
+
+    const [results, total] = await this.service.findAll(
+      filters,
+      pagination,
+      sorting,
+      search
+    )
+
+    new OkResponseWithMetadata(
+      res,
+      results,
+      pagination.offset,
+      pagination.limit,
+      total
+    ).send()
+  })
+
+  /**
+   * For the routes of one manga in the dashboard (`/manga/mine/:id/...`).
+   * The user may manage the manga when they can edit or delete any manga,
+   * or own it and can edit or delete their own. Sets `res.locals.mangaId`
+   * and `res.locals.manga`.
+   */
+  authorizeManage = catchAsync(async (req, res, next) => {
+    const user = req.user
+    const { id } = req.params
+
+    if (!user) return next(new AppError(FORBIDDEN_MESSAGE, 403))
+
+    const granted = await this.managementPermissions(req)
+    const manga = await this.service.findForManagement(id)
+
+    const canManageAny =
+      granted.has('edit_any_manga') || granted.has('delete_any_manga')
+    const canManageOwn =
+      manga.userId === user.id &&
+      (granted.has('edit_manga') || granted.has('delete_manga'))
+
+    if (!canManageAny && !canManageOwn)
+      return next(new AppError(FORBIDDEN_MESSAGE, 403))
+
+    res.locals.mangaId = manga.id
+    res.locals.manga = manga
+    next()
+  })
+
+  /** `GET /manga/mine/:id`, after `authorizeManage`. */
+  findManagedOne = catchAsync(async (req, res, next) => {
+    new OkResponse(res, res.locals.manga).send()
   })
 
   /**

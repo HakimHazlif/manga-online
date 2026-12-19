@@ -1,4 +1,9 @@
 import express from 'express'
+import { FindManagedMangaParams } from './dto/find-managed-manga.params'
+import { transformManagedMangaFilter } from './utils/transformManagedMangaFilter'
+import { FindMangaChapterParams } from '../chapter/dto/find-manga-chapter.params'
+import { transformManagedChapterFilter } from '../chapter/utils/transformManagedChapterFilter'
+import { chapterSortingParams } from '../chapter/dto/sortChapterParams.dto'
 import { createCommentRouter } from '../../features/comment/comment.route'
 import bookmarkRouter from '../../features/bookmark/bookmark.route'
 import favoriteRouter from '../favorite/favorite.route'
@@ -28,12 +33,13 @@ import {
   applySortingParams
 } from '../../middlewares/queries/applyPaginationAndSorting.middleware'
 import { mangaSortingParams } from './dto/sortMangaParams.dto'
-import { transformMangaFilter } from './util/transformMangaFilter'
+import { transformMangaFilter } from './utils/transformMangaFilter'
 import { applyCache } from '../../middlewares/applyCache'
 import { searchRateLimit } from '../../middlewares/rateLimits/searchRateLimit'
 import { validateSearchQuery } from '../../middlewares/queries/validateSearchQuery'
 import { MangaSlugParam } from './dto/mangaSlug'
 import { coverImageUploader } from '../../config/instances'
+import { validateOptionalSearch } from '../../middlewares/queries/validateOptionalSearch'
 
 // TODO: for all query validation:
 // - Add @Type(() => Number) for number type
@@ -88,11 +94,35 @@ router.get(
   '/mine',
   authController.authProtect,
   permissionController.restrictTo('manage_manga'),
-  validateFilterDto(FindMangaParams, transformMangaFilter),
+  validateFilterDto(FindManagedMangaParams, transformManagedMangaFilter),
+  validateOptionalSearch,
   applyPagination,
   applySortingParams(mangaSortingParams),
   mangaController.scopeToManageable,
-  mangaController.findAll
+  mangaController.findManaged
+)
+
+router.get(
+  '/mine/:id',
+  authController.authProtect,
+  permissionController.restrictTo('manage_manga'),
+  validRequiredParams(),
+  mangaController.authorizeManage,
+  mangaController.findManagedOne
+)
+
+router.get(
+  '/mine/:id/chapters',
+  authController.authProtect,
+  permissionController.restrictTo('manage_manga'),
+  validRequiredParams(),
+  mangaController.authorizeManage,
+  validateFilterDto(FindMangaChapterParams, transformManagedChapterFilter),
+  validateOptionalSearch,
+  applyPagination,
+  applySortingParams(chapterSortingParams),
+  chapterController.scopeToMangaChapters,
+  chapterController.findManageable
 )
 
 router.get(
