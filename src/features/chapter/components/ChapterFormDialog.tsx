@@ -1,23 +1,13 @@
 'use client';
 
-import SolidButton from '@/components/ui/buttons/SolidButton';
-import { CancelButton } from '@/components/ui/buttons/CancelButton';
+import FormActions from '@/components/ui/buttons/FormActions';
 import Backdrop from '@/components/ui/containers/Backdrop';
 import Popup from '@/components/ui/containers/Popup';
 import InputField from '@/components/ui/inputs/InputField';
 import Spinner from '@/components/ui/loading/Spinner';
 import PanelMessage from '@/features/dashboard/components/PanelMessage';
-import { getStoredPageImageURL } from '@/features/page/utils/getPageImageUrl';
 import { Form, Formik } from 'formik';
 import { useId } from 'react';
-import { useChapterMutations } from '../hooks/useChapterMutations';
-import { useChapterPages } from '../hooks/useMyChapters';
-import { usePageDrafts } from '../hooks/usePageDrafts';
-import {
-  ChapterFormData,
-  createChapterSchema,
-  updateChapterSchema,
-} from '../schema/chapter.schema';
 import {
   ManagedChapter,
   ManagedPage,
@@ -25,8 +15,17 @@ import {
   PageOrderEntry,
   UpdateChapterBody,
 } from '../types/chapterManagement';
+import { getStoredPageImageURL } from '@/features/page/utils/getPageImageUrl';
+import {
+  ChapterFormData,
+  createChapterSchema,
+  updateChapterSchema,
+} from '../schema/chapter.schema';
+import { useChapterMutations } from '../hooks/useChapterMutations';
+import { usePageDrafts } from '../hooks/usePageDrafts';
 import MangaPicker from './MangaPicker';
 import PagesEditor from './PagesEditor';
+import { useChapterPages } from '../hooks/useMyChapters';
 
 const NO_PAGES_ERROR = 'أضف صفحة واحدة على الأقل';
 
@@ -184,26 +183,17 @@ const ChapterForm = ({
             onRemove={remove}
             onMove={move}
             disabled={isSaving}
+            pending={isSaving}
             error={
               submitCount > 0 && pages.length === 0 ? NO_PAGES_ERROR : undefined
             }
           />
 
-          <div className="flex flex-wrap gap-3">
-            <SolidButton
-              type="submit"
-              disabled={isSaving}
-              paddings="py-2 px-6"
-              className="justify-center font-semibold sm:text-lg"
-            >
-              {isSaving ? (
-                <Spinner size={22} color="text-white" />
-              ) : (
-                submitLabel
-              )}
-            </SolidButton>
-            <CancelButton onClose={onClose} />
-          </div>
+          <FormActions
+            submitLabel={submitLabel}
+            isPending={isSaving}
+            onClose={onClose}
+          />
         </Form>
       )}
     </Formik>

@@ -12,6 +12,7 @@ import { useId } from 'react';
 import { Category, UpdateCategoryBody } from '../types/category';
 import { useCategoryMutations } from '../hooks/useCategoryMutations';
 import { CategoryFormData, categorySchema } from '../schema/category.schema';
+import FormActions from '@/components/ui/buttons/FormActions';
 
 type CategoryFormDialogProps = {
   /** Omitted when a new category is created. */
@@ -92,23 +93,11 @@ const CategoryFormDialog = ({ category, onClose }: CategoryFormDialogProps) => {
                 dir="ltr"
               />
 
-              <div className="flex flex-wrap gap-3">
-                <SolidButton
-                  type="submit"
-                  disabled={isSaving}
-                  paddings="py-2 px-6"
-                  className="justify-center font-semibold sm:text-lg"
-                >
-                  {isSaving ? (
-                    <Spinner size={22} color="text-white" />
-                  ) : category ? (
-                    'حفظ التعديلات'
-                  ) : (
-                    'إضافة'
-                  )}
-                </SolidButton>
-                <CancelButton onClose={onClose} />
-              </div>
+              <FormActions
+                submitLabel={category ? 'حفظ التعديلات' : 'إضافة'}
+                isPending={isSaving}
+                onClose={onClose}
+              />
             </Form>
           </Formik>
         </div>

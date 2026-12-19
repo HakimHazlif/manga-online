@@ -11,6 +11,7 @@ import { useId } from 'react';
 import { useComictypeMutations } from '../hooks/useComictypeMutations';
 import { ComictypeFormData, comictypeSchema } from '../schema/comictype.schema';
 import { Comictype } from '../types/comictype';
+import FormActions from '@/components/ui/buttons/FormActions';
 
 type ComictypeFormDialogProps = {
   /** Omitted when creating a type. */
@@ -71,23 +72,12 @@ const ComictypeFormDialog = ({
                 maxLength={250}
                 autoFocus
               />
-              <div className="flex flex-wrap gap-3">
-                <SolidButton
-                  type="submit"
-                  disabled={isSaving}
-                  paddings="py-2 px-6"
-                  className="justify-center font-semibold sm:text-lg"
-                >
-                  {isSaving ? (
-                    <Spinner size={22} color="text-white" />
-                  ) : comictype ? (
-                    'حفظ التعديلات'
-                  ) : (
-                    'إضافة'
-                  )}
-                </SolidButton>
-                <CancelButton onClose={onClose} />
-              </div>
+
+              <FormActions
+                submitLabel={comictype ? 'حفظ التعديلات' : 'إضافة'}
+                isPending={isSaving}
+                onClose={onClose}
+              />
             </Form>
           </Formik>
         </div>

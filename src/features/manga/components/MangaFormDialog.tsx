@@ -1,10 +1,8 @@
 'use client';
 
-import SolidButton from '@/components/ui/buttons/SolidButton';
-import { CancelButton } from '@/components/ui/buttons/CancelButton';
+import FormActions from '@/components/ui/buttons/FormActions';
 import Backdrop from '@/components/ui/containers/Backdrop';
 import Popup from '@/components/ui/containers/Popup';
-import Spinner from '@/components/ui/loading/Spinner';
 import { useCategories } from '@/features/category/hooks/useCategories';
 import { CategoryApiService } from '@/features/category/services/category.api.service';
 import { Category } from '@/features/category/types/category';
@@ -369,21 +367,11 @@ const MangaFormDialog = ({ manga, onClose }: MangaFormDialogProps) => {
                     </div>
                   ))}
 
-                  <div className="flex flex-wrap gap-3">
-                    <SolidButton
-                      type="submit"
-                      disabled={isSaving}
-                      paddings="py-2 px-6"
-                      className="justify-center font-semibold sm:text-lg"
-                    >
-                      {isSaving ? (
-                        <Spinner size={22} color="text-white" />
-                      ) : (
-                        submitLabel
-                      )}
-                    </SolidButton>
-                    <CancelButton onClose={onClose} />
-                  </div>
+                  <FormActions
+                    submitLabel={submitLabel}
+                    isPending={isSaving}
+                    onClose={onClose}
+                  />
                 </Form>
               );
             }}
