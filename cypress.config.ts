@@ -1,4 +1,5 @@
 import { defineConfig } from 'cypress';
+import { seedDashboardTask } from './cypress/tasks/seed';
 
 export default defineConfig({
   e2e: {
@@ -7,8 +8,12 @@ export default defineConfig({
       API_URL: 'http://localhost:8500/api/v4',
     },
     setupNodeEvents(on, config) {
-      // implement node event listeners here
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      on('task', {
+        seedDashboard: seedDashboardTask(
+          config.projectRoot,
+          config.env.BACKEND_DIR,
+        ),
+      });
       return config;
     },
     supportFile: 'cypress/support/e2e.ts',
