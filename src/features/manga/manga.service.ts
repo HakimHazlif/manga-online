@@ -12,6 +12,7 @@ import { IRating } from '../rating/rating.interface'
 import { mangaSelector } from '../../adapters/prisma/selectors/manga.selector'
 import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
 import {
+  FindOneOptions,
   FindOptions,
   OrderConfig,
   SelectConfig,
@@ -24,14 +25,14 @@ import { categorySelector } from '../../adapters/prisma/selectors/category.selec
 import AppError from '../../utils/error/AppError'
 import { escapeLike } from '../../utils/escapeLike'
 import { IComictype } from '../comictype/comictype.interface'
-import { ICategoryManga } from '../category/categoryManga.interface'
 import {
   coverPath,
   moveCover,
   publishCover,
   removeFile,
   writeTempCover
-} from './util/cover.file'
+} from './utils/cover.file'
+import { ICategoryManga } from '../category/categoryManga.interface'
 
 // TODO: imporve filter of query parameters, pass a callback. use explicity instead of implicity
 
@@ -53,6 +54,15 @@ export class MangaService extends BaseService<IManga> {
     this.selectManga = selectManga
   }
 
+  /** Matches the name, the slug or the other names; `%` and `_` are literal. */
+  private searchCondition(search: string): WhereCondition<IManga> {
+    const pattern = Op.ilike(escapeLike(search.trim()))
+
+    return {
+      OR: [{ name: pattern }, { slug: pattern }, { otherNames: pattern }]
+    }
+  }
+
   private async getTotalCount(
     filters?: WhereCondition<IManga>,
     search?: string
@@ -61,11 +71,7 @@ export class MangaService extends BaseService<IManga> {
 
     if (filters) query.where(new QueriesFilter().giveWhere(filters))
 
-    if (search?.trim())
-      if (search)
-        query.andWhere({
-          OR: [{ name: Op.ilike(search) }, { otherNames: Op.ilike(search) }]
-        })
+    if (search) query.andWhere(this.searchCondition(search))
 
     return await this.repository.getCount(query.build())
   }
@@ -161,10 +167,7 @@ export class MangaService extends BaseService<IManga> {
 
     if (filters) query.where(new QueriesFilter().giveWhere(filters))
 
-    if (search)
-      query.andWhere({
-        OR: [{ name: Op.ilike(search) }, { otherNames: Op.ilike(search) }]
-      })
+    if (search) query.andWhere(this.searchCondition(search))
 
     // orderBy
     query
@@ -230,19 +233,15 @@ export class MangaService extends BaseService<IManga> {
   }
 
   /**
-   * The cached list read (`GET /manga`). Without this override it skips the
-   * rating, bookmark and favorite counts that `findAll` adds.
+   * One manga with what the dashboard needs: the creator, the author and the
+   * relations the form edits. Authorization is the caller's job.
    */
-  async readAll(
-    filters?: WhereCondition<IManga>,
-    pagination?: PaginationParams,
-    sorting?: SortingParams<IManga>
-  ): Promise<[IManga[], number]> {
-    const [mangas, total] = await super.readAll(filters, pagination, sorting)
-
-    if (mangas.length === 0) return [mangas, total]
-
-    return [await this.mergeMangaStats(mangas), total]
+  async findForManagement(id: string): Promise<IManga> {
+    return await this.findOneOrFail({
+      where: { id },
+      select: { ...this.selectManga, author: true, userId: true },
+      include: { categories: true, status: true }
+    })
   }
 
   async findStats(
