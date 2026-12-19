@@ -31,7 +31,9 @@ export class StatusService extends BaseService<IStatus> {
               manga: true
             }
           }
-        }
+        },
+        // Without an explicit order PostgreSQL may return rows in any order
+        orderBy: [{ createdAt: 'asc' }, { id: 'asc' }]
       })
 
       return statuses.map((status) => {
