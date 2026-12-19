@@ -9,7 +9,6 @@ import { useRecentPosts } from '../hooks/useRecentPosts';
 import DashboardPanel from '@/features/dashboard/components/dashboardPanel';
 import { formatFullNumber } from '@/lib/number.helpers';
 
-// TODO: fix the endpoint of recent posts. it occurs that a weird error says 'id must be UUID'
 const RecentPosts = ({ className }: { className?: string }) => {
   const {
     data = [],
