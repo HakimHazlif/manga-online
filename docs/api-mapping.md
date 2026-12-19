@@ -22,25 +22,42 @@ This document provides a comprehensive mapping of the backend APIs used by the M
 
 _Note: The internal route constant is `manga`._
 
-| Method   | Endpoint                                    | Description                  | Params/Body                   |
-| :------- | :------------------------------------------ | :--------------------------- | :---------------------------- |
-| `GET`    | `/manga`                                    | Get all manga                | -                             |
-| `GET`    | `/manga?sortBy=views&limit=10`              | Get popular manga            | -                             |
-| `GET`    | `/manga?hot=true`                           | Get hot manga                | -                             |
-| `GET`    | `/manga/search?q={query}`                   | Search manga by query        | `query`                       |
-| `GET`    | `/manga/id/{id}`                            | Get manga details by ID      | `id`                          |
-| `GET`    | `/manga/slug/{slug}`                        | Get manga details by slug    | `slug`                        |
-| `GET`    | `/manga/slug/{slug}/similar`                | Get similar manga            | `slug`                        |
-| `GET`    | `/manga/slug/{slug}/chapters`               | Get paginated chapters       | `slug`, `sortOrder`, `page`   |
-| `GET`    | `/manga/slug/{slug}/all-chapters`           | Get all chapters for a manga | `slug`                        |
-| `GET`    | `/manga/slug/{slug}/chapters/{chapterSlug}` | Get specific chapter details | `slug`, `chapterSlug`         |
-| `GET`    | `/manga/mine?page={n}`                      | Manga the user can manage    | `page`                        |
-| `POST`   | `/manga`                                    | Create a manga               | `FormData` (see below)        |
-| `PATCH`  | `/manga/{id}`                               | Update a manga               | `id`, `FormData` or `{ hot }` |
-| `GET`    | `/comictypes?limit=100`                     | Comic types for the form     | -                             |
-| `GET`    | `/categories?limit=100`                     | Categories for the form      | -                             |
-| `POST`   | `/categories`                               | Create a category            | `{ name, slug }`              |
-| `DELETE` | `/manga/{id}`                               | Delete a manga               | `id`                          |
+| Method   | Endpoint                                    | Description                                            | Params/Body                    |
+| :------- | :------------------------------------------ | :----------------------------------------------------- | :----------------------------- |
+| `GET`    | `/manga`                                    | Get all manga                                          | -                              |
+| `GET`    | `/manga?sortBy=views&limit=10`              | Get popular manga                                      | -                              |
+| `GET`    | `/manga?hot=true`                           | Get hot manga                                          | -                              |
+| `GET`    | `/manga/search?q={query}`                   | Search manga by query                                  | `query`                        |
+| `GET`    | `/manga/id/{id}`                            | Get manga details by ID                                | `id`                           |
+| `GET`    | `/manga/slug/{slug}`                        | Get manga details by slug                              | `slug`                         |
+| `GET`    | `/manga/slug/{slug}/similar`                | Get similar manga                                      | `slug`                         |
+| `GET`    | `/manga/slug/{slug}/chapters`               | Get paginated chapters                                 | `slug`, `sortOrder`, `page`    |
+| `GET`    | `/manga/slug/{slug}/all-chapters`           | Get all chapters for a manga                           | `slug`                         |
+| `GET`    | `/manga/slug/{slug}/chapters/{chapterSlug}` | Get specific chapter details                           | `slug`, `chapterSlug`          |
+| `GET`    | `/manga/mine?{query}`                       | Manga the user can manage (filtered, searched, sorted) | see `toMangaListQuery`         |
+| `GET`    | `/manga/mine/{id}`                          | One manga the user may manage (403 otherwise)          | `id`                           |
+| `GET`    | `/manga/mine/{id}/chapters?{query}`         | ALL chapters of that manga, whoever created them       | `id`, see `toChapterListQuery` |
+| `GET`    | `/chapters/mine?{query}`                    | Chapters the user can manage                           | see `toChapterListQuery`       |
+| `POST`   | `/manga`                                    | Create a manga                                         | `FormData` (see below)         |
+| `PATCH`  | `/manga/{id}`                               | Update a manga                                         | `id`, `FormData` or `{ hot }`  |
+| `GET`    | `/comictypes?limit=100`                     | Comic types for the form                               | -                              |
+| `GET`    | `/categories?limit=100`                     | Categories for the form                                | -                              |
+| `POST`   | `/categories`                               | Create a category                                      | `{ name, slug }`               |
+| `DELETE` | `/manga/{id}`                               | Delete a manga                                         | `id`                           |
+
+### Dashboard lists: filters, search and sorting
+
+The state of every dashboard list lives in the URL (`useListParams`), so a list can be shared, reloaded and used with the back button. A change of a filter, the search or the sort goes back to page 1.
+
+- **`/dashboard/manga`** (`toMangaListQuery`): `search` (name, slug, other names; at least 2 characters), `statusId`, `typeId`, `author`, `artist`, `username` (creator; offered only with `edit_any_manga` or `delete_any_manga`), `sortBy` (`createdAt`, `views`, `releaseDate`), `sortOrder`, `page`.
+- **`/dashboard/chapters`** and **`/dashboard/manga/{id}`** share `ChapterManagementPanel` and `ChapterListControls`. The `fields` prop chooses the optional controls: `mangaName` only on `/dashboard/chapters`; `mine` (`true` or `false`) only on the manga page. Both have `number`, `volume` (optional), `search` (name, slug), `username` (only with `edit_any_chapter` or `delete_any_chapter`), `sortBy` (`createdAt`, `number`, `views`).
+- The creator filter matches the `username` (partial, case-insensitive). There is no users-list endpoint.
+
+The backend checks every rule again: a user without permission gets 403 from `/manga/mine/{id}` and from the user filters, whatever the frontend shows.
+
+### Dashboard manga details (`/dashboard/manga/{id}`)
+
+The page loads `GET /manga/mine/{id}`; the backend allows `ADMIN`, an `edit_any_manga` / `delete_any_manga` user, or the owner with `edit_manga` / `delete_manga`. When it refuses, the page shows an error and requests no chapters. The chapter list shows every chapter of the manga; the edit and delete buttons of each chapter are decided separately: `edit_any_chapter` / `delete_any_chapter` for any chapter, `edit_chapter` / `delete_chapter` for the user's own.
 
 ### Dashboard manga management
 
@@ -54,23 +71,10 @@ The `/dashboard/manga` page lists manga with `GET /manga/mine` and creates, edit
 | Edit   | `edit_manga` or `edit_any_manga`     | `multipart/form-data` with only the changed fields of the same list (an empty text clears a field; `cover=false` removes the cover). `hot` needs `manage_hot_manga`                                 |
 | Delete | `delete_manga` or `delete_any_manga` | -                                                                                                                                                                                                   |
 
-- **Type**: an existing comic type from `GET /comictypes`; types are managed on `/dashboard/comictypes`.
+- **Type**: an existing comic type from `GET /comictypes`; there is no way to create one here.
 - **Categories**: any user with `add_manga` (or `edit_manga`) can select existing categories (`categoryIds`, sent as one JSON array; on edit the list replaces the old one). Users with `add_category` also see a form for new categories. They are created with `POST /categories` when the manga is saved, one by one, and then linked by id; a category that was created stays selected if a later step fails, so a retry does not repeat it.
 - **Cover**: one image per manga. The backend converts it to WebP and serves it at `/img/manga/{slug}/cover.webp` (`getCoverUrlFormat`). Covers that were never uploaded this way are redirected by the backend to the legacy host.
 - The form sends `FormData` built by `toMangaFormData` (`src/features/manga/utils`).
-
-### Dashboard comic type management
-
-The `/dashboard/comictypes` page is shown to users with `manage_comictypes`. Buttons are shown according to the permissions below. The label has 2 to 250 characters.
-
-| Action | Request                       | Permission          | Body        |
-| :----- | :---------------------------- | :------------------ | :---------- |
-| List   | `GET /comictypes/manage?page` | `manage_comictypes` | -           |
-| Create | `POST /comictypes`            | `add_comictype`     | `{ label }` |
-| Edit   | `PATCH /comictypes/{id}`      | `edit_comictype`    | `{ label }` |
-| Delete | `DELETE /comictypes/{id}`     | `delete_comictype`  | -           |
-
-Each listed type has a `mangaCount`. The delete button is disabled while it is above `0`, and the backend answers `409` to such a delete.
 
 The status list comes from `GET /manga/statuses`, which requires `read_manga_statuses`.
 
