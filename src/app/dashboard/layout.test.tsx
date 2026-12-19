@@ -132,21 +132,6 @@ describe('DashboardLayout', () => {
     ).not.toHaveAttribute('aria-current');
   });
 
-  test('shows a permitted but unavailable section as disabled, not as a link', () => {
-    grant('view_dashboard', 'manage_pages');
-
-    renderLayout();
-
-    const nav = getNav();
-    expect(
-      within(nav).queryByRole('link', { name: /الصفحات/ }),
-    ).not.toBeInTheDocument();
-
-    const disabled = within(nav).getByText('الصفحات');
-    expect(disabled).toHaveAttribute('aria-disabled', 'true');
-    expect(disabled).toHaveTextContent('قريباً');
-  });
-
   test('offers a way back to the site', () => {
     grant('view_dashboard');
 

@@ -61,13 +61,6 @@ export const dashboardNavs: DashboardPage[] = [
     permission: 'manage_comictypes',
   },
   {
-    label: 'الصفحات',
-    href: '/dashboard/pages',
-    Icon: MdOutlineMenuBook,
-    available: false,
-    permission: 'manage_pages',
-  },
-  {
     label: 'المستخدمون',
     href: '/dashboard/users',
     Icon: LuUsers,
