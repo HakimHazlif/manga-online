@@ -112,10 +112,10 @@ export class DashboardService {
       this.prisma.mangaComment.count(),
       this.prisma.chapterComment.count(),
       this.prisma.postComment.count(),
-      this.prisma.mangaFavorite.count(),
-      this.prisma.chapterFavorite.count(),
       this.prisma.mangaBookmark.count(),
       this.prisma.chapterBookmark.count(),
+      this.prisma.mangaFavorite.count(),
+      this.prisma.chapterFavorite.count(),
       this.prisma.rating.aggregate({
         _count: {
           id: true
@@ -259,7 +259,7 @@ export class DashboardService {
       ...postComments.map((c) => ({ ...c, source: CommentSource.POST }))
     ].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
 
-    return Promise.resolve(sorted.slice(5))
+    return Promise.resolve(sorted.slice(0, 5))
   }
 
   protected cached<T>(
