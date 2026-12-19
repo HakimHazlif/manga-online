@@ -11,6 +11,12 @@ import { MANGA_API } from '../apis/manga.apis';
 import { ClientResponser } from '@/lib/api/clientResponse';
 import { MangaStatics } from '../types/mangaStatics';
 import { toMangaFormData } from '../utils/toMangaFormData';
+import { ManagedChapter } from '@/features/chapter/types/chapterManagement';
+import {
+  ChapterListParams,
+  toChapterListQuery,
+} from '@/features/chapter/utils/chapterListParams';
+import { MangaListParams, toMangaListQuery } from '../utils/mangaListParams';
 
 export class MangaApiService {
   static DEFAULT_ERROR_MSG: string = 'فشل في جلب المانغا';
@@ -49,10 +55,10 @@ export class MangaApiService {
     });
   }
 
-  static async getPopular(overrides?: RequestInit): Promise<Manga[]> {
+  static async getPopular(): Promise<Manga[]> {
     const fetcher = new Responser();
     const result = await fetcher.fetchMany<Manga>(MANGA_API.getPopular.url, {
-      options: { ...MANGA_API.getPopular.options, ...overrides },
+      options: MANGA_API.getPopular.options,
       defaultErrorMsg: this.DEFAULT_ERROR_MSG,
     });
 
@@ -82,13 +88,36 @@ export class MangaApiService {
     });
   }
 
-  static getByUser(page: number) {
+  static getByUser(params: MangaListParams) {
     const { url, options } = MANGA_API.getByUser;
 
-    return new ClientResponser().fetchMany<Manga>(url(page), {
+    return new ClientResponser().fetchMany<Manga>(
+      url(toMangaListQuery(params)),
+      {
+        options,
+        defaultErrorMsg: 'فشل الحصول على المانجا الخاصة بك',
+      },
+    );
+  }
+
+  /** One manga for its management page (the creator and the author included). */
+  static getManaged(id: string) {
+    const { url, options } = MANGA_API.getManaged;
+
+    return new ClientResponser().fetchOne<Manga>(url(id), {
       options,
-      defaultErrorMsg: 'فشل الحصول على المانجا الخاصة بك',
+      defaultErrorMsg: 'فشل الحصول على المانجا',
     });
+  }
+
+  /** Every chapter of the manga, whoever created it. */
+  static getManagedChapters(id: string, params: ChapterListParams) {
+    const { url, options } = MANGA_API.getManagedChapters;
+
+    return new ClientResponser().fetchMany<ManagedChapter>(
+      url({ id, query: toChapterListQuery(params) }),
+      { options, defaultErrorMsg: 'فشل الحصول على فصول المانجا' },
+    );
   }
 
   static search(query: string) {

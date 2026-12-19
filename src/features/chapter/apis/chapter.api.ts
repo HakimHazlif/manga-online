@@ -32,11 +32,11 @@ export const CHAPTER_APIS = {
   } satisfies EndpointRequest,
 
   // Own chapters, or all chapters for users with an `*_any_chapter` permission.
+  // `query`: see `toChapterListQuery`.
   getMine: {
-    url: (page: number) =>
-      `${CHAPTER_ROUTE}/mine?page=${page}&sortBy=createdAt&sortOrder=DESC`,
+    url: (query: string) => `${CHAPTER_ROUTE}/mine?${query}`,
     options: { method: 'GET', credentials: 'include' },
-  } satisfies EndpointRequest<number>,
+  } satisfies EndpointRequest<string>,
 
   // Pages ordered by slug, without counting a view.
   getPages: {
