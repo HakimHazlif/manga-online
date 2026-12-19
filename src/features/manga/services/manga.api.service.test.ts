@@ -1,3 +1,5 @@
+import { parseChapterListParams } from '@/features/chapter/utils/chapterListParams';
+import { parseMangaListParams } from '../utils/mangaListParams';
 import {
   jsonResponse,
   makeManga,
@@ -14,6 +16,11 @@ const lastRequest = () => {
   return { url, init, headers: init.headers as Headers };
 };
 
+const listParams = (overrides = {}) => ({
+  ...parseMangaListParams(new URLSearchParams()),
+  ...overrides,
+});
+
 describe('MangaApiService (dashboard requests)', () => {
   beforeEach(() => fetchMock.mockReset());
 
@@ -27,7 +34,7 @@ describe('MangaApiService (dashboard requests)', () => {
         }),
       );
 
-      await MangaApiService.getByUser(3);
+      await MangaApiService.getByUser(listParams({ page: 3 }));
 
       const { url, init } = lastRequest();
       expect(url).toMatch(
@@ -46,9 +53,61 @@ describe('MangaApiService (dashboard requests)', () => {
         }),
       );
 
-      await MangaApiService.getByUser(1);
+      await MangaApiService.getByUser(listParams());
 
       expect(lastRequest().url).not.toMatch(/userId/i);
+    });
+
+    it('sends every filter, the search and the sorting in one request', async () => {
+      fetchMock.mockResolvedValue(
+        jsonResponse({
+          status: 'success',
+          data: [],
+          metadata: pageOf([]).pagination,
+        }),
+      );
+      const uuid = '11111111-1111-4111-8111-111111111111';
+
+      await MangaApiService.getByUser(
+        listParams({
+          page: 2,
+          search: 'one piece',
+          statusId: uuid,
+          typeId: uuid,
+          author: 'Oda',
+          artist: 'Sam',
+          username: 'ali',
+          sortBy: 'views',
+          sortOrder: 'ASC',
+        }),
+      );
+
+      const query = new URL(lastRequest().url, 'http://x').searchParams;
+      expect(Object.fromEntries(query)).toEqual({
+        page: '2',
+        search: 'one piece',
+        statusId: uuid,
+        typeId: uuid,
+        author: 'Oda',
+        artist: 'Sam',
+        username: 'ali',
+        sortBy: 'views',
+        sortOrder: 'ASC',
+      });
+    });
+
+    it('leaves out a search that is too short for the backend', async () => {
+      fetchMock.mockResolvedValue(
+        jsonResponse({
+          status: 'success',
+          data: [],
+          metadata: pageOf([]).pagination,
+        }),
+      );
+
+      await MangaApiService.getByUser(listParams({ search: 'a' }));
+
+      expect(lastRequest().url).not.toMatch(/search=/);
     });
 
     it('returns the list with its pagination', async () => {
@@ -62,7 +121,7 @@ describe('MangaApiService (dashboard requests)', () => {
         }),
       );
 
-      const result = await MangaApiService.getByUser(1);
+      const result = await MangaApiService.getByUser(listParams());
 
       expect(result.data).toHaveLength(1);
       expect(result.pagination.pages).toBe(4);
@@ -76,7 +135,7 @@ describe('MangaApiService (dashboard requests)', () => {
         ),
       );
 
-      await expect(MangaApiService.getByUser(1)).rejects.toThrow(
+      await expect(MangaApiService.getByUser(listParams())).rejects.toThrow(
         'غير مسموح لك بالقيام بهذا الإجراء',
       );
     });
@@ -84,7 +143,7 @@ describe('MangaApiService (dashboard requests)', () => {
     it('throws a default message when the server cannot be reached', async () => {
       fetchMock.mockRejectedValue(new TypeError('Failed to fetch'));
 
-      await expect(MangaApiService.getByUser(1)).rejects.toThrow();
+      await expect(MangaApiService.getByUser(listParams())).rejects.toThrow();
     });
   });
 
@@ -253,5 +312,82 @@ describe('MangaApiService (dashboard requests)', () => {
       expect(lastRequest().url).toMatch(/\/manga\/statuses$/);
       expect(statuses[0].label).toBe('مستمر');
     });
+  });
+});
+
+describe('MangaApiService (management page requests)', () => {
+  beforeEach(() => fetchMock.mockReset());
+
+  it('getManaged asks for one manga of the dashboard scope, with the session cookie', async () => {
+    fetchMock.mockResolvedValue(
+      jsonResponse({ status: 'success', data: makeManga({ id: 'm1' }) }),
+    );
+
+    const manga = await MangaApiService.getManaged('m1');
+
+    const { url, init } = lastRequest();
+    expect(url).toMatch(/\/manga\/mine\/m1$/);
+    expect(init.method).toBe('GET');
+    expect(init.credentials).toBe('include');
+    expect(manga.id).toBe('m1');
+  });
+
+  it('getManaged throws the message of the server when the manga is refused', async () => {
+    fetchMock.mockResolvedValue(
+      jsonResponse(
+        { status: 'fail', message: 'غير مسموح لك بالقيام بهذا الإجراء' },
+        { ok: false, status: 403 },
+      ),
+    );
+
+    await expect(MangaApiService.getManaged('m1')).rejects.toThrow(
+      'غير مسموح لك بالقيام بهذا الإجراء',
+    );
+  });
+
+  it('getManagedChapters asks for the chapters of that manga only, with the chapter filters', async () => {
+    fetchMock.mockResolvedValue(
+      jsonResponse({
+        status: 'success',
+        data: [],
+        metadata: pageOf([]).pagination,
+      }),
+    );
+
+    await MangaApiService.getManagedChapters('m1', {
+      ...parseChapterListParams(new URLSearchParams()),
+      number: '12',
+      mine: 'true',
+      sortBy: 'number',
+      sortOrder: 'ASC',
+    });
+
+    const { url, init } = lastRequest();
+    expect(url).toMatch(/\/manga\/mine\/m1\/chapters\?/);
+    expect(init.credentials).toBe('include');
+    const query = Object.fromEntries(new URL(url, 'http://x').searchParams);
+    expect(query).toEqual({
+      page: '1',
+      number: '12',
+      mine: 'true',
+      sortBy: 'number',
+      sortOrder: 'ASC',
+    });
+  });
+
+  it('getManagedChapters never sends the manga name: the route fixes the manga', async () => {
+    fetchMock.mockResolvedValue(
+      jsonResponse({
+        status: 'success',
+        data: [],
+        metadata: pageOf([]).pagination,
+      }),
+    );
+
+    await MangaApiService.getManagedChapters('m1', {
+      ...parseChapterListParams(new URLSearchParams()),
+    });
+
+    expect(lastRequest().url).not.toMatch(/mangaId|mangaName/);
   });
 });
