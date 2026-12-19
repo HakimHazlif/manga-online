@@ -19,6 +19,22 @@ export class PermissionsService extends BaseService<IPermission> {
     super(permissionRepository, selectPermission, 'permissions')
   }
 
+  /**
+   * The subset of `names` the role holds; ADMIN holds all of them.
+   * Use it when a middleware needs a permission its route's `restrictTo`
+   * did not ask for (`req.permissions` holds only what `restrictTo` asked).
+   */
+  async grantedPermissions(
+    role: { id: string; name?: string },
+    names: string[]
+  ): Promise<Set<string>> {
+    if (role.name === 'ADMIN') return new Set(names)
+
+    const rows = (await this.isRoleHasPermissions(role.id, names)) ?? []
+
+    return new Set(rows.map((permission) => permission.name))
+  }
+
   async isRoleHasPermissions(
     roleId: string,
     names: string[]
