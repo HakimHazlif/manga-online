@@ -13,6 +13,8 @@ import { validRequiredParams } from '../../middlewares/requests/validateRequestP
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
 import { authController } from '../user/auth/auth.module'
 import { FindChapterParams } from './dto/find-chapter.params'
+import { FindManagedChapterParams } from './dto/find-manga-chapter.params'
+import { transformManagedChapterFilter } from './utils/transformManagedChapterFilter'
 import { FindBookmarkParams } from '../bookmark/dto/find-bookmark-params.dto'
 import { FindFavoriteParams } from '../favorite/dto/find-favorite-params.dto'
 import { chapterCommentController } from '../comment/chapter/chapterComment.module'
@@ -33,6 +35,7 @@ import { searchRateLimit } from '../../middlewares/rateLimits/searchRateLimit'
 import { pageImageUploader } from '../../config/instances'
 import { SyncPagesDto } from './page/dto/sync-pages.dto'
 import { downloadRateLimit } from '../../middlewares/rateLimits/downloadRateLimit'
+import { validateOptionalSearch } from '../../middlewares/queries/validateOptionalSearch'
 
 const router = express.Router()
 
@@ -65,7 +68,8 @@ router.get(
   '/mine',
   authController.authProtect,
   permissionController.restrictTo('manage_chapters'),
-  validateFilterDto(FindChapterParams, transformChapterFilter),
+  validateFilterDto(FindManagedChapterParams, transformManagedChapterFilter),
+  validateOptionalSearch,
   applyPagination,
   applySortingParams(chapterSortingParams),
   chapterController.scopeToManageable,

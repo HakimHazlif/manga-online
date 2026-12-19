@@ -293,14 +293,36 @@ export class ChapterService extends BaseService<IChapter> {
   // Dashboard management
   // ---------------------------------------------------------------------------
 
+  /**
+   * Adds "the name or the slug contains `search`" to the filters. It goes
+   * in `AND`, so it never collides with an `OR` the filters already hold.
+   */
+  private withSearch(
+    filters: WhereCondition<IChapter> = {},
+    search?: string
+  ): WhereCondition<IChapter> {
+    if (!search) return filters
+
+    const pattern = Op.ilike(escapeLike(search.trim()))
+
+    return {
+      ...filters,
+      AND: [
+        ...(filters.AND ?? []),
+        { OR: [{ name: pattern }, { slug: pattern }] }
+      ]
+    } as WhereCondition<IChapter>
+  }
+
   /** Chapters for the dashboard list, with the manga they belong to. */
   async findManageable(
     filters?: WhereCondition<IChapter>,
     pagination?: PaginationParams,
-    sorting?: SortingParams<IChapter>
+    sorting?: SortingParams<IChapter>,
+    search?: string
   ): Promise<[IChapter[], number]> {
     return await this.chapterRepository.findAndCount({
-      where: filters,
+      where: this.withSearch(filters, search),
       select: {
         ...this.selectChapter,
         manga: { id: true, slug: true, name: true }

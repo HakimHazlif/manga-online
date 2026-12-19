@@ -21,6 +21,7 @@ import { PermissionsService } from '../permission/permissions.service'
 import HttpRequest from '../../common/interfaces/HttpRequest'
 import { WhereCondition } from '../../core/ports/RepositoryOptions'
 import { SyncPagesDto } from './page/dto/sync-pages.dto'
+import { Op } from '../../core/constants/Operators'
 import { isAdmin } from '../../utils/permissions/requestPermissions'
 
 const FORBIDDEN_MESSAGE = 'غير مسموح لك بالقيام بهذا الإجراء'
@@ -203,15 +204,63 @@ export class ChapterController extends BaseController<
     next()
   })
 
+  /**
+   * For `GET /manga/mine/:id/chapters`, after `authorizeManage`. The list
+   * holds EVERY chapter of the manga, whoever created it: seeing a chapter
+   * and managing it are different things (the edit and delete routes check
+   * ownership on their own).
+   *
+   * - Filtering by another creator (`userId`, `username`) needs
+   *   `edit_any_chapter` or `delete_any_chapter`; otherwise 403.
+   * - `mine=true` keeps the chapters of the current user, `mine=false` the
+   *   others. It replaces `userId`.
+   * - The manga comes from the route and cannot be changed by the query.
+   */
+  scopeToMangaChapters = catchAsync(async (req, res, next) => {
+    const user = req.user
+
+    if (!user) return next(new AppError(FORBIDDEN_MESSAGE, 403))
+
+    const mine: unknown = req.query.mine
+    if (mine !== undefined && mine !== 'true' && mine !== 'false')
+      return next(new AppError('قيمة mine يجب أن تكون true أو false', 400))
+
+    const granted = await this.permissionService.grantedPermissions(
+      { id: user.roleId, name: user.role?.name },
+      ['edit_any_chapter', 'delete_any_chapter']
+    )
+
+    const filters: WhereCondition<IChapter> & { user?: unknown } = {
+      ...(res.locals.filterQueries ?? {})
+    }
+
+    const filtersByOthers =
+      filters.user !== undefined ||
+      (filters.userId !== undefined && filters.userId !== user.id)
+
+    if (filtersByOthers && granted.size === 0)
+      return next(new AppError(FORBIDDEN_MESSAGE, 403))
+
+    if (mine === 'true') filters.userId = user.id
+
+    if (mine === 'false') filters.userId = Op.not(user.id) as never
+
+    res.locals.filterQueries = { ...filters, mangaId: res.locals.mangaId }
+
+    next()
+  })
+
   findManageable = catchAsync(async (req, res, next) => {
     const filters: WhereCondition<IChapter> = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams<IChapter> = res.locals.sorting
+    const search: string | undefined = res.locals.search
 
     const [results, total] = await this.service.findManageable(
       filters,
       pagination,
-      sorting
+      sorting,
+      search
     )
 
     new OkResponseWithMetadata(
