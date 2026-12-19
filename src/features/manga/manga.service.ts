@@ -229,6 +229,22 @@ export class MangaService extends BaseService<IManga> {
     return [result, totalCount]
   }
 
+  /**
+   * The cached list read (`GET /manga`). Without this override it skips the
+   * rating, bookmark and favorite counts that `findAll` adds.
+   */
+  async readAll(
+    filters?: WhereCondition<IManga>,
+    pagination?: PaginationParams,
+    sorting?: SortingParams<IManga>
+  ): Promise<[IManga[], number]> {
+    const [mangas, total] = await super.readAll(filters, pagination, sorting)
+
+    if (mangas.length === 0) return [mangas, total]
+
+    return [await this.mergeMangaStats(mangas), total]
+  }
+
   async findStats(
     id: string
   ): Promise<MangaStatics & { views: number | null }> {
