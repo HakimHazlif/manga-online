@@ -3,7 +3,7 @@
 import { usePermissions } from '@/features/permission/hooks/usePermissions';
 import { useMyChapters } from '../hooks/useMyChapters';
 import ChapterManagementPanel from './ChapterManagementPanel';
-import { CHAPTERS_PAGE_FIELDS } from './ChapterListCotrols';
+import { CHAPTERS_PAGE_FIELDS } from './ChapterListControls';
 import { useChapterListParams } from '../hooks/useChapterListParams';
 
 /** `/dashboard/chapters`: the chapters the user manages, or all of them for an "any" permission. */

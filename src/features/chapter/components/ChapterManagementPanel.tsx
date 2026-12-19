@@ -13,7 +13,7 @@ import { useChapterMutations } from '../hooks/useChapterMutations';
 import { ManagedChapter } from '../types/chapterManagement';
 import ChapterFormDialog from './ChapterFormDialog';
 import MyChapterItem from './MyChapterItem';
-import ChapterListControls, { ChapterFilterField } from './ChapterListCotrols';
+import ChapterListControls, { ChapterFilterField } from './ChapterListControls';
 
 type DialogState =
   | { type: 'create' }
