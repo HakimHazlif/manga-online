@@ -4,10 +4,20 @@ import {
 } from '@/__test__/utils/chapterDashboard';
 import { ChapterApiService } from './chapter.api.service';
 import { CHAPTER_ROUTE } from '../apis/chapter.api';
+import { parseChapterListParams } from '../utils/chapterListParams';
+import { chapterPageOf, jsonResponse } from '@/__test__/utils/dashboardManga';
+import { ManagedChapter } from '../types/chapterManagement';
 
 jest.mock('next/cache', () => ({ unstable_cache: jest.fn((fn) => fn) }));
 
 const fetchMock = global.fetch as jest.Mock;
+
+const envelope = (data: ManagedChapter[]) =>
+  jsonResponse({
+    status: 'success',
+    data,
+    metadata: chapterPageOf(data).pagination,
+  });
 
 const respond = (body: unknown, init: { status?: number } = {}) =>
   fetchMock.mockResolvedValueOnce({
@@ -28,6 +38,8 @@ beforeEach(() => fetchMock.mockReset());
 
 describe('ChapterApiService dashboard requests', () => {
   describe('getMine', () => {
+    beforeEach(() => fetchMock.mockReset());
+
     it('returns the chapters with their pagination', async () => {
       const chapter = makeManagedChapter();
       respond({
@@ -36,7 +48,9 @@ describe('ChapterApiService dashboard requests', () => {
         metadata: { pages: 4 },
       });
 
-      const result = await ChapterApiService.getMine(2);
+      const result = await ChapterApiService.getMine(
+        parseChapterListParams(new URLSearchParams('page=2')),
+      );
 
       expect(lastCall().url).toContain('/chapters/mine?page=2');
       expect(result.data).toHaveLength(1);
@@ -46,7 +60,54 @@ describe('ChapterApiService dashboard requests', () => {
     it('surfaces the server message when the request fails', async () => {
       respond({ status: 'fail', message: 'غير مسموح' }, { status: 403 });
 
-      await expect(ChapterApiService.getMine(1)).rejects.toThrow('غير مسموح');
+      await expect(
+        ChapterApiService.getMine(
+          parseChapterListParams(new URLSearchParams('page=2')),
+        ),
+      ).rejects.toThrow('غير مسموح');
+    });
+
+    it('sends the filters, search and sorting to /chapters/mine with the session cookie', async () => {
+      fetchMock.mockResolvedValue(envelope([makeManagedChapter()]));
+
+      await ChapterApiService.getMine(
+        parseChapterListParams(
+          new URLSearchParams('number=3&mangaName=one&search=ab&sort=views'),
+        ),
+      );
+
+      const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+      expect(url).toContain('/chapters/mine?');
+      expect(url).toContain('number=3');
+      expect(url).toContain('mangaName=one');
+      expect(url).toContain('search=ab');
+      expect(init.credentials).toBe('include');
+      expect(init.method).toBe('GET');
+    });
+
+    it('leaves out a search that is too short', async () => {
+      fetchMock.mockResolvedValue(envelope([]));
+
+      await ChapterApiService.getMine(
+        parseChapterListParams(new URLSearchParams('search=a')),
+      );
+
+      expect(fetchMock.mock.calls[0][0]).not.toContain('search=');
+    });
+
+    it('fails with a message when the request is refused', async () => {
+      fetchMock.mockResolvedValue(
+        jsonResponse(
+          { status: 'fail', message: 'ممنوع' },
+          { ok: false, status: 403 },
+        ),
+      );
+
+      await expect(
+        ChapterApiService.getMine(
+          parseChapterListParams(new URLSearchParams()),
+        ),
+      ).rejects.toThrow();
     });
   });
 

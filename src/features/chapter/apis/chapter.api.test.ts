@@ -33,9 +33,9 @@ describe('chapter dashboard endpoints', () => {
 
   describe('urls', () => {
     it('lists the newest chapters of the requested page first', () => {
-      expect(CHAPTER_APIS.getMine.url(3)).toBe(
-        `${CHAPTER_ROUTE}/mine?page=3&sortBy=createdAt&sortOrder=DESC`,
-      );
+      expect(
+        CHAPTER_APIS.getMine.url('page=3&sortBy=createdAt&sortOrder=DESC'),
+      ).toBe(`${CHAPTER_ROUTE}/mine?page=3&sortBy=createdAt&sortOrder=DESC`);
     });
 
     it('targets a chapter and its pages by id', () => {
