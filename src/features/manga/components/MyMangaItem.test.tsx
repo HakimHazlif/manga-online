@@ -63,12 +63,12 @@ describe('MyMangaItem: how a manga is shown', () => {
     );
   });
 
-  it('links to the chapters of the manga', () => {
-    setup({ manga: makeManga({ slug: 'one-piece' }) });
+  it('links to the management page of the manga', () => {
+    setup({ manga: makeManga({ id: 'manga-42', slug: 'one-piece' }) });
 
     expect(screen.getByRole('link')).toHaveAttribute(
       'href',
-      expect.stringContaining('one-piece'),
+      '/dashboard/manga/manga-42',
     );
   });
 });

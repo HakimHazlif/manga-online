@@ -4,6 +4,8 @@ import { usePermissions } from '@/features/permission/hooks/usePermissions';
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useSearchParams } from 'next/navigation';
+import { useMangaListParams } from '../hooks/useMangaListParams';
+import { parseMangaListParams } from '../utils/mangaListParams';
 import { useMangaMutations } from '../hooks/useMangaMutations';
 import { useMyManga } from '../hooks/useMyManga';
 import { Manga } from '../types/manga';
@@ -13,6 +15,17 @@ jest.mock('next/navigation', () => ({ useSearchParams: jest.fn() }));
 jest.mock('../../permission/hooks/usePermissions');
 jest.mock('../../dashboard/hooks/useMangaStatuses');
 jest.mock('../hooks/useMyManga');
+// The URL state has its own suites; here it is read from the mocked address.
+jest.mock('../hooks/useMangaListParams', () => ({
+  useMangaListParams: jest.fn(),
+}));
+jest.mock('./MangaListControls', () => ({
+  __esModule: true,
+  default: () => <div role="search" aria-label="عناصر التحكم" />,
+}));
+jest.mock('../../../hooks/globalState.hook', () => ({
+  useAppSelector: () => ({ id: 'user-1' }),
+}));
 jest.mock('../hooks/useMangaMutations');
 // The dialog has its own suite; here it only shows what it was opened with.
 jest.mock('./MangaFormDialog', () => ({
@@ -36,6 +49,7 @@ const permissions = usePermissions as jest.Mock;
 const statuses = useMangaStatuses as jest.Mock;
 const mutations = useMangaMutations as jest.Mock;
 const searchParams = useSearchParams as jest.Mock;
+const listParams = useMangaListParams as jest.Mock;
 
 const refetch = jest.fn();
 const removeMutate = jest.fn();
@@ -79,6 +93,9 @@ const setup = ({
     remove: { mutate: removeMutate, isPending: removing },
   });
   searchParams.mockReturnValue(new URLSearchParams(query));
+  listParams.mockReturnValue({
+    params: parseMangaListParams(new URLSearchParams(query)),
+  });
 
   return render(<MyMangaManager />);
 };
@@ -127,26 +144,32 @@ describe('MyMangaManager: how the data is shown', () => {
   it('says so when the user has no manga', () => {
     setup({ list: pageOf([]) });
 
-    expect(screen.getByText('لا توجد بيانات بعد')).toBeInTheDocument();
+    expect(screen.getByText('لا توجد مانجا مطابقة')).toBeInTheDocument();
   });
 
   describe('pages', () => {
     it('reads the first page when the address has no page', () => {
       setup();
 
-      expect(myManga).toHaveBeenCalledWith(1);
+      expect(myManga).toHaveBeenCalledWith(
+        expect.objectContaining({ page: 1 }),
+      );
     });
 
     it('reads the page named in the address', () => {
       setup({ query: 'page=3' });
 
-      expect(myManga).toHaveBeenCalledWith(3);
+      expect(myManga).toHaveBeenCalledWith(
+        expect.objectContaining({ page: 3 }),
+      );
     });
 
     it.each(['abc', '0', ''])('falls back to page 1 for page="%s"', (page) => {
       setup({ query: `page=${page}` });
 
-      expect(myManga).toHaveBeenCalledWith(1);
+      expect(myManga).toHaveBeenCalledWith(
+        expect.objectContaining({ page: 1 }),
+      );
     });
 
     it('shows the page navigation only when there is more than one page', () => {
