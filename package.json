@@ -11,8 +11,10 @@
     "test": "jest",
     "cy:open": "cypress open",
     "cy:run": "cypress run",
+    "cy:run:dashboard": "cypress run --spec \"cypress/e2e/dashboard/**/*.cy.ts\"",
     "cy:run:headless": "cypress run --headless",
     "test:e2e": "start-server-and-test dev http://localhost:3000 cy:run",
+    "test:e2e:dashboard": "start-server-and-test dev http://localhost:3000 cy:run:dashboard",
     "test:e2e:open": "start-server-and-test dev http://localhost:3000 cy:open"
   },
   "dependencies": {
