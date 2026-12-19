@@ -27,6 +27,11 @@ export class FindMangaParams extends FindParams {
 
   @Expose()
   @IsOptional()
+  @IsUUID()
+  typeId?: string
+
+  @Expose()
+  @IsOptional()
   @IsString()
   author?: string
 

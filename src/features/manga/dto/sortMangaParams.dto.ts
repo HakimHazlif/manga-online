@@ -13,6 +13,8 @@ export class SortMangaParams extends SortByParams {
   artist?: string
 
   releaseDate?: string
+
+  views?: number
 }
 
 export const mangaSortingParams = [
