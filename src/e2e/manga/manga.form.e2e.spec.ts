@@ -18,7 +18,10 @@ import {
   unknownId,
   validMangaBody
 } from '../helpers/manga.helpers'
-import { coverPath, mangaDirectory } from '../../features/manga/util/cover.file'
+import {
+  coverPath,
+  mangaDirectory
+} from '../../features/manga/utils/cover.file'
 
 const COMICTYPES_BASE = '/api/v4/comictypes'
 
