@@ -26,11 +26,24 @@ export const MANGA_API = {
     options: { method: 'GET' },
   } satisfies EndpointRequest,
 
+  // `query`: see `toMangaListQuery`.
   getByUser: {
-    url: (page: number) =>
-      `${MANGA_ROUTE}/mine?page=${page}&sortBy=createdAt&sortOrder=DESC`,
+    url: (query: string) => `${MANGA_ROUTE}/mine?${query}`,
     options: { method: 'GET', credentials: 'include' },
-  } satisfies EndpointRequest<number>,
+  } satisfies EndpointRequest<string>,
+
+  // One manga for its management page; 403 unless the user may manage it.
+  getManaged: {
+    url: (id: string) => `${MANGA_ROUTE}/mine/${id}`,
+    options: { method: 'GET', credentials: 'include' },
+  } satisfies EndpointRequest<string>,
+
+  // Every chapter of the manga, whoever created it. `query`: see `toChapterListQuery`.
+  getManagedChapters: {
+    url: ({ id, query }: { id: string; query: string }) =>
+      `${MANGA_ROUTE}/mine/${id}/chapters?${query}`,
+    options: { method: 'GET', credentials: 'include' },
+  } satisfies EndpointRequest<{ id: string; query: string }>,
 
   // multipart/form-data: manga fields, `categoryIds` (JSON array) and `cover`.
   create: {

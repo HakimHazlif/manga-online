@@ -1,4 +1,3 @@
-import { goToDedicatedRouteViaMangaSlug } from '@/config/route';
 import Link from 'next/link';
 import Image from 'next/image';
 import { LuEye, LuPencil, LuTrash2 } from 'react-icons/lu';
@@ -26,12 +25,12 @@ const MyMangaItem = ({
   onEdit,
   onDelete,
 }: MyMangaItemProps) => {
-  const { name, slug, views } = manga;
+  const { id, name, slug, views } = manga;
 
   return (
     <li className="flex items-center gap-3 rounded-xl p-2 hover:bg-surface-hover">
       <Link
-        href={goToDedicatedRouteViaMangaSlug(slug, 'chapters')}
+        href={`/dashboard/manga/${id}`}
         className="flex min-w-0 flex-1 items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-primary-400"
       >
         <Image

@@ -11,6 +11,10 @@ import {
   SyncPagesPayload,
   UpdateChapterPayload,
 } from '../types/chapterManagement';
+import {
+  ChapterListParams,
+  toChapterListQuery,
+} from '../utils/chapterListParams';
 
 export class ChapterApiService {
   static DEFAULT_ERROR_MSG: string = 'فشل في جلب الفصل';
@@ -63,13 +67,13 @@ export class ChapterApiService {
 
   // Dashboard management requests
 
-  static getMine(page: number) {
+  static getMine(params: ChapterListParams) {
     const { url, options } = CHAPTER_APIS.getMine;
 
-    return new ClientResponser().fetchMany<ManagedChapter>(url(page), {
-      options,
-      defaultErrorMsg: 'فشل الحصول على الفصول',
-    });
+    return new ClientResponser().fetchMany<ManagedChapter>(
+      url(toChapterListQuery(params)),
+      { options, defaultErrorMsg: 'فشل الحصول على الفصول' },
+    );
   }
 
   static getPages(id: string) {

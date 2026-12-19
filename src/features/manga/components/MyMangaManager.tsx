@@ -7,14 +7,16 @@ import { useMangaStatuses } from '@/features/dashboard/hooks/useMangaStatuses';
 import { usePermissions } from '@/features/permission/hooks/usePermissions';
 import { useAppSelector } from '@/hooks/globalState.hook';
 import { user } from '@/store/slices/user.slice';
-import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { LuBookOpen, LuPlus } from 'react-icons/lu';
+import { useMangaListParams } from '../hooks/useMangaListParams';
 import { useMangaMutations } from '../hooks/useMangaMutations';
 import { useMyManga } from '../hooks/useMyManga';
 import { Manga } from '../types/manga';
-import MyMangaItem from './MyMangaItem';
+import { getMangaPermissions } from '../utils/getMangaPermissions';
 import MangaFormDialog from './MangaFormDialog';
+import MangaListControls from './MangaListControls';
+import MyMangaItem from './MyMangaItem';
 
 type DialogState =
   | { type: 'create' }
@@ -23,9 +25,10 @@ type DialogState =
   | null;
 
 const MyMangaManager = () => {
-  const page = Number(useSearchParams().get('page')) || 1;
+  const { params } = useMangaListParams();
+  const { id: userId } = useAppSelector(user);
   const { permissions } = usePermissions();
-  const { data, isLoading, isError, refetch } = useMyManga(page);
+  const { data, isLoading, isError, refetch } = useMyManga(params);
   const { data: statuses = [] } = useMangaStatuses();
   const { remove } = useMangaMutations();
   const [dialog, setDialog] = useState<DialogState>(null);
@@ -33,10 +36,6 @@ const MyMangaManager = () => {
   const mangaList = data?.data ?? [];
   const totalPages = data?.pagination.pages ?? 0;
   const canAdd = permissions.has('add_manga');
-  const canEdit =
-    permissions.has('edit_manga') || permissions.has('edit_any_manga');
-  const canDelete =
-    permissions.has('delete_manga') || permissions.has('delete_any_manga');
   const statusLabels = new Map(statuses.map(({ id, label }) => [id, label]));
 
   const closeDialog = () => setDialog(null);
@@ -52,8 +51,9 @@ const MyMangaManager = () => {
         Icon={LuBookOpen}
         isLoading={isLoading}
         isError={isError}
-        isEmpty={mangaList.length === 0}
+        isEmpty={false}
         onRetry={() => refetch()}
+        toolbar={<MangaListControls />}
         action={
           canAdd && (
             <button
@@ -67,19 +67,33 @@ const MyMangaManager = () => {
           )
         }
       >
-        <ul className="space-y-1">
-          {mangaList.map((manga) => (
-            <MyMangaItem
-              key={manga.id}
-              manga={manga}
-              statusLabel={statusLabels.get(manga.statusId)}
-              canEdit={canEdit}
-              canDelete={canDelete}
-              onEdit={() => setDialog({ type: 'edit', manga })}
-              onDelete={() => setDialog({ type: 'delete', manga })}
-            />
-          ))}
-        </ul>
+        {mangaList.length === 0 ? (
+          <p className="py-8 text-center text-sm text-color-4" role="status">
+            لا توجد مانجا مطابقة
+          </p>
+        ) : (
+          <ul className="space-y-1">
+            {mangaList.map((manga) => {
+              const { canEdit, canDelete } = getMangaPermissions(
+                permissions,
+                manga,
+                userId,
+              );
+
+              return (
+                <MyMangaItem
+                  key={manga.id}
+                  manga={manga}
+                  statusLabel={statusLabels.get(manga.statusId)}
+                  canEdit={canEdit}
+                  canDelete={canDelete}
+                  onEdit={() => setDialog({ type: 'edit', manga })}
+                  onDelete={() => setDialog({ type: 'delete', manga })}
+                />
+              );
+            })}
+          </ul>
+        )}
 
         {totalPages > 1 && (
           <nav
