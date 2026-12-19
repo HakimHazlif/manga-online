@@ -22,6 +22,13 @@ router.get(
   applySortingParams(postSortingParams),
   postController.findAll
 )
+// Must stay above '/:id', otherwise "recent" is read as a post id
+router.get(
+  '/recent',
+  authController.authProtect,
+  permissionController.restrictTo('read_recent_posts'),
+  postController.findRecent
+)
 router.get(
   '/:id',
   validRequiredParams(),
@@ -36,12 +43,6 @@ router.post(
   permissionController.restrictTo('add_post'),
   validateBodyDto(CreatePostDto),
   postController.create
-)
-
-router.get(
-  '/recent',
-  permissionController.restrictTo('read_recent_posts'),
-  postController.findRecent
 )
 
 // TODO: add comment here
