@@ -42,7 +42,6 @@ export const DASHBOARD_ACCOUNTS: Record<string, string[]> = {
     'manage_chapters',
     'manage_categories',
     'manage_comictypes',
-    'manage_pages',
     'manage_users'
   ],
   overview: ['view_dashboard'],
