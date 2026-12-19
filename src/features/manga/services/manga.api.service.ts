@@ -49,10 +49,10 @@ export class MangaApiService {
     });
   }
 
-  static async getPopular(): Promise<Manga[]> {
+  static async getPopular(overrides?: RequestInit): Promise<Manga[]> {
     const fetcher = new Responser();
     const result = await fetcher.fetchMany<Manga>(MANGA_API.getPopular.url, {
-      options: MANGA_API.getPopular.options,
+      options: { ...MANGA_API.getPopular.options, ...overrides },
       defaultErrorMsg: this.DEFAULT_ERROR_MSG,
     });
 
