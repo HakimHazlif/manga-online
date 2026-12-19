@@ -27,7 +27,12 @@ const ENTITY_PREFIX = {
   post: 12,
   rating: 13,
   mangaBookmark: 14,
-  mangaFavorite: 15
+  mangaFavorite: 15,
+  mangaComment: 16,
+  chapterComment: 17,
+  postComment: 18,
+  chapterBookmark: 19,
+  chapterFavorite: 20
 } as const
 
 export type SeedEntity = keyof typeof ENTITY_PREFIX
@@ -123,7 +128,18 @@ export const PERMISSION_ACTIONS = [
   'manage_comictypes',
   'add_comictype',
   'edit_comictype',
-  'delete_comictype'
+  'delete_comictype',
+  // dashboard: route guard, sections and sidebar (appended to keep the ids above)
+  'view_dashboard',
+  'read_dashboard_stats',
+  'read_dashboard_growth',
+  'read_manga_statuses',
+  'read_recent_comments',
+  'read_recent_chapters',
+  'read_recent_posts',
+  'manage_manga',
+  'manage_chapters',
+  'manage_pages'
 ] as const
 
 // ---------------------------------------------------------------- users
