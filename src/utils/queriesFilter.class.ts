@@ -53,9 +53,23 @@ export class QueriesFilter {
     return this.operatorMap[opKey](actaulValue)
   }
 
+  private isCondition(value: unknown): boolean {
+    return (
+      typeof value === 'object' &&
+      value !== null &&
+      !Array.isArray(value) &&
+      !(value instanceof Date)
+    )
+  }
+
   giveWhere<T>(filters: FilterParams<T>): WhereCondition<T> {
     return Object.keys(filters).reduce((result, key) => {
       const value = filters[key as keyof T]
+
+      // Already a condition (an operator object or a nested relation filter):
+      // `parseValue` would flatten it to "[object Object]".
+      if (this.isCondition(value))
+        return { ...result, [key]: value as unknown as OperatorValue }
 
       if (Array.isArray(value)) {
         const condition = value.map((v: string) => {
