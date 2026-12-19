@@ -1,6 +1,6 @@
 'use client';
 
-import { MANGA_CHAPTERS_FIELDS } from '@/features/chapter/components/ChapterListCotrols';
+import { MANGA_CHAPTERS_FIELDS } from '@/features/chapter/components/ChapterListControls';
 import ChapterManagementPanel from '@/features/chapter/components/ChapterManagementPanel';
 import { useChapterListParams } from '@/features/chapter/hooks/useChapterListParams';
 import { useManagedMangaChapters } from '@/features/chapter/hooks/useMyChapters';
