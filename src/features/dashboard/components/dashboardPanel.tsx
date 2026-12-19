@@ -13,6 +13,8 @@ type DashboardPanelProps = {
   onRetry: () => void;
   className?: string;
   action?: ReactNode;
+  /** Always shown above the body, even while it loads or fails (e.g. filters). */
+  toolbar?: ReactNode;
   children: ReactNode;
 };
 
@@ -26,6 +28,7 @@ const DashboardPanel = ({
   onRetry,
   className = '',
   action,
+  toolbar,
   children,
 }: DashboardPanelProps) => {
   const renderBody = () => {
@@ -65,6 +68,8 @@ const DashboardPanel = ({
         </div>
         {action && <div className="ms-auto">{action}</div>}
       </header>
+
+      {toolbar}
 
       {renderBody()}
     </section>
