@@ -5,7 +5,7 @@ const SolidButton = ({
   children,
   paddings = 'py-2 px-3',
   color = 'text-white',
-  background = 'bg-primary-400 hover:bg-primary-300',
+  background = 'bg-primary-500 hover:bg-primary-400',
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> & {
   children: ReactNode;
