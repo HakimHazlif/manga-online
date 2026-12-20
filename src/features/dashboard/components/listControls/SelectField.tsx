@@ -1,6 +1,6 @@
 'use client';
 
-import { FIELD_CLASS } from './DebouncedInput';
+import { SELECT_CLASS } from './DebouncedInput';
 
 export type SelectOption = { value: string; label: string };
 
@@ -33,7 +33,7 @@ const SelectField = ({
       value={value}
       disabled={disabled}
       onChange={(event) => onChange(event.target.value)}
-      className={FIELD_CLASS}
+      className={SELECT_CLASS}
     >
       <option value="">{allLabel}</option>
       {options.map((option) => (

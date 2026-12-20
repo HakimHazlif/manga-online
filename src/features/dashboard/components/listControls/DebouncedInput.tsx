@@ -2,8 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-export const FIELD_CLASS =
-  'w-full rounded-lg border border-color-6/30 bg-surface-2 px-3 py-2 text-sm text-color-1 placeholder:text-color-5 focus-visible:outline-2 focus-visible:outline-primary-400 disabled:cursor-not-allowed disabled:opacity-50';
+export const CLASS_STYLE =
+  'w-full rounded-lg border border-color-6/30 bg-surface-2 px-3 text-sm text-color-1 placeholder:text-color-5 focus-visible:outline-2 focus-visible:outline-primary-400 disabled:cursor-not-allowed disabled:opacity-50';
+
+export const FIELD_CLASS = CLASS_STYLE + ' py-2';
+
+export const SELECT_CLASS = CLASS_STYLE + ' py-1';
 
 type DebouncedInputProps = {
   id: string;

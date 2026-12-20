@@ -1,7 +1,7 @@
 'use client';
 
 import { LuArrowDownWideNarrow, LuArrowUpNarrowWide } from 'react-icons/lu';
-import { FIELD_CLASS } from './DebouncedInput';
+import { SELECT_CLASS } from './DebouncedInput';
 
 export type SortOrder = 'ASC' | 'DESC';
 
@@ -34,7 +34,7 @@ const SortControl = <K extends string>({
           id={id}
           value={sortBy}
           onChange={(event) => onChange(event.target.value as K, sortOrder)}
-          className={FIELD_CLASS}
+          className={SELECT_CLASS}
         >
           {options.map((option) => (
             <option key={option.value} value={option.value}>
@@ -47,7 +47,7 @@ const SortControl = <K extends string>({
           onClick={() => onChange(sortBy, isDescending ? 'ASC' : 'DESC')}
           aria-label={isDescending ? 'ترتيب تنازلي' : 'ترتيب تصاعدي'}
           title={isDescending ? 'تنازلي' : 'تصاعدي'}
-          className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-color-6/30 bg-surface-2 text-color-3 transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-primary-400"
+          className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-color-6/30 bg-surface-2 text-color-3 transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-primary-400"
         >
           <Icon size={18} aria-hidden="true" />
         </button>
