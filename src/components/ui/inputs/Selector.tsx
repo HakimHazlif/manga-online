@@ -7,7 +7,7 @@ import { KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
 import { IoMdArrowDropdown } from 'react-icons/io';
 
 type SelectorProps<T> = {
-  title: string;
+  label: string;
   selectedValue: T;
   setSelectedValue: (value: T) => void;
   options: {
@@ -28,7 +28,7 @@ type SelectorProps<T> = {
 };
 
 const Selector = <T extends string | number | BookmarkStatus>({
-  title,
+  label,
   selectedValue,
   setSelectedValue,
   options,
@@ -108,7 +108,7 @@ const Selector = <T extends string | number | BookmarkStatus>({
         htmlFor={id}
         className={`${hideLabel ? 'sr-only' : 'block'} ${labelClassName}`}
       >
-        {title}
+        {label}
       </label>
 
       <div className="relative">

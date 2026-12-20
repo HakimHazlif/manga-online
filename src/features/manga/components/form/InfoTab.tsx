@@ -49,7 +49,7 @@ const InfoTab = () => {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Selector
-          title="الحالة"
+          label="الحالة"
           selectedValue={values.statusId}
           setSelectedValue={(value) => setFieldValue('statusId', value)}
           options={[
@@ -69,7 +69,7 @@ const InfoTab = () => {
         />
 
         <Selector
-          title="النوع (اختياري)"
+          label="النوع (اختياري)"
           selectedValue={values.typeId ?? ''}
           setSelectedValue={(value) => setFieldValue('typeId', value)}
           options={[

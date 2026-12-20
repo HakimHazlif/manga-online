@@ -73,7 +73,7 @@ const MangaBookmarkButton = ({ mangaId }: { mangaId: string }) => {
                 احفظ في مكتبتي
               </h2>
               <Selector
-                title="اختر الحالة"
+                label="اختر الحالة"
                 options={bookmarkStatusOptions}
                 selectedValue={bookmarkStatus}
                 setSelectedValue={setBookmarkStatus}
