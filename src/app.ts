@@ -43,7 +43,7 @@ app.use(helmet())
 app.use(
   cors({
     origin: 'http://localhost:3000',
-    methods: ['GET', 'POST', 'PATCH', 'DELETE'],
+    methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE'],
     credentials: true
   })
 )
@@ -157,7 +157,7 @@ app.set('io', io)
 
 // TODO: remove this before deployment.
 app.use((req: Request, res: Response, next: NextFunction) => {
-  console.log('URL:', req.originalUrl)
+  console.log('URL:', req.method, req.originalUrl)
   next()
 })
 
