@@ -10,6 +10,7 @@ import {
   Min,
   ValidateIf
 } from 'class-validator'
+import { NUMERIC_SLUG } from '../utils/patterns'
 
 export class UpdateChapterDto {
   // `null` must be rejected, which @IsOptional() would let through.
@@ -22,7 +23,7 @@ export class UpdateChapterDto {
   @Expose()
   @ValidateIf((_, value) => value !== undefined)
   @Length(3, 250)
-  @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+  @Matches(NUMERIC_SLUG)
   slug?: string
 
   @Expose()

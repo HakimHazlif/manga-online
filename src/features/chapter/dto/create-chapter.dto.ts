@@ -15,12 +15,14 @@ import {
   ValidateNested
 } from 'class-validator'
 import { CreatePageDto } from '../page/dto/create-page.dto'
+import { NUMERIC_SLUG } from '../utils/patterns'
 
 export class CreateChapterDto {
   @Expose()
   @IsNotEmpty()
   @Length(1, 250)
-  @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+  // Should matches numeric string such as "01" or "4.5"
+  @Matches(NUMERIC_SLUG)
   slug: string
 
   @Expose()

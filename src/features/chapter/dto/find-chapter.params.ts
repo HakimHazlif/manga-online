@@ -9,10 +9,11 @@ import {
 } from 'class-validator'
 import { FindParams } from '../../../common/filter.params'
 import { Expose, Type } from 'class-transformer'
+import { NUMERIC_SLUG } from '../utils/patterns'
 export class FindChapterParams extends FindParams {
   @Expose()
   @IsOptional()
-  @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+  @Matches(NUMERIC_SLUG)
   slug?: string
 
   @Expose()
