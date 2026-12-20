@@ -21,6 +21,15 @@ export const MANGA_API = {
     },
   } satisfies EndpointRequest,
 
+  /**
+   * The same list, never cached. The public pages may show a list that is a day
+   * old, but an admin acts on these rows: a cached manga may be deleted already.
+   */
+  getPopularLive: {
+    url: `${MANGA_ROUTE}?sortBy=views&limit=10`,
+    options: { method: 'GET', cache: 'no-store' },
+  } satisfies EndpointRequest,
+
   getHot: {
     url: `${MANGA_ROUTE}?hot=true`,
     options: { method: 'GET' },

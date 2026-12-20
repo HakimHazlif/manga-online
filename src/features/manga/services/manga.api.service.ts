@@ -65,6 +65,17 @@ export class MangaApiService {
     return result.data;
   }
 
+  /** For the dashboard: unlike `getPopular`, it is never served from a cache. */
+  static async getPopularLive(): Promise<Manga[]> {
+    const { url, options } = MANGA_API.getPopularLive;
+    const result = await new ClientResponser().fetchMany<Manga>(url, {
+      options,
+      defaultErrorMsg: this.DEFAULT_ERROR_MSG,
+    });
+
+    return result.data;
+  }
+
   static async getHot(): Promise<Manga[]> {
     const fetcher = new ClientResponser();
     return await fetcher.fetchOne<Manga[]>(MANGA_API.getHot.url, {
