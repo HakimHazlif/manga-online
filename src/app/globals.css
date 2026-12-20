@@ -168,6 +168,15 @@ body {
   animation: loading 2s ease-out 0.8s infinite;
 }
 
+@keyframes countdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
 @keyframes loading {
   0% {
     opacity: 0.4;
