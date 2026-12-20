@@ -155,6 +155,12 @@ mailWorker.on('failed', callFailedEvent)
 
 app.set('io', io)
 
+// TODO: remove this before deployment.
+app.use((req: Request, res: Response, next: NextFunction) => {
+  console.log('URL:', req.originalUrl)
+  next()
+})
+
 app.use('/api/v4/auth', authRouter)
 app.use('/api/v4/oauth', oauthRouter)
 app.use('/api/v4/manga', mangaRouter)
