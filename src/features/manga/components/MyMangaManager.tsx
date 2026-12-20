@@ -46,8 +46,8 @@ const MyMangaManager = () => {
   return (
     <>
       <DashboardPanel
-        title="مانجاتي"
-        description="العناوين التي أضفتها إلى الموقع"
+        title="مانجا"
+        description="العناوين التي أضيفت إلى الموقع"
         Icon={LuBookOpen}
         isLoading={isLoading}
         isError={isError}

@@ -17,7 +17,7 @@ const MangaChaptersSection = ({ mangaId }: { mangaId: string }) => {
   return (
     <ChapterManagementPanel
       title="الفصول"
-      description="جميع فصول هذه المانجا، مهما كان من أضافها"
+      description="جميع فصول هذه المانجا"
       query={query}
       fields={MANGA_CHAPTERS_FIELDS}
     />
