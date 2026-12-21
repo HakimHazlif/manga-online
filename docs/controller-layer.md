@@ -473,3 +473,19 @@ Covers uploaded before WebP covers have no file there. `app.ts` redirects `GET /
 | `GET /chapters/mine`           | the same, plus `mangaName` (a part of the manga's name); no `mine`                                                                                                                                                                      | Users without an "any" permission see only their chapters                                                                 |
 
 `search` is read by `validateOptionalSearch` (blank means no search; 2 to 200 characters). `%` and `_` match literally. The creator and the manga name are filtered in the database through a relation filter (`relationIlike`), not in memory.
+
+## Category–manga associations
+
+`manage_category_list` is the permission of the category page of the dashboard. It allows **only** binding and unbinding manga: editing and deleting a category still need `edit_category` and `delete_category`. Every route below is under `authProtect` and asks `restrictTo('manage_category_list')`; the dashboard checks the permission too, but the backend never relies on it.
+
+| Endpoint                                | Response                                                                                                                                                                                                               |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /categories/:id/manage`            | The category with `mangaCount`. `404` for an unknown category                                                                                                                                                          |
+| `GET /categories/:id/manage/manga`      | The manga bound to the category, with the filters, `search`, sorting and pagination of `GET /manga/mine`. `bound=false` lists the manga that are **not** bound (the "add manga" picker). `404` for an unknown category |
+| `POST /categories/:id/manga/:mangaId`   | `201` with `{ categoryId, mangaId }`. `404` for an unknown category or manga, `409` when already bound                                                                                                                 |
+| `DELETE /categories/:id/manga/:mangaId` | `204`. `404` when the manga is not bound. The manga is kept                                                                                                                                                            |
+| `DELETE /categories/:id/manga`          | `204`. Unbinds every manga of the category. `404` for an unknown category                                                                                                                                              |
+
+`CategoryController.scopeMangaToCategory` limits the list: it adds `categories: { some | none: { categoryId } }` to `res.locals.filterQueries` **after** the query filters, so nothing in the query can widen it, then `MangaController.findManaged` runs unchanged. Deleting a category with manga bound is still refused with `409` (`CategoryService.deleteById`).
+
+The e2e seeds know the permission (`PERMISSION_ACTIONS`, and the `full` and `curator` dashboard accounts).
