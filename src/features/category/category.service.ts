@@ -1,6 +1,7 @@
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { ICategory, ICategoryWithMangaCount } from './category.interface'
 import { ICategoryManga } from './categoryManga.interface'
+import { IManga } from '../manga/manga.interface'
 import { BaseService } from '../../core/services/base.service'
 import {
   SelectConfig,
@@ -16,7 +17,8 @@ import AppError from '../../utils/error/AppError'
 export class CategoryService extends BaseService<ICategory> {
   constructor(
     protected readonly categoryRepository: IBaseRepository<ICategory>,
-    private readonly categoryMangaRepository: IBaseRepository<ICategoryManga>
+    private readonly categoryMangaRepository: IBaseRepository<ICategoryManga>,
+    private readonly mangaRepository: IBaseRepository<IManga>
   ) {
     const selectCategory: SelectConfig<ICategory> = {
       ...commonSelector,
@@ -56,6 +58,76 @@ export class CategoryService extends BaseService<ICategory> {
       })),
       total
     ]
+  }
+
+  /** Throws a 404 when the category does not exist. */
+  async assertExists(id: string): Promise<void> {
+    await this.findOneOrFail({ where: { id }, select: { id: true } })
+  }
+
+  /** One category with the number of manga bound to it. */
+  async findOneWithMangaCount(id: string): Promise<ICategoryWithMangaCount> {
+    const category = await this.findOneOrFail({ where: { id } })
+
+    const mangaCount = await this.categoryMangaRepository.getCount({
+      where: { categoryId: id }
+    })
+
+    return { ...category, mangaCount }
+  }
+
+  /** Binds a manga to a category. Both must exist and not be bound yet. */
+  async bindManga(
+    categoryId: string,
+    mangaId: string
+  ): Promise<Pick<ICategoryManga, 'categoryId' | 'mangaId'>> {
+    await this.assertExists(categoryId)
+
+    const manga = await this.mangaRepository.findOne({
+      where: { id: mangaId },
+      select: { id: true }
+    })
+
+    if (!manga) throw new AppError('لم يتم العثور على المانجا', 404)
+
+    const link = await this.categoryMangaRepository.findOne({
+      where: { categoryId, mangaId },
+      select: { categoryId: true }
+    })
+
+    if (link) throw new AppError('المانجا مرتبطة بهذا التصنيف مسبقا', 409)
+
+    await this.categoryMangaRepository.createOne({
+      data: { categoryId, mangaId }
+    })
+    await this.invalidateCache()
+
+    return { categoryId, mangaId }
+  }
+
+  /** Removes the link between a manga and a category (the manga is kept). */
+  async unbindManga(categoryId: string, mangaId: string): Promise<void> {
+    const { affected } = await this.categoryMangaRepository.delete({
+      categoryId,
+      mangaId
+    })
+
+    if (affected === 0)
+      throw new AppError('المانجا غير مرتبطة بهذا التصنيف', 404)
+
+    await this.invalidateCache()
+  }
+
+  /** Removes every link of a category. Returns how many were removed. */
+  async unbindAllManga(categoryId: string): Promise<number> {
+    await this.assertExists(categoryId)
+
+    const { affected } = await this.categoryMangaRepository.delete({
+      categoryId
+    })
+    await this.invalidateCache()
+
+    return affected
   }
 
   /**
