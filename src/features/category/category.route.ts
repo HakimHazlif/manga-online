@@ -14,11 +14,12 @@ import {
 } from '../../middlewares/queries/applyPaginationAndSorting.middleware'
 import { mangaController } from '../manga/manga.module'
 import { FindMangaByCategoryId } from './dto/catergoryParam.dto'
-import {
-  mangaSortingParams,
-  SortMangaParams
-} from '../manga/dto/sortMangaParams.dto'
+import { mangaSortingParams } from '../manga/dto/sortMangaParams.dto'
 import { categorySotringParams } from './dto/sortCategory.params'
+import { CategoryMangaParams } from './dto/category-manga.params'
+import { FindCategoryMangaParams } from './dto/find-category-manga.params'
+import { transformCategoryMangaFilter } from './utils/transformCategoryMangaFilter'
+import { validateOptionalSearch } from '../../middlewares/queries/validateOptionalSearch'
 
 const router = express.Router()
 
@@ -57,6 +58,49 @@ router.get(
 )
 
 router.use(authController.authProtect)
+
+// Category–manga associations. `manage_category_list` allows only binding and
+// unbinding: it never allows editing or deleting the category itself.
+router.get(
+  '/:id/manage',
+  permissionController.restrictTo('manage_category_list'),
+  validRequiredParams(),
+  categoryController.findOneForManagement
+)
+
+router.get(
+  '/:id/manage/manga',
+  permissionController.restrictTo('manage_category_list'),
+  validRequiredParams(),
+  validateFilterDto(FindCategoryMangaParams, transformCategoryMangaFilter),
+  validateOptionalSearch,
+  applyPagination,
+  applySortingParams(mangaSortingParams),
+  categoryController.scopeMangaToCategory,
+  mangaController.findManaged
+)
+
+router
+  .route('/:id/manga')
+  .delete(
+    permissionController.restrictTo('manage_category_list'),
+    validRequiredParams(),
+    categoryController.unbindAllManga
+  )
+
+router
+  .route('/:id/manga/:mangaId')
+  .post(
+    permissionController.restrictTo('manage_category_list'),
+    validRequiredParams(CategoryMangaParams),
+    categoryController.bindManga
+  )
+  .delete(
+    permissionController.restrictTo('manage_category_list'),
+    validRequiredParams(CategoryMangaParams),
+    categoryController.unbindManga
+  )
+
 router
   .route('/:id')
   .patch(
