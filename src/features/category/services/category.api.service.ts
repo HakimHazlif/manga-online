@@ -1,4 +1,5 @@
 import { ClientResponser } from '@/lib/api/clientResponse';
+import { Manga } from '@/features/manga/types/manga';
 import {
   Category,
   CreateCategoryBody,
@@ -52,6 +53,51 @@ export class CategoryApiService {
     await new ClientResponser().fetchOne(url(id), {
       options,
       defaultErrorMsg: 'فشل حذف التصنيف',
+    });
+  }
+
+  static getManagedOne(id: string) {
+    const { url, options } = CATEGORY_API.getManagedOne;
+
+    return new ClientResponser().fetchOne<ManagedCategory>(url(id), {
+      options,
+      defaultErrorMsg: 'فشل الحصول على التصنيف',
+    });
+  }
+
+  static getManagedManga(id: string, query: string) {
+    const { url, options } = CATEGORY_API.getManagedManga;
+
+    return new ClientResponser().fetchMany<Manga>(url({ id, query }), {
+      options,
+      defaultErrorMsg: 'فشل الحصول على مانجا التصنيف',
+    });
+  }
+
+  static async bindManga(id: string, mangaId: string): Promise<void> {
+    const { url, options } = CATEGORY_API.bindManga;
+
+    await new ClientResponser().fetchOne(url({ id, mangaId }), {
+      options,
+      defaultErrorMsg: 'فشل ربط المانجا بالتصنيف',
+    });
+  }
+
+  static async unbindManga(id: string, mangaId: string): Promise<void> {
+    const { url, options } = CATEGORY_API.unbindManga;
+
+    await new ClientResponser().fetchOne(url({ id, mangaId }), {
+      options,
+      defaultErrorMsg: 'فشل فك ارتباط المانجا بالتصنيف',
+    });
+  }
+
+  static async unbindAllManga(id: string): Promise<void> {
+    const { url, options } = CATEGORY_API.unbindAllManga;
+
+    await new ClientResponser().fetchOne(url(id), {
+      options,
+      defaultErrorMsg: 'فشل فك ارتباط مانجا التصنيف',
     });
   }
 }
