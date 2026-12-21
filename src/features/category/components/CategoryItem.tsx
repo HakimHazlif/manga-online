@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { useId } from 'react';
 import { LuPencil, LuTrash2 } from 'react-icons/lu';
 import { ManagedCategory } from '../types/category';
@@ -7,6 +8,8 @@ const ACTION_BUTTON =
 
 type CategoryItemProps = {
   category: ManagedCategory;
+  /** `manage_category_list`: the name opens the category's page. */
+  canOpen: boolean;
   canEdit: boolean;
   canDelete: boolean;
   onEdit: () => void;
@@ -15,6 +18,7 @@ type CategoryItemProps = {
 
 const CategoryItem = ({
   category,
+  canOpen,
   canEdit,
   canDelete,
   onEdit,
@@ -28,7 +32,16 @@ const CategoryItem = ({
     <li className="flex items-center gap-3 rounded-xl p-2 hover:bg-surface-hover">
       <div className="min-w-0 flex-1">
         <p className="truncate font-semibold">
-          <bdi>{name}</bdi>
+          {canOpen ? (
+            <Link
+              href={`/dashboard/categories/${category.id}`}
+              className="rounded-lg hover:text-primary-600 focus-visible:outline-2 focus-visible:outline-primary-400"
+            >
+              <bdi>{name}</bdi>
+            </Link>
+          ) : (
+            <bdi>{name}</bdi>
+          )}
         </p>
         <p className="flex flex-wrap items-center gap-x-3 text-sm text-color-4">
           <bdi dir="ltr" className="max-w-full truncate">

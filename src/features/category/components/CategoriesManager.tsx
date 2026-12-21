@@ -30,6 +30,7 @@ const CategoriesManager = () => {
   const categories = data?.data ?? [];
   const totalPages = data?.pagination.pages ?? 0;
   const canAdd = permissions.has('add_category');
+  const canOpen = permissions.has('manage_category_list');
   const canEdit = permissions.has('edit_category');
   const canDelete = permissions.has('delete_category');
 
@@ -76,6 +77,7 @@ const CategoriesManager = () => {
             <CategoryItem
               key={category.id}
               category={category}
+              canOpen={canOpen}
               canEdit={canEdit}
               canDelete={canDelete}
               onEdit={() => setDialog({ type: 'edit', category })}
