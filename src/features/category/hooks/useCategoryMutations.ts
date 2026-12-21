@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 import { CategoryApiService } from '../services/category.api.service';
 import { CreateCategoryBody, UpdateCategoryBody } from '../types/category';
 import { CATEGORIES_QUERY_KEY } from './useCategories';
+import { MANAGED_CATEGORY_QUERY_KEY } from './useCategoryManga';
 import { MANAGED_CATEGORIES_QUERY_KEY } from './useManagedCategories';
 
 const toastError = (fallback: string) => (error: Error) =>
@@ -16,6 +17,7 @@ export const useCategoryMutations = () => {
   const refresh = () => {
     [
       MANAGED_CATEGORIES_QUERY_KEY,
+      MANAGED_CATEGORY_QUERY_KEY,
       CATEGORIES_QUERY_KEY,
       MY_MANGA_QUERY_KEY,
     ].forEach((key) => queryClient.invalidateQueries({ queryKey: [key] }));
