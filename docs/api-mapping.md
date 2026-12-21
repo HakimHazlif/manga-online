@@ -59,6 +59,27 @@ The `/dashboard/manga` page lists manga with `GET /manga/mine` and creates, edit
 - **Cover**: one image per manga. The backend converts it to WebP and serves it at `/img/manga/{slug}/cover.webp` (`getCoverUrlFormat`). Covers that were never uploaded this way are redirected by the backend to the legacy host.
 - The form sends `FormData` built by `toMangaFormData` (`src/features/manga/utils`).
 
+### Dashboard category details
+
+`/dashboard/categories/[id]` shows one category and the manga bound to it. The page is opened with `manage_category_list` (checked by `DashboardGuard` through `dashboardDetailPages`, so `manage_categories` is neither needed nor enough). `manage_category_list` only binds and unbinds manga: the edit and delete buttons of the category still need `edit_category` and `delete_category`. The backend checks each permission again.
+
+| Action              | Request                                         | Permission             |
+| :------------------ | :---------------------------------------------- | :--------------------- |
+| Category and count  | `GET /categories/{id}/manage`                   | `manage_category_list` |
+| Its manga           | `GET /categories/{id}/manage/manga?...`         | `manage_category_list` |
+| Manga to add        | `GET /categories/{id}/manage/manga?bound=false` | `manage_category_list` |
+| Bind one manga      | `POST /categories/{id}/manga/{mangaId}`         | `manage_category_list` |
+| Unbind one manga    | `DELETE /categories/{id}/manga/{mangaId}`       | `manage_category_list` |
+| Unbind all manga    | `DELETE /categories/{id}/manga`                 | `manage_category_list` |
+| Edit the category   | `PATCH /categories/{id}`                        | `edit_category`        |
+| Delete the category | `DELETE /categories/{id}`                       | `delete_category`      |
+
+- The manga list takes the same query as `/dashboard/manga` (`toMangaListQuery`), so `MangaListControls` and `useMangaListParams` are reused; the backend limits every query to the category.
+- Unbinding cannot be undone, so every unbind (one, the selected ones, all) opens `UnbindConfirmation`, whose confirm button is disabled for 7 seconds and shows the seconds left. The manga themselves are never deleted.
+- There is no bulk unbind endpoint: the selected manga are unbound with one request each.
+- The category cannot be deleted while it has manga: the button is disabled while `mangaCount` is above `0`, and the backend answers `409`.
+- The "add manga" popup (`BindMangaDialog`) keeps its search and page in local state, not in the URL.
+
 ### Dashboard comic type management
 
 The `/dashboard/comictypes` page is shown to users with `manage_comictypes`. Buttons are shown according to the permissions below. The label has 2 to 250 characters.
