@@ -6,7 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { ReactNode, useEffect, useState } from 'react';
 import Spinner from '@/components/ui/loading/Spinner';
 import { useDashboard } from '@/context/dashboardProvider.context';
-import { dashboardNavs } from '@/constants/dashboardNavs';
+import { dashboardDetailPages, dashboardNavs } from '@/constants/dashboardNavs';
 import { usePermissions } from '@/features/permission/hooks/usePermissions';
 
 const DashboardGuard = ({ children }: { children: ReactNode }) => {
@@ -37,10 +37,16 @@ const DashboardGuard = ({ children }: { children: ReactNode }) => {
     setPermissionsResolved(true);
   }, [isError, isLoading, permissions, setAllowedPages]);
 
-  const isPathAllowed = allowedPages.some(({ href }) => {
-    if (href === '/dashboard') return pathname === href;
-    return pathname === href || pathname.startsWith(`${href}/`);
-  });
+  const detailPage = dashboardDetailPages.find(({ href }) =>
+    pathname.startsWith(`${href}/`),
+  );
+
+  const isPathAllowed = detailPage
+    ? permissions.has(detailPage.permission)
+    : allowedPages.some(({ href }) => {
+        if (href === '/dashboard') return pathname === href;
+        return pathname === href || pathname.startsWith(`${href}/`);
+      });
 
   useEffect(() => {
     if (!sessionChecked) return;

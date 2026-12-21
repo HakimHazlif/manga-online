@@ -68,3 +68,14 @@ export const dashboardNavs: DashboardPage[] = [
     permission: 'manage_users',
   },
 ];
+
+/**
+ * Pages below a dashboard page that ask for their own permission: the one of
+ * the page above does not open them, and they do not need it.
+ */
+export const dashboardDetailPages = [
+  {
+    href: '/dashboard/categories',
+    permission: 'manage_category_list',
+  },
+] as const;
