@@ -138,7 +138,8 @@ export const PERMISSION_ACTIONS = [
   'read_recent_chapters',
   'read_recent_posts',
   'manage_manga',
-  'manage_chapters'
+  'manage_chapters',
+  'manage_category_list'
 ] as const
 
 // ---------------------------------------------------------------- users

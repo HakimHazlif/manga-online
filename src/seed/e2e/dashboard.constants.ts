@@ -41,6 +41,7 @@ export const DASHBOARD_ACCOUNTS: Record<string, string[]> = {
     'manage_hot_manga',
     'manage_chapters',
     'manage_categories',
+    'manage_category_list',
     'manage_comictypes',
     'manage_users'
   ],
@@ -56,6 +57,7 @@ export const DASHBOARD_ACCOUNTS: Record<string, string[]> = {
     'view_dashboard',
     'manage_hot_manga',
     'manage_categories',
+    'manage_category_list',
     'manage_comictypes'
   ],
   /** has section and page permissions, but NOT `view_dashboard` */
