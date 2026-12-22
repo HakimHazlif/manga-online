@@ -1,22 +1,23 @@
-import type { NextConfig } from 'next';
+import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
   reactStrictMode: true,
+  output: "standalone", // required by the Docker image (node server.js)
   env: {
-    CLIENT_URL: 'http://localhost:3000',
-    SITE_URL: 'https://www.onma.me', // This only for developement mode to read images
+    CLIENT_URL: "http://localhost:3000",
+    SITE_URL: "https://www.onma.me", // This only for developement mode to read images
     SERVER_URL: process.env.SERVER_URL,
     SERVER_API_BASE: process.env.SERVER_API_BASE,
   },
   experimental: {
-    optimizePackageImports: ['@chakra-ui/react'],
+    optimizePackageImports: ["@chakra-ui/react"],
   },
   productionBrowserSourceMaps: false,
   async rewrites() {
     return [
       {
-        source: '/img/:path*',
+        source: "/img/:path*",
         destination: `${process.env.SERVER_URL}/img/:path*`,
       },
     ];
@@ -24,8 +25,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: '/manga/:slug',
-        destination: '/manga/:slug/sub/chapters#chapter-info',
+        source: "/manga/:slug",
+        destination: "/manga/:slug/sub/chapters#chapter-info",
         permanent: true,
       },
     ];
@@ -33,30 +34,30 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: 'http',
-        hostname: 'localhost',
-        port: '8500',
-        pathname: '/**',
+        protocol: "http",
+        hostname: "localhost",
+        port: "8500",
+        pathname: "/**",
       },
       {
-        protocol: 'https',
-        hostname: 'www.onma.me',
-        port: '',
-        pathname: '/**',
+        protocol: "https",
+        hostname: "www.onma.me",
+        port: "",
+        pathname: "/**",
       },
       {
         // google users
-        protocol: 'https',
-        hostname: 'lh3.googleusercontent.com',
-        port: '',
-        pathname: '/**',
+        protocol: "https",
+        hostname: "lh3.googleusercontent.com",
+        port: "",
+        pathname: "/**",
       },
       {
         // X users
-        protocol: 'https',
-        hostname: 'pbs.twimg.com',
-        port: '',
-        pathname: '/**',
+        protocol: "https",
+        hostname: "pbs.twimg.com",
+        port: "",
+        pathname: "/**",
       },
     ],
   },
