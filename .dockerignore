@@ -1,0 +1,15 @@
+node_modules
+.next
+coverage
+.nyc_output
+.git
+.claude
+.agents
+.env
+.env.*
+cypress
+cypress.env.json
+docs
+*.log
+Dockerfile
+.dockerignore
