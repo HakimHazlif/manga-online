@@ -277,6 +277,15 @@ Start the e2e containers (`docker compose up -d postgres-e2e redis-e2e`) before 
 
 The backing services (databases and Redis) run in Docker containers defined in `docker-compose.yml`, so the only thing you have to install on your machine is Docker.
 
+### Production image
+
+The `Dockerfile` has two targets: `runner` (the API, `node dist/src/server.js`, non-root, port 8500) and `migrate` (a one-off job that runs `prisma migrate deploy`). Page images and covers are written to `/app/public`, so mount a volume there. The compose files for the dev, test and prod environments and the nginx configuration live in the `manga-online-deploy` repository.
+
+```sh
+docker build --target runner -t manga-online-backend .
+docker build --target migrate -t manga-online-backend-migrate .
+```
+
 ### Requirements
 
 - Docker Engine with Docker Compose v2 (the `docker compose` command)
