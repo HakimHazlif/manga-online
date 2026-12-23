@@ -1,0 +1,40 @@
+import { Chapter } from '@/features/chapter/types/chapter';
+
+export const chapters: Chapter[] = [
+  {
+    id: 1,
+    slug: 'the-imposible-man1',
+    name: 'الرجل المستحيل',
+    number: '01',
+    volume: 1,
+    views: 200,
+    mangaId: 1,
+    userId: 1,
+    createdAt: new Date('2025-02-25'),
+    updatedAt: new Date('2025-02-25'),
+  },
+  {
+    id: 2,
+    slug: 'the-imposible-man2',
+    name: 'القوة الكاسحة',
+    number: '02',
+    volume: 1,
+    views: 200,
+    mangaId: 1,
+    userId: 1,
+    createdAt: new Date('2025-02-25'),
+    updatedAt: new Date('2025-02-25'),
+  },
+  {
+    id: 3,
+    slug: 'the-imposible-man3',
+    name: 'أدغال',
+    number: '03',
+    volume: 1,
+    views: 200,
+    mangaId: 1,
+    userId: 1,
+    createdAt: new Date('2025-02-25'),
+    updatedAt: new Date('2025-02-25'),
+  },
+];

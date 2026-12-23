@@ -1,0 +1,226 @@
+@import 'tailwindcss';
+/* @import '@radix-ui/themes/styles.css'; */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffee;
+  --foreground: white;
+
+  --surface-1: #eaeadb;
+  --surface-2: #eaeae3;
+  --surface-3: #fffff7;
+  --surface-hover: #e1e0d4;
+  --toaster: #fdfdec;
+
+  --text-1: black;
+  --text-2: #101828;
+  --text-3: #1e2939;
+  --text-4: #364153;
+  --text-5: #4a5565;
+  --text-6: #6a7282;
+
+  --almanai: var(--font-almarai);
+  --cairo: var(--font-cairo);
+
+  --primary-50: #ffdcdf;
+  --primary-100: #feaab1;
+  --primary-200: #ff848e;
+  --primary-300: #f35f6c;
+  --primary-400: #de4753;
+  --primary-500: #c1333f;
+  --primary-600: #a22a34;
+  --primary-700: #85212a;
+  --primary-800: #5e161c;
+  --primary-900: #440f13;
+  --primary-950: #26080a;
+}
+
+@media (prefers-color-scheme: dark) {
+  .dark {
+    --background: #111e27;
+    --foreground: black;
+
+    /* popups + search +  */
+    --surface-1: #1b2733;
+    /* elements inside surface 1 */
+    --surface-2: #1f2f3c;
+    --surface-3: #25323d;
+    --toaster: #526270;
+    --surface-hover: #202b36;
+
+    --text-1: white;
+    --text-2: #e5e7eb;
+    --text-3: #d1d5dc;
+    --text-4: #99a1af;
+    --text-5: #6a7282;
+    --text-6: #4a5565;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+
+  /* For containers like cards, panels, or popups */
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-hover: var(--surface-hover);
+
+  /* text color hierarchy */
+  --color-color-1: var(--text-1);
+  --color-color-2: var(--text-2);
+  --color-color-3: var(--text-3);
+  --color-color-4: var(--text-4);
+  --color-color-5: var(--text-5);
+  --color-color-6: var(--text-6);
+
+  /* font families */
+  --font-almanai: var(--font-almarai);
+  --font-cairo: var(--font-cairo);
+
+  --color-primary-50: #ffdcdf;
+  --color-primary-100: #feaab1;
+  --color-primary-200: #ff848e;
+  --color-primary-300: #f35f6c;
+  --color-primary-400: #de4753;
+  --color-primary-500: #c1333f;
+  --color-primary-600: #a22a34;
+  --color-primary-700: #85212a;
+  --color-primary-800: #5e161c;
+  --color-primary-900: #440f13;
+  --color-primary-950: #26080a;
+
+  --text-xs: 10px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 18px;
+
+  --breakpoint-xs: 26.5625rem; /* 425px */
+  --breakpoint-base: 51.875rem; /* 830px */
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-1);
+  font-family: var(--font-cairo), sans-serif;
+  direction: rtl;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+.direction-ltr {
+  direction: ltr;
+}
+
+/* padding-x and positive-left have the same responsive dimensions */
+.padding-x {
+  @apply px-2 sm:px-4 md:px-6 lg:px-10 xl:px-20;
+}
+
+.positive-left {
+  @apply -left-2 sm:-left-4 md:-left-6 lg:-left-10 xl:-left-20;
+}
+
+.an-spin {
+  animation: spin 1.6s linear infinite;
+}
+
+.masking {
+  mask-image: linear-gradient(black, black, transparent);
+  -webkit-mask-image: linear-gradient(black, black, transparent);
+  filter: drop-shadow(0px 5px 10px rgba(0, 0, 0, 0.5));
+}
+.top-masking {
+  mask-image: linear-gradient(to top, black, black, transparent);
+  -webkit-mask-image: linear-gradient(to top, black, black, black, transparent);
+  filter: drop-shadow(0px 5px 10px rgba(0, 0, 0, 0.5));
+}
+.right-masking {
+  mask-image: linear-gradient(to right, black, black, transparent);
+  -webkit-mask-image: linear-gradient(to right, black, black, transparent);
+}
+.left-masking {
+  mask-image: linear-gradient(to left, black, black, transparent);
+  -webkit-mask-image: linear-gradient(to left, black, black, transparent);
+}
+
+.edge-masking {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black,
+    black,
+    transparent
+  );
+  mask-image: linear-gradient(to right, transparent, black, black, transparent);
+}
+.mask-shadow {
+  filter: drop-shadow(0px 5px 10px rgba(0, 0, 0, 0.5));
+}
+
+.header-gradient {
+  background-image: linear-gradient(to bottom, var(--foreground), transparent);
+}
+
+.skeleton {
+  animation: loading 2s ease-out 0.8s infinite;
+}
+
+@keyframes countdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes loading {
+  0% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.4;
+  }
+}
+
+.scrollbar-custom,
+.scrollbar-custom-1 {
+  overflow-y: auto;
+}
+
+.scrollbar-custom::-webkit-scrollbar,
+.scrollbar-custom-1::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-custom::-webkit-scrollbar-track {
+  background: #feaab1;
+  border-radius: 10px;
+}
+.scrollbar-custom-1::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 10px;
+}
+
+.scrollbar-custom::-webkit-scrollbar-thumb {
+  background: #85212a;
+  border-radius: 10px;
+}
+.scrollbar-custom-1::-webkit-scrollbar-thumb {
+  background: #696969;
+  border-radius: 10px;
+}
+
+.scrollbar-custom::-webkit-scrollbar-button,
+.scrollbar-custom-1::-webkit-scrollbar-button {
+  display: none;
+}

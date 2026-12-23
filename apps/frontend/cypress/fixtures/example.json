@@ -1,0 +1,24 @@
+{
+  "data": [
+    {
+      "id": 1,
+      "username": "John Doe",
+      "email": "john.doe@examp.com",
+      "bio": "",
+      "avatar": "",
+      "createdAt": "25-06-2025",
+      "updatedAt": "25-06-2025",
+      "lastLogin": "25-06-2025"
+    },
+    {
+      "id": 2,
+      "username": "Jane Smith",
+      "email": "janesmith@examp.com",
+      "bio": "",
+      "avatar": "",
+      "createdAt": "20-06-2025",
+      "updatedAt": "20-06-2025",
+      "lastLogin": "20-06-2025"
+    }
+  ]
+}
