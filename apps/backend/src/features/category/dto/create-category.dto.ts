@@ -1,7 +1,8 @@
 import { Expose } from 'class-transformer'
 import { IsNotEmpty, IsString, Length, Matches } from 'class-validator'
+import type { CreateCategoryBody } from '@manga-online/contracts'
 
-export class CreateCategoryDto {
+export class CreateCategoryDto implements CreateCategoryBody {
   @Expose()
   @Length(2, 50)
   @IsNotEmpty()

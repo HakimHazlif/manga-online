@@ -1,17 +1,7 @@
+import type { Category } from '@manga-online/contracts'
 import { IManga } from '../manga/manga.interface'
-import { ICategoryManga } from './categoryManga.interface'
 
-export interface ICategory {
-  id: string
-
-  name: string
-
-  slug: string
-
-  createdAt: Date
-
-  updatedAt: Date
-
+export interface ICategory extends Category<Date> {
   manga: IManga[]
 }
 
