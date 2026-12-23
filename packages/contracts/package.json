@@ -1,0 +1,22 @@
+{
+  "name": "@manga-online/contracts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enums and types shared by the Manga Online backend and frontend",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -p tsconfig.json --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
