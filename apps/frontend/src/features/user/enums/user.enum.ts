@@ -1,18 +1,13 @@
-/** Mirrors the backend `UserStatus` enum. */
-export enum UserStatus {
-  Active = 'active',
-  Inactive = 'inactive',
-  Banned = 'banned',
-}
+import { UserStatus } from '@manga-online/contracts';
 
 export const USER_STATUS_LABELS: Record<UserStatus, string> = {
-  [UserStatus.Active]: 'نشط',
-  [UserStatus.Inactive]: 'معطّل',
-  [UserStatus.Banned]: 'محظور',
+  [UserStatus.active]: 'نشط',
+  [UserStatus.inactive]: 'معطّل',
+  [UserStatus.banned]: 'محظور',
 };
 
 export const USER_STATUS_HINTS: Record<UserStatus, string> = {
-  [UserStatus.Active]: 'يستطيع المستخدم تسجيل الدخول واستخدام الموقع',
-  [UserStatus.Inactive]: 'حساب معطّل: لا يستطيع المستخدم تسجيل الدخول',
-  [UserStatus.Banned]: 'حساب محظور بسبب انتهاك الشروط: يُنهى تسجيل دخوله فوراً',
+  [UserStatus.active]: 'يستطيع المستخدم تسجيل الدخول واستخدام الموقع',
+  [UserStatus.inactive]: 'حساب معطّل: لا يستطيع المستخدم تسجيل الدخول',
+  [UserStatus.banned]: 'حساب محظور بسبب انتهاك الشروط: يُنهى تسجيل دخوله فوراً',
 };

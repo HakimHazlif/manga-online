@@ -10,14 +10,13 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { LuUsers } from 'react-icons/lu';
 import { useUserMutations } from '../hooks/useUserMutations';
-import { ManagedUser } from '../types/userManagement';
 import { getModerationRights } from '../utils/userProtection';
 import UserDeleteDialog from './UserDeleteDialog';
 import UserRow from './UserRow';
 import UserStatusDialog from './UserStatusDialog';
 import UsersFilters from './UsersFilters';
 import { useManagedUsers } from '../hooks/useManagedUsers';
-import { UserStatus } from '../enums/user.enum';
+import { UserStatus, ManagedUser } from '@manga-online/contracts';
 
 type DialogState =
   | { type: 'status'; user: ManagedUser }

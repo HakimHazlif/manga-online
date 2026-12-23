@@ -4,12 +4,8 @@ import { CancelButton } from '@/components/ui/buttons/CancelButton';
 import SolidButton from '@/components/ui/buttons/SolidButton';
 import Spinner from '@/components/ui/loading/Spinner';
 import { useId, useState } from 'react';
-import {
-  UserStatus,
-  USER_STATUS_HINTS,
-  USER_STATUS_LABELS,
-} from '../enums/user.enum';
-import { ManagedUser } from '../types/userManagement';
+import { USER_STATUS_HINTS, USER_STATUS_LABELS } from '../enums/user.enum';
+import { ManagedUser, UserStatus } from '@manga-online/contracts';
 
 type UserStatusDialogProps = {
   user: ManagedUser;

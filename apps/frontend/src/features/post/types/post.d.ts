@@ -1,4 +1,4 @@
-import { MemeberUser } from '@/features/user/types/user';
+import { MemeberUser } from '@manga-online/contracts';
 
 export interface RecentPost {
   id: string;

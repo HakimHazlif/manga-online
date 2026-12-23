@@ -3,7 +3,7 @@
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import CommentReaction from './CommentReaction';
 import ReplyButton from './ReplyButton';
-import { MemeberUser } from '@/features/user/types/user';
+import { MemberUser } from '@manga-online/contracts';
 import CommentOptions from './CommentOptions';
 import CommentFormik from '@/features/comment/components/CommentFormik';
 import { useCommentContext } from '@/context/CommentsProvider.context';
@@ -24,7 +24,7 @@ const CommentActions = ({
   parentCommentId,
   isHidden = false,
 }: {
-  user: MemeberUser;
+  user: MemberUser;
   commentId: string;
   usersReaction: ReactionResponse[];
   parentCommentId?: string;

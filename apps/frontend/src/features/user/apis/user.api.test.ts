@@ -1,6 +1,6 @@
 import { API_BASE } from '@/config/api';
 import { USER_APIS, USER_ROUTE } from './user.api';
-import { UserStatus } from '../enums/user.enum';
+import { UserStatus } from '@manga-online/contracts';
 
 const parse = (url: string) => new URL(url, 'http://localhost');
 
@@ -38,7 +38,7 @@ describe('USER_APIS.getManaged', () => {
 
   test('sends the search text and the status filter', () => {
     const { searchParams } = parse(
-      url({ page: 2, q: 'sara', status: UserStatus.Banned }),
+      url({ page: 2, q: 'sara', status: UserStatus.banned }),
     );
 
     expect(searchParams.get('q')).toBe('sara');
@@ -78,7 +78,7 @@ describe('USER_APIS.updateStatus', () => {
   });
 
   test('is a credentialed PATCH', () => {
-    const request = options(UserStatus.Banned);
+    const request = options(UserStatus.banned);
 
     expect(request.method).toBe('PATCH');
     expect(request.credentials).toBe('include');

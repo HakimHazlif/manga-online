@@ -7,7 +7,7 @@ import {
 import { UserApiService } from '../services/user.api.service';
 import { MANAGED_USERS_QUERY_KEY, useManagedUsers } from './useManagedUsers';
 import { createQueryWrapper } from '@/__test__/utils/chapterDashboard';
-import { UserStatus } from '../enums/user.enum';
+import { UserStatus } from '@manga-online/contracts';
 
 jest.mock('../services/user.api.service', () => ({
   UserApiService: { getManaged: jest.fn() },
@@ -48,7 +48,7 @@ describe('useManagedUsers', () => {
   test('requests the page it was given and exposes the result', async () => {
     const page = fakeUsersPage([fakeManagedUser()], { pages: 3 });
     getManaged.mockResolvedValue(page);
-    const query = { page: 2, q: 'sara', status: UserStatus.Banned };
+    const query = { page: 2, q: 'sara', status: UserStatus.banned };
     const { Wrapper } = createQueryWrapper();
 
     const { result } = renderHook(() => useManagedUsers(query), {

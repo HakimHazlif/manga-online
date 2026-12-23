@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { UserStatus, USER_STATUS_LABELS } from '../enums/user.enum';
+import { USER_STATUS_LABELS } from '../enums/user.enum';
+import { UserStatus } from '@manga-online/contracts';
 import UserStatusBadge from './UserStatusBadge';
 
 describe('UserStatusBadge', () => {
@@ -28,16 +29,16 @@ describe('UserStatusBadge', () => {
   test('marks a ban as a danger and an active account as fine', () => {
     render(
       <>
-        <UserStatusBadge status={UserStatus.Banned} />
-        <UserStatusBadge status={UserStatus.Active} />
+        <UserStatusBadge status={UserStatus.banned} />
+        <UserStatusBadge status={UserStatus.active} />
       </>,
     );
 
     expect(
-      screen.getByText(USER_STATUS_LABELS[UserStatus.Banned]).className,
+      screen.getByText(USER_STATUS_LABELS[UserStatus.banned]).className,
     ).toMatch(/red/);
     expect(
-      screen.getByText(USER_STATUS_LABELS[UserStatus.Active]).className,
+      screen.getByText(USER_STATUS_LABELS[UserStatus.active]).className,
     ).toMatch(/green/);
   });
 });

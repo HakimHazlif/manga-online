@@ -5,7 +5,7 @@ import { UserApiService } from '../services/user.api.service';
 import { MANAGED_USERS_QUERY_KEY } from './useManagedUsers';
 import { useUserMutations } from './useUserMutations';
 import { createQueryWrapper } from '@/__test__/utils/chapterDashboard';
-import { UserStatus } from '../enums/user.enum';
+import { UserStatus } from '@manga-online/contracts';
 
 jest.mock('react-hot-toast', () => ({
   __esModule: true,
@@ -58,7 +58,7 @@ describe('useUserMutations.changeStatus', () => {
     act(() => {
       result.current.changeStatus.mutate({
         id: 'user-1',
-        status: UserStatus.Banned,
+        status: UserStatus.banned,
       });
     });
 
@@ -67,7 +67,7 @@ describe('useUserMutations.changeStatus', () => {
     );
     expect(updateStatus).toHaveBeenCalledWith({
       id: 'user-1',
-      status: UserStatus.Banned,
+      status: UserStatus.banned,
     });
     expect(invalidate).not.toHaveBeenCalled();
     expect(toast.success).not.toHaveBeenCalled();
@@ -82,7 +82,7 @@ describe('useUserMutations.changeStatus', () => {
     await act(async () => {
       await result.current.changeStatus.mutateAsync({
         id: 'user-1',
-        status: UserStatus.Inactive,
+        status: UserStatus.inactive,
       });
     });
 
@@ -106,7 +106,7 @@ describe('useUserMutations.changeStatus', () => {
     await act(async () => {
       result.current.changeStatus.mutate({
         id: 'admin-1',
-        status: UserStatus.Banned,
+        status: UserStatus.banned,
       });
     });
 
@@ -123,7 +123,7 @@ describe('useUserMutations.changeStatus', () => {
     await act(async () => {
       result.current.changeStatus.mutate({
         id: 'user-1',
-        status: UserStatus.Banned,
+        status: UserStatus.banned,
       });
     });
 
@@ -138,7 +138,7 @@ describe('useUserMutations.changeStatus', () => {
       .mockRejectedValueOnce(new Error('network'))
       .mockResolvedValueOnce({});
     const { result } = setup();
-    const args = { id: 'user-1', status: UserStatus.Banned };
+    const args = { id: 'user-1', status: UserStatus.banned };
 
     await act(async () => {
       result.current.changeStatus.mutate(args);

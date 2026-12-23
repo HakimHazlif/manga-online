@@ -6,7 +6,7 @@ import { PasswordForgetData } from '@/features/auth/schemas/emailOrUsernameSchem
 import { EmailFormData } from '@/features/auth/schemas/emailSchema';
 import { PasswordFormData } from '@/features/auth/schemas/passwordsSchema';
 import { UpdateUsernameFormData } from '@/features/auth/schemas/updateUsername.schema';
-import { UserData } from '@/features/user/types/user';
+import { UserData } from '@manga-online/contracts';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { ResendTokenBody } from '../types/ResendTokenBody';
 import { ConfirmEmailArgs } from '../types/confirmEmail';

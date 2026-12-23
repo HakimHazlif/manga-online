@@ -2,7 +2,7 @@
 
 import CommentableButton from '@/components/ui/buttons/CommentableButton';
 import { useAppSelector } from '@/hooks/globalState.hook';
-import { MemeberUser } from '@/features/user/types/user';
+import { MemberUser } from '@manga-online/contracts';
 import { useState } from 'react';
 import { SlOptions } from 'react-icons/sl';
 import { user as currentUser } from '../../../store/slices/user.slice';
@@ -24,7 +24,7 @@ const CommentOptions = ({
   parentCommentId,
   isHidden = false,
 }: {
-  user: MemeberUser;
+  user: MemberUser;
   commentId: string;
   parentCommentId?: string;
   isHidden?: boolean;

@@ -2,7 +2,8 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
 import UsersFilters from './UsersFilters';
-import { USER_STATUS_LABELS, UserStatus } from '../enums/user.enum';
+import { USER_STATUS_LABELS } from '../enums/user.enum';
+import { UserStatus } from '@manga-online/contracts';
 
 const setup = (props: Partial<Parameters<typeof UsersFilters>[0]> = {}) => {
   const onSearchChange = jest.fn();
@@ -33,7 +34,7 @@ describe('UsersFilters', () => {
   });
 
   test('shows the values it is given', () => {
-    setup({ search: 'sara', status: UserStatus.Banned });
+    setup({ search: 'sara', status: UserStatus.banned });
 
     expect(screen.getByRole('searchbox')).toHaveValue('sara');
     expect(screen.getByRole('combobox')).toHaveValue('banned');
@@ -63,14 +64,14 @@ describe('UsersFilters', () => {
 
     await userEvent.selectOptions(
       screen.getByRole('combobox'),
-      USER_STATUS_LABELS[UserStatus.Inactive],
+      USER_STATUS_LABELS[UserStatus.inactive],
     );
 
-    expect(onStatusChange).toHaveBeenCalledWith(UserStatus.Inactive);
+    expect(onStatusChange).toHaveBeenCalledWith(UserStatus.inactive);
   });
 
   test('reports an empty status when "all" is chosen again', async () => {
-    const { onStatusChange } = setup({ status: UserStatus.Banned });
+    const { onStatusChange } = setup({ status: UserStatus.banned });
 
     await userEvent.selectOptions(screen.getByRole('combobox'), 'الكل');
 

@@ -1,4 +1,4 @@
-import { User, UserData } from '@/features/user/types/user';
+import { User, UserData } from '@manga-online/contracts';
 import { Theme } from '@manga-online/contracts';
 
 export class UserResponse {
@@ -10,7 +10,6 @@ export class UserResponse {
         id: this.userResponse.id,
         providerId: this.userResponse.providerId,
         authProvider: this.userResponse.authProvider,
-        role: this.userResponse.role,
         username: this.userResponse.username,
         email: this.userResponse.email,
         bio: this.userResponse.bio,

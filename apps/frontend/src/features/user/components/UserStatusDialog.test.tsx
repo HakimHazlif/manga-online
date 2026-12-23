@@ -2,15 +2,12 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
 import { fakeManagedUser } from '@/__test__/utils/fakeManagedUser';
-import {
-  UserStatus,
-  USER_STATUS_HINTS,
-  USER_STATUS_LABELS,
-} from '../enums/user.enum';
+import { USER_STATUS_HINTS, USER_STATUS_LABELS } from '../enums/user.enum';
+import { UserStatus } from '@manga-online/contracts';
 import UserStatusDialog from './UserStatusDialog';
 
 const setup = (
-  status: UserStatus = UserStatus.Active,
+  status: UserStatus = UserStatus.active,
   props: Partial<Parameters<typeof UserStatusDialog>[0]> = {},
 ) => {
   const onClose = jest.fn();
@@ -68,41 +65,41 @@ describe('UserStatusDialog: what it shows', () => {
   );
 
   test('puts the focus inside the dialog on the current status', () => {
-    setup(UserStatus.Banned);
+    setup(UserStatus.banned);
 
-    expect(radio(UserStatus.Banned)).toHaveFocus();
+    expect(radio(UserStatus.banned)).toHaveFocus();
   });
 });
 
 describe('UserStatusDialog: choosing and saving', () => {
   test('cannot save while the status is unchanged', () => {
-    setup(UserStatus.Active);
+    setup(UserStatus.active);
 
     expect(saveButton()).toBeDisabled();
   });
 
   test('can save once another status is chosen', async () => {
-    setup(UserStatus.Active);
+    setup(UserStatus.active);
 
-    await userEvent.click(radio(UserStatus.Banned));
+    await userEvent.click(radio(UserStatus.banned));
 
     expect(saveButton()).toBeEnabled();
   });
 
   test('cannot save again after going back to the current status', async () => {
-    setup(UserStatus.Active);
+    setup(UserStatus.active);
 
-    await userEvent.click(radio(UserStatus.Banned));
-    await userEvent.click(radio(UserStatus.Active));
+    await userEvent.click(radio(UserStatus.banned));
+    await userEvent.click(radio(UserStatus.active));
 
     expect(saveButton()).toBeDisabled();
   });
 
   test.each([
-    [UserStatus.Active, UserStatus.Banned],
-    [UserStatus.Active, UserStatus.Inactive],
-    [UserStatus.Banned, UserStatus.Active],
-    [UserStatus.Inactive, UserStatus.Banned],
+    [UserStatus.active, UserStatus.banned],
+    [UserStatus.active, UserStatus.inactive],
+    [UserStatus.banned, UserStatus.active],
+    [UserStatus.inactive, UserStatus.banned],
   ])('saves the new status when going from %s to %s', async (from, to) => {
     const { onSave } = setup(from);
 
@@ -114,7 +111,7 @@ describe('UserStatusDialog: choosing and saving', () => {
   });
 
   test('saves nothing when the form is submitted with the status unchanged', () => {
-    const { onSave } = setup(UserStatus.Active);
+    const { onSave } = setup(UserStatus.active);
 
     fireEvent.submit(screen.getByRole('dialog'));
 
@@ -122,21 +119,21 @@ describe('UserStatusDialog: choosing and saving', () => {
   });
 
   test('saves with the keyboard: arrow to a status, then Enter', async () => {
-    const { onSave } = setup(UserStatus.Active);
+    const { onSave } = setup(UserStatus.active);
 
     // focus is already on the current status
     await userEvent.keyboard('{ArrowDown}');
     const chosen = Object.values(UserStatus).find((s) => radio(s).checked);
     await userEvent.keyboard('{Enter}');
 
-    expect(chosen).not.toBe(UserStatus.Active);
+    expect(chosen).not.toBe(UserStatus.active);
     expect(onSave).toHaveBeenCalledWith(chosen);
   });
 });
 
 describe('UserStatusDialog: while saving', () => {
   test('replaces the label with a spinner and disables the submit button', () => {
-    setup(UserStatus.Active, { isSaving: true });
+    setup(UserStatus.active, { isSaving: true });
 
     expect(screen.getByRole('status', { name: 'loading' })).toBeInTheDocument();
     expect(screen.queryByText('حفظ')).not.toBeInTheDocument();
@@ -149,16 +146,16 @@ describe('UserStatusDialog: while saving', () => {
   });
 
   test('never sends a second save, even if the form is submitted anyway', () => {
-    const { onSave } = setup(UserStatus.Active, { isSaving: true });
+    const { onSave } = setup(UserStatus.active, { isSaving: true });
 
-    fireEvent.click(radio(UserStatus.Banned));
+    fireEvent.click(radio(UserStatus.banned));
     fireEvent.submit(screen.getByRole('dialog'));
 
     expect(onSave).not.toHaveBeenCalled();
   });
 
   test('can still be cancelled', async () => {
-    const { onClose } = setup(UserStatus.Active, { isSaving: true });
+    const { onClose } = setup(UserStatus.active, { isSaving: true });
 
     await userEvent.click(screen.getByRole('button', { name: 'إلغاء' }));
 
@@ -170,7 +167,7 @@ describe('UserStatusDialog: leaving', () => {
   test('closes with the cancel button, saving nothing', async () => {
     const { onClose, onSave } = setup();
 
-    await userEvent.click(radio(UserStatus.Banned));
+    await userEvent.click(radio(UserStatus.banned));
     await userEvent.click(screen.getByRole('button', { name: 'إلغاء' }));
 
     expect(onClose).toHaveBeenCalledTimes(1);

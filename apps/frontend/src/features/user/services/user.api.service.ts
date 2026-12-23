@@ -2,12 +2,12 @@ import { API_BASE } from '@/config/api';
 import { Responser } from '@/lib/api/fetcher';
 import { UserResponse } from '@/features/user/utils/userResponse.class';
 import { BioFormData } from '@/features/user/schemas/bioSchema';
-import { UserData } from '@/features/user/types/user';
+import { UserData } from '@manga-online/contracts';
 import { Theme, UserStatus } from '@manga-online/contracts';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { ClientResponser } from '@/lib/api/clientResponse';
 import { USER_APIS } from '../apis/user.api';
-import { ManagedUser, ManagedUsersQuery } from '../types/userManagement';
+import { ManagedUser, ManagedUsersQuery } from '@manga-online/contracts';
 
 const URL_API = `${API_BASE}/users`;
 

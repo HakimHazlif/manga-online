@@ -1,5 +1,5 @@
 import { USER_PERMISSIONS } from '../constants/userPermissions';
-import { ManagedUser } from '../types/userManagement';
+import { ManagedUser } from '@manga-online/contracts';
 
 export type ModerationRights = {
   canChangeStatus: boolean;

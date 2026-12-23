@@ -13,10 +13,10 @@ import {
 import { createTestStore } from '@/__test__/utils/testStore';
 import { initialState } from '@/store/slices/user.slice';
 import { UserApiService } from '../services/user.api.service';
-import { ManagedUser } from '../types/userManagement';
 import UsersManager from './UsersManager';
 import { USER_PERMISSIONS } from '../constants/userPermissions';
-import { USER_STATUS_LABELS, UserStatus } from '../enums/user.enum';
+import { USER_STATUS_LABELS } from '../enums/user.enum';
+import { UserStatus, ManagedUser } from '@manga-online/contracts';
 import { createTestQueryClient } from '@/__test__/utils/createProvidersWrapper';
 
 const mockReplace = jest.fn();
@@ -182,22 +182,22 @@ describe('UsersManager: before, while and after the data arrives', () => {
   test('shows the status of each user', async () => {
     getManaged.mockResolvedValue(
       fakeUsersPage([
-        regular({ id: 'a', username: 'alpha', status: UserStatus.Active }),
-        regular({ id: 'b', username: 'beta', status: UserStatus.Banned }),
-        regular({ id: 'c', username: 'gamma', status: UserStatus.Inactive }),
+        regular({ id: 'a', username: 'alpha', status: UserStatus.active }),
+        regular({ id: 'b', username: 'beta', status: UserStatus.banned }),
+        regular({ id: 'c', username: 'gamma', status: UserStatus.inactive }),
       ]),
     );
     renderManager();
     await waitForTable();
 
     expect(
-      within(rowOf('alpha')).getByText(USER_STATUS_LABELS[UserStatus.Active]),
+      within(rowOf('alpha')).getByText(USER_STATUS_LABELS[UserStatus.active]),
     ).toBeInTheDocument();
     expect(
-      within(rowOf('beta')).getByText(USER_STATUS_LABELS[UserStatus.Banned]),
+      within(rowOf('beta')).getByText(USER_STATUS_LABELS[UserStatus.banned]),
     ).toBeInTheDocument();
     expect(
-      within(rowOf('gamma')).getByText(USER_STATUS_LABELS[UserStatus.Inactive]),
+      within(rowOf('gamma')).getByText(USER_STATUS_LABELS[UserStatus.inactive]),
     ).toBeInTheDocument();
   });
 
@@ -422,14 +422,14 @@ describe('UsersManager: filtering', () => {
 
     await userEvent.selectOptions(
       screen.getByRole('combobox', { name: 'الحالة' }),
-      USER_STATUS_LABELS[UserStatus.Banned],
+      USER_STATUS_LABELS[UserStatus.banned],
     );
 
     await waitFor(() =>
       expect(getManaged).toHaveBeenCalledWith({
         page: 1,
         q: undefined,
-        status: UserStatus.Banned,
+        status: UserStatus.banned,
       }),
     );
   });
@@ -443,14 +443,14 @@ describe('UsersManager: filtering', () => {
           id: 'z',
           username: 'zed',
           email: 'zed@example.com',
-          status: UserStatus.Banned,
+          status: UserStatus.banned,
         }),
       ]),
     );
 
     await userEvent.selectOptions(
       screen.getByRole('combobox', { name: 'الحالة' }),
-      USER_STATUS_LABELS[UserStatus.Banned],
+      USER_STATUS_LABELS[UserStatus.banned],
     );
 
     expect(
@@ -468,7 +468,7 @@ describe('UsersManager: filtering', () => {
 
     await userEvent.selectOptions(
       screen.getByRole('combobox', { name: 'الحالة' }),
-      USER_STATUS_LABELS[UserStatus.Banned],
+      USER_STATUS_LABELS[UserStatus.banned],
     );
 
     expect(mockReplace).toHaveBeenCalledWith('/dashboard/users?keep=1');
@@ -480,7 +480,7 @@ describe('UsersManager: filtering', () => {
 
     await userEvent.selectOptions(
       screen.getByRole('combobox', { name: 'الحالة' }),
-      USER_STATUS_LABELS[UserStatus.Banned],
+      USER_STATUS_LABELS[UserStatus.banned],
     );
 
     expect(mockReplace).not.toHaveBeenCalled();
@@ -493,7 +493,7 @@ describe('UsersManager: filtering', () => {
 
     await userEvent.selectOptions(
       screen.getByRole('combobox', { name: 'الحالة' }),
-      USER_STATUS_LABELS[UserStatus.Inactive],
+      USER_STATUS_LABELS[UserStatus.inactive],
     );
 
     expect(mockReplace).toHaveBeenCalledWith('/dashboard/users');
@@ -529,7 +529,7 @@ describe('UsersManager: changing a status (before, while, after)', () => {
 
   test('before: the dialog starts on the current status of that very user', async () => {
     getManaged.mockResolvedValue(
-      fakeUsersPage([regular({ status: UserStatus.Banned })]),
+      fakeUsersPage([regular({ status: UserStatus.banned })]),
     );
     renderManager();
     await waitForTable();
@@ -538,7 +538,7 @@ describe('UsersManager: changing a status (before, while, after)', () => {
 
     expect(
       screen.getByRole<HTMLInputElement>('radio', {
-        name: new RegExp(USER_STATUS_LABELS[UserStatus.Banned]),
+        name: new RegExp(USER_STATUS_LABELS[UserStatus.banned]),
       }).checked,
     ).toBe(true);
   });
@@ -561,35 +561,35 @@ describe('UsersManager: changing a status (before, while, after)', () => {
     await waitForTable();
     await openStatusDialog();
 
-    await chooseAndSave(UserStatus.Banned);
+    await chooseAndSave(UserStatus.banned);
 
     expect(updateStatus).toHaveBeenCalledWith({
       id: 'user-1',
-      status: UserStatus.Banned,
+      status: UserStatus.banned,
     });
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     expect(screen.getByRole('status', { name: 'loading' })).toBeInTheDocument();
     expect(toast.success).not.toHaveBeenCalled();
     expect(getManaged).toHaveBeenCalledTimes(1);
     expect(
-      within(rowOf('reader')).getByText(USER_STATUS_LABELS[UserStatus.Active]),
+      within(rowOf('reader')).getByText(USER_STATUS_LABELS[UserStatus.active]),
     ).toBeInTheDocument();
 
     await act(async () =>
-      pending.resolve(regular({ status: UserStatus.Banned })),
+      pending.resolve(regular({ status: UserStatus.banned })),
     );
   });
 
   test('after success: closes the dialog, says so, reloads the list and shows the new status', async () => {
     renderManager();
     await waitForTable();
-    updateStatus.mockResolvedValue(regular({ status: UserStatus.Banned }));
+    updateStatus.mockResolvedValue(regular({ status: UserStatus.banned }));
     getManaged.mockResolvedValue(
-      fakeUsersPage([me(), regular({ status: UserStatus.Banned }), admin()]),
+      fakeUsersPage([me(), regular({ status: UserStatus.banned }), admin()]),
     );
     await openStatusDialog();
 
-    await chooseAndSave(UserStatus.Banned);
+    await chooseAndSave(UserStatus.banned);
 
     await waitFor(() =>
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument(),
@@ -598,7 +598,7 @@ describe('UsersManager: changing a status (before, while, after)', () => {
     await waitFor(() => expect(getManaged).toHaveBeenCalledTimes(2));
     expect(
       await within(rowOf('reader')).findByText(
-        USER_STATUS_LABELS[UserStatus.Banned],
+        USER_STATUS_LABELS[UserStatus.banned],
       ),
     ).toBeInTheDocument();
   });
@@ -611,7 +611,7 @@ describe('UsersManager: changing a status (before, while, after)', () => {
     await waitForTable();
     await openStatusDialog();
 
-    await chooseAndSave(UserStatus.Banned);
+    await chooseAndSave(UserStatus.banned);
 
     await waitFor(() =>
       expect(toast.error).toHaveBeenCalledWith(
@@ -625,18 +625,18 @@ describe('UsersManager: changing a status (before, while, after)', () => {
     expect(toast.success).not.toHaveBeenCalled();
     expect(getManaged).toHaveBeenCalledTimes(1);
     expect(
-      within(rowOf('reader')).getByText(USER_STATUS_LABELS[UserStatus.Active]),
+      within(rowOf('reader')).getByText(USER_STATUS_LABELS[UserStatus.active]),
     ).toBeInTheDocument();
   });
 
   test('after failure: the same dialog can be saved again, and then closes', async () => {
     updateStatus
       .mockRejectedValueOnce(new Error('network'))
-      .mockResolvedValueOnce(regular({ status: UserStatus.Banned }));
+      .mockResolvedValueOnce(regular({ status: UserStatus.banned }));
     renderManager();
     await waitForTable();
     await openStatusDialog();
-    await chooseAndSave(UserStatus.Banned);
+    await chooseAndSave(UserStatus.banned);
     await waitFor(() => expect(toast.error).toHaveBeenCalled());
 
     await userEvent.click(screen.getByRole('button', { name: 'حفظ' }));
@@ -659,11 +659,11 @@ describe('UsersManager: changing a status (before, while, after)', () => {
     await waitForTable();
     await openStatusDialog('beta');
 
-    await chooseAndSave(UserStatus.Inactive);
+    await chooseAndSave(UserStatus.inactive);
 
     expect(updateStatus).toHaveBeenCalledWith({
       id: 'b',
-      status: UserStatus.Inactive,
+      status: UserStatus.inactive,
     });
   });
 });

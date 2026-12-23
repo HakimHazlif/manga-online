@@ -3,7 +3,7 @@ import { Responser } from '@/lib/api/fetcher';
 import { UserResponse } from '@/features/user/utils/userResponse.class';
 import { OAuthProviders } from '@manga-online/contracts';
 import { OAuthCallbackParams } from '@/features/auth/_oauth/types/oauth';
-import { UserData } from '@/features/user/types/user';
+import { UserData } from '@manga-online/contracts';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 // TODO: there a codition in Fetcher that if credentials is 'include' then use fetchWithAuth.

@@ -1,5 +1,6 @@
 import { LuSearch } from 'react-icons/lu';
-import { USER_STATUS_LABELS, UserStatus } from '../enums/user.enum';
+import { USER_STATUS_LABELS } from '../enums/user.enum';
+import { UserStatus } from '@manga-online/contracts';
 
 const FIELD =
   'rounded-lg border border-color-6/40 bg-surface-2 px-3 py-2 text-sm text-color-1 focus-visible:outline-2 focus-visible:outline-primary-400';

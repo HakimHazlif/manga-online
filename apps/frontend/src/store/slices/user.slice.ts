@@ -3,7 +3,7 @@
 import { Theme } from '@manga-online/contracts';
 import { createSlice, isAnyOf } from '@reduxjs/toolkit';
 import { RootState } from '../store';
-import { User } from '@/features/user/types/user';
+import { User } from '@manga-online/contracts';
 import { AuthApiService } from '@/features/auth/services/auth.api.service';
 import { UserApiService } from '@/features/user/services/user.api.service';
 import { OAuthApiService } from '@/features/auth/_oauth/services/oauth.api.service';

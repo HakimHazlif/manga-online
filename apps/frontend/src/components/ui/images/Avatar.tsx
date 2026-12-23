@@ -2,7 +2,7 @@
 
 import { useAppSelector } from '@/hooks/globalState.hook';
 import { user } from '@/store/slices/user.slice';
-import { MemeberUser } from '@/features/user/types/user';
+import { MemberUser } from '@manga-online/contracts';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
@@ -66,7 +66,7 @@ const MemberAvatar = ({
   size = 2,
   className = '',
 }: {
-  user: MemeberUser;
+  user: MemberUser;
   size?: number;
   className?: string;
 }) => {

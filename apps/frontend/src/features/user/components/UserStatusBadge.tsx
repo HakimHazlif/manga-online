@@ -1,9 +1,10 @@
-import { USER_STATUS_LABELS, UserStatus } from '../enums/user.enum';
+import { USER_STATUS_LABELS } from '../enums/user.enum';
+import { UserStatus } from '@manga-online/contracts';
 
 const STATUS_STYLES: Record<UserStatus, string> = {
-  [UserStatus.Active]: 'bg-green-500/15 text-green-700 dark:text-green-300',
-  [UserStatus.Inactive]: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
-  [UserStatus.Banned]: 'bg-red-500/15 text-red-700 dark:text-red-300',
+  [UserStatus.active]: 'bg-green-500/15 text-green-700 dark:text-green-300',
+  [UserStatus.inactive]: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
+  [UserStatus.banned]: 'bg-red-500/15 text-red-700 dark:text-red-300',
 };
 
 // The label carries the meaning; the colour is only a reinforcement.

@@ -5,9 +5,9 @@ import {
   fakeAdminUser,
   fakeManagedUser,
 } from '@/__test__/utils/fakeManagedUser';
-import { ManagedUser } from '../types/userManagement';
 import UserRow from './UserRow';
-import { USER_STATUS_LABELS, UserStatus } from '../enums/user.enum';
+import { USER_STATUS_LABELS } from '../enums/user.enum';
+import { UserStatus, ManagedUser } from '@manga-online/contracts';
 import { INVALID_DATE_PLACEHOLDER } from '../utils/formatUserDate';
 
 type Props = Partial<Parameters<typeof UserRow>[0]>;

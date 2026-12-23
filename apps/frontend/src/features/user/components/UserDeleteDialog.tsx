@@ -5,7 +5,7 @@ import SolidButton from '@/components/ui/buttons/SolidButton';
 import Spinner from '@/components/ui/loading/Spinner';
 import { useId, useState } from 'react';
 import { FaTrashAlt } from 'react-icons/fa';
-import { ManagedUser } from '../types/userManagement';
+import { ManagedUser } from '@manga-online/contracts';
 
 type UserDeleteDialogProps = {
   user: ManagedUser;

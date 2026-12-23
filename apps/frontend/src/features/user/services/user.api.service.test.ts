@@ -1,4 +1,4 @@
-import { UserStatus } from '../enums/user.enum';
+import { UserStatus } from '@manga-online/contracts';
 import { USER_APIS } from '../apis/user.api';
 import {
   fakeManagedUser,
@@ -23,7 +23,7 @@ beforeEach(() => {
 });
 
 describe('UserApiService.getManaged', () => {
-  const query = { page: 2, q: 'sara', status: UserStatus.Banned };
+  const query = { page: 2, q: 'sara', status: UserStatus.banned };
 
   test('lists users through the management endpoint and returns the page', async () => {
     const page = fakeUsersPage([fakeManagedUser()], { page: 2, pages: 4 });
@@ -52,11 +52,11 @@ describe('UserApiService.getManaged', () => {
 
 describe('UserApiService.updateStatus', () => {
   test('patches the status of the given user', async () => {
-    const updated = fakeManagedUser({ status: UserStatus.Banned });
+    const updated = fakeManagedUser({ status: UserStatus.banned });
     mockFetchOne.mockResolvedValue(updated);
 
     await expect(
-      UserApiService.updateStatus({ id: 'user-1', status: UserStatus.Banned }),
+      UserApiService.updateStatus({ id: 'user-1', status: UserStatus.banned }),
     ).resolves.toBe(updated);
 
     const [url, config] = mockFetchOne.mock.calls[0];
@@ -71,7 +71,7 @@ describe('UserApiService.updateStatus', () => {
     mockFetchOne.mockRejectedValue(new Error('حسابات المشرفين محمية'));
 
     await expect(
-      UserApiService.updateStatus({ id: 'admin-1', status: UserStatus.Banned }),
+      UserApiService.updateStatus({ id: 'admin-1', status: UserStatus.banned }),
     ).rejects.toThrow('حسابات المشرفين محمية');
   });
 });

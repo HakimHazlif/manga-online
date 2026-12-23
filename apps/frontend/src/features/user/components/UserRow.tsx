@@ -1,6 +1,6 @@
 import Avatar from '@/components/ui/images/Avatar';
 import { LuShieldCheck, LuTrash2, LuUserCog } from 'react-icons/lu';
-import { ManagedUser } from '../types/userManagement';
+import { ManagedUser } from '@manga-online/contracts';
 import { formatUserDate } from '../utils/formatUserDate';
 import { isAdminUser } from '../utils/userProtection';
 import UserStatusBadge from './UserStatusBadge';

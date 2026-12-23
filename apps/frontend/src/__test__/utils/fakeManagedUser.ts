@@ -1,5 +1,5 @@
 import { UserStatus } from '@manga-online/contracts';
-import { ManagedUser } from '@/features/user/types/userManagement';
+import { ManagedUser } from '@manga-online/contracts';
 
 export const ADMIN_ROLE = { id: 'role-admin', name: 'ADMIN' };
 export const USER_ROLE = { id: 'role-user', name: 'USER' };
