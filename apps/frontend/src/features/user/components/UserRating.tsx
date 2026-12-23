@@ -7,7 +7,7 @@ import RatingPopup from '../../rating/components/RatingPopup';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import { useResizeStars } from '@/hooks/useResizeStars';
 import { usePopup } from '@/hooks/usePopup';
-import { trimRatingDecimals } from '@/features/rating/types/utils/trimRatingDecimals';
+import { trimRatingDecimals } from '@/features/rating/utils/trimRatingDecimals';
 import { useMangaRating } from '@/features/rating/hooks/useMangaRating.hook';
 
 const UserRating = ({ mangaId }: { mangaId: string }) => {

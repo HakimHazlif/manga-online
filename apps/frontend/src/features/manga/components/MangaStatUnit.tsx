@@ -5,7 +5,7 @@ import { ReactNode } from 'react';
 import { BsBookmarkCheckFill } from 'react-icons/bs';
 import { FaHeart, FaRegEye } from 'react-icons/fa';
 import { FaStar } from 'react-icons/fa6';
-import { trimRatingDecimals } from '@/features/rating/types/utils/trimRatingDecimals';
+import { trimRatingDecimals } from '@/features/rating/utils/trimRatingDecimals';
 import { formatMangaStat } from '../utils/formatMangaStat';
 import { MangaRating } from '@manga-online/contracts';
 
