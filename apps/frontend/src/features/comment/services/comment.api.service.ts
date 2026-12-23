@@ -7,7 +7,7 @@ import { CreateCommentArgs, CreateCommentBody } from '../types/createComment';
 import { Comment } from '../types/comment';
 import { WriteCommentArgs } from '../types/WriteCommentArgs';
 import { InsertCommentImage, WriteCommentImage } from '../types/commentImage';
-import { MetadataType } from '@/types/Metadata';
+import { PaginationMetadata } from '@manga-online/contracts';
 import { CommentApis } from '../types/comment.api';
 import { CommentableTypes, UpdateCommentBody } from '@manga-online/contracts';
 
@@ -43,7 +43,7 @@ export abstract class CommentApiService {
     referenceId: string;
     commentId?: string | null;
     page: number;
-  }): Promise<{ data: Comment[]; pagination: MetadataType }> {
+  }): Promise<{ data: Comment[]; pagination: PaginationMetadata }> {
     const fetcher = new Responser();
     return await fetcher.fetchMany<Comment>(
       this.COMMENT_API.getAll.url(getArgs),

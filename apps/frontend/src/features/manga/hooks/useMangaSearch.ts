@@ -2,7 +2,7 @@ import { Manga } from '@/features/manga/types/manga';
 import { ChangeEvent, RefObject, useRef, useState } from 'react';
 import { useClickOutside } from '../../../hooks/useClickOutside';
 import { useSearchQuery } from '../../../hooks/useSearchQuery';
-import { MetadataType } from '@/types/Metadata';
+import { PaginationMetadata } from '@manga-online/contracts';
 import toast from 'react-hot-toast';
 import { Responser } from '@/lib/api/fetcher';
 
@@ -33,7 +33,7 @@ export function useMangaSearch(setIsSearchExpanded: () => void): {
 
   const { results, isLoading } = useSearchQuery<{
     data: Manga[];
-    pagination: MetadataType;
+    pagination: PaginationMetadata;
   }>({
     queryFn: async () => {
       const fetcher = new Responser();

@@ -2,7 +2,7 @@ import { isLoggedIn } from '@/store/slices/user.slice';
 import { useAppSelector } from './globalState.hook';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
-import { MetadataType } from '@/types/Metadata';
+import { PaginationMetadata } from '@manga-online/contracts';
 
 type Messages = {
   getOne?: string;
@@ -14,7 +14,7 @@ type Messages = {
 
 type UserListCallbacks<T, C, M> = {
   getOne?: () => Promise<T>;
-  getList?: () => Promise<{ data: T[]; pagination: MetadataType }>;
+  getList?: () => Promise<{ data: T[]; pagination: PaginationMetadata }>;
   getCount?: () => Promise<C>;
   addToList?: (variables: { id: string } & M) => Promise<T>;
   updateItem?: (variables: { id: string } & M) => Promise<T>;

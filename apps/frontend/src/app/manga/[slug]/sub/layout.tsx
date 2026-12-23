@@ -13,7 +13,6 @@ import { ChapterApiService } from '@/features/chapter/services/chapter.api.servi
 import { MangaApiService } from '@/features/manga/services/manga.api.service';
 import { Chapter } from '@/features/chapter/types/chapter';
 import { Manga } from '@/features/manga/types/manga';
-import { MetadataType } from '@/types/Metadata';
 import { ReactNode } from 'react';
 
 const MangaLayout = async ({

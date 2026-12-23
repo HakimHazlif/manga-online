@@ -9,7 +9,7 @@ import { useCommentContext } from '@/context/CommentsProvider.context';
 import toast from 'react-hot-toast';
 import { Comment } from '../types/comment';
 import { WriteCommentArgs } from '../types/WriteCommentArgs';
-import { MetadataType } from '@/types/Metadata';
+import { PaginationMetadata } from '@manga-online/contracts';
 import { CommentApiService } from '../services/comment.api.service';
 import { chapterCommentApiService } from '../_chapter/services/chapterComment.api.service';
 import { CommentableTypes, UpdateCommentBody } from '@manga-online/contracts';
@@ -87,7 +87,7 @@ export function useComments() {
   const commonInitniteQueryOptions = {
     getNextPageParam: (lastPage: {
       data: Comment[];
-      pagination: MetadataType;
+      pagination: PaginationMetadata;
     }) => {
       const { pagination } = lastPage;
 

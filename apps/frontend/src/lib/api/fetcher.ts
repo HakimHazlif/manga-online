@@ -1,8 +1,8 @@
-import { MetadataType } from '@/types/Metadata';
+import { PaginationMetadata } from '@manga-online/contracts';
 import { notFound } from 'next/navigation';
 import { SessionRefresher } from '../session/sessionRefresher';
-import { ApiResponse, ErrorsTypes, FetchArguments } from '@/types/fetcher';
-import { ApiResponseStatus } from '../apiResponse.enum';
+import { ErrorsTypes, FetchArguments } from '@/types/fetcher';
+import { ApiResponseStatus, ApiResponse } from '@manga-online/contracts';
 
 export class Responser {
   public async fetchOne<T>(
@@ -29,7 +29,7 @@ export class Responser {
       defaultErrorMsg: 'ثمة خطأ وقع',
       errorType: 'default',
     },
-  ): Promise<{ data: T[]; pagination: MetadataType }> {
+  ): Promise<{ data: T[]; pagination: PaginationMetadata }> {
     const data = await this.parseFetchData<T[]>({
       url,
       options,
