@@ -1,15 +1,8 @@
-export interface Comictype {
-  id: string;
-  label: string;
-  createdAt: Date;
-  updatedAt: Date;
-}
+import type {
+  Comictype as ComictypeContract,
+  ManagedComictype as ManagedComictypeContract,
+} from '@manga-online/contracts';
 
-/** A row of the dashboard list. */
-export interface ManagedComictype extends Comictype {
-  mangaCount: number;
-}
-
-export interface ComictypeBody {
-  label: string;
-}
+export type Comictype = ComictypeContract<Date>;
+export type ManagedComictype = ManagedComictypeContract<Date>;
+export type { ComictypeBody } from '@manga-online/contracts';

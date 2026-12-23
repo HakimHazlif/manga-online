@@ -4,12 +4,12 @@ import { CHAPTER_ROUTE } from '@/features/chapter/apis/chapter.api';
 import { POST_ROUTE } from '@/features/post/apis/post.api';
 import { Responser } from '@/lib/api/fetcher';
 import { CreateCommentArgs, CreateCommentBody } from '../types/createComment';
-import { Comment, UpdateCommentBody } from '../types/comment';
+import { Comment } from '../types/comment';
 import { WriteCommentArgs } from '../types/WriteCommentArgs';
 import { InsertCommentImage, WriteCommentImage } from '../types/commentImage';
 import { MetadataType } from '@/types/Metadata';
 import { CommentApis } from '../types/comment.api';
-import { CommentableTypes } from '@manga-online/contracts';
+import { CommentableTypes, UpdateCommentBody } from '@manga-online/contracts';
 
 export abstract class CommentApiService {
   private COMMENT_API: CommentApis;

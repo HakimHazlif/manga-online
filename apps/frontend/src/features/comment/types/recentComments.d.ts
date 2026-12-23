@@ -1,4 +1,4 @@
-import { CommentSource, CommentStatus } from '../enums/enums';
+import { CommentSource, CommentStatus } from '@manga-online/contracts';
 
 export interface RecentComment {
   id: string;

@@ -1,3 +1,7 @@
+import type {
+  PageOrderEntry,
+  UpdateChapterBody,
+} from '@manga-online/contracts';
 import { Manga } from '@/features/manga/types/manga';
 import { Chapter, PageTypes } from './chapter';
 
@@ -32,28 +36,15 @@ export type CreateChapterPayload = ChapterFields & {
   images: File[];
 };
 
-/** Mirrors UpdateChapterDto; `null` clears an optional field. */
-export type UpdateChapterBody = {
-  slug?: string;
-  number?: number;
-  name?: string | null;
-  volume?: number | null;
-};
-
 export type UpdateChapterPayload = {
   id: string;
   body: UpdateChapterBody;
 };
-
-/**
- * One entry per page, in reading order. `id` keeps an existing page;
- * `upload` points into the uploaded `images` files by index.
- * Existing pages that are not listed are deleted.
- */
-export type PageOrderEntry = { id: string } | { upload: number };
 
 export type SyncPagesPayload = {
   chapterId: string;
   order: PageOrderEntry[];
   images: File[];
 };
+
+export type { PageOrderEntry, UpdateChapterBody };

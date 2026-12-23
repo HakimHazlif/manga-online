@@ -3,7 +3,7 @@ import { Provider } from 'react-redux';
 import { buildRecentComment, minutesAgo } from '@/__test__/utils/fakeDashboard';
 import { mockQueryHook } from '@/__test__/utils/mockQueryHook';
 import { createTestStore } from '@/__test__/utils/testStore';
-import { CommentSource } from '../enums/enums';
+import { CommentSource } from '@manga-online/contracts';
 import { useRecentComments } from '../hooks/useRecentComments';
 import RecentComments from './RecentComments';
 

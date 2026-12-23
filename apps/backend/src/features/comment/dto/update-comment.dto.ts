@@ -7,7 +7,7 @@ import {
   Length
 } from 'class-validator'
 import { Expose } from 'class-transformer'
-import { CommentStatus } from '../enums/CommentStatus'
+import { CommentStatus } from '@manga-online/contracts'
 import type { UpdateCommentBody } from '@manga-online/contracts'
 
 export class UpdateCommentImageDto {

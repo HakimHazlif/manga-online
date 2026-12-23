@@ -7,7 +7,7 @@ import { CACHE_DISABLED, CachePolicy } from '../../core/cache/cachePolicy'
 import { DashboardStats, MonthlyGrowth } from './types/dashboard'
 import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
 import { RecentComment } from './types/recentComment'
-import { CommentSource } from './enum/commentSource'
+import { CommentSource } from '@manga-online/contracts'
 
 export class DashboardService {
   protected readonly cachePolicy: CachePolicy = CACHE_DISABLED

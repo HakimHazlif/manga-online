@@ -9,7 +9,7 @@ import { user as currentUser } from '../../../store/slices/user.slice';
 import { useDeleteComment } from '@/features/comment/hooks/useDeleteComment';
 import { useCommentContext } from '@/context/CommentsProvider.context';
 import { useUpdateComment } from '@/features/comment/hooks/useUpdateComment';
-import { CommentStatus } from '@/features/comment/enums/enums';
+import { CommentStatus } from '@manga-online/contracts';
 import toast from 'react-hot-toast';
 import DeleteConfirmation from '@/components/ui/DeleteConfirmation';
 import { IoFlagOutline } from 'react-icons/io5';

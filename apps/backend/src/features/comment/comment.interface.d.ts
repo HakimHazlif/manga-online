@@ -1,3 +1,5 @@
+import { CommentStatus } from '@manga-online/contracts'
+
 export interface IComment<M, R, I> {
   id: string
 

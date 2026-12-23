@@ -7,12 +7,12 @@ import {
 import { mangaCommentApiService } from '../_manga/services/manga.api.service';
 import { useCommentContext } from '@/context/CommentsProvider.context';
 import toast from 'react-hot-toast';
-import { Comment, UpdateCommentBody } from '../types/comment';
+import { Comment } from '../types/comment';
 import { WriteCommentArgs } from '../types/WriteCommentArgs';
 import { MetadataType } from '@/types/Metadata';
 import { CommentApiService } from '../services/comment.api.service';
 import { chapterCommentApiService } from '../_chapter/services/chapterComment.api.service';
-import { CommentableTypes } from '@manga-online/contracts';
+import { CommentableTypes, UpdateCommentBody } from '@manga-online/contracts';
 
 type CommentActions =
   'add' | 'update' | 'delete' | 'insertImages' | 'deleteImages';

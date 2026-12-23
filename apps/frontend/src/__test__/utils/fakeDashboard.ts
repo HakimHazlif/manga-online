@@ -1,6 +1,6 @@
 import { Chapter } from '@/features/chapter/types/chapter';
 import { RecentComment } from '@/features/comment/types/recentComments';
-import { CommentSource, CommentStatus } from '@/features/comment/enums/enums';
+import { CommentSource, CommentStatus } from '@manga-online/contracts';
 import {
   DashboardStats,
   MonthlyGrowth,

@@ -1,6 +1,6 @@
 import { API_BASE } from '@/config/api';
 import { MANGA_ROUTE } from '@/features/manga/apis/manga.apis';
-import { UpdateCommentBody } from '../types/comment';
+import { UpdateCommentBody } from '@manga-online/contracts';
 import { CreateCommentArgs, CreateCommentBody } from '../types/createComment';
 import { WriteCommentArgs } from '../types/WriteCommentArgs';
 import { setCommentFormData } from '../utils/setCommentFormData';

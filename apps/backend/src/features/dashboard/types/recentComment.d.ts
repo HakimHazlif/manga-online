@@ -1,4 +1,4 @@
-import { CommentStatus } from '../../../../prisma/generated/prisma'
+import { CommentStatus, CommentSource } from '@manga-online/contracts'
 
 export interface RecentComment {
   id: string
