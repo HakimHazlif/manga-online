@@ -279,11 +279,12 @@ The backing services (databases and Redis) run in Docker containers defined in `
 
 ### Production image
 
-The `Dockerfile` has two targets: `runner` (the API, `node dist/src/server.js`, non-root, port 8500) and `migrate` (a one-off job that runs `prisma migrate deploy`). Page images and covers are written to `/app/public`, so mount a volume there. The compose files for the dev, test and prod environments and the nginx configuration live in the `manga-online-deploy` repository.
+`apps/backend/Dockerfile` has two targets: `runner` (the API, `node dist/src/server.js`, non-root, port 8500) and `migrate` (a one-off job that runs `prisma migrate deploy`). Page images and covers are written to `public/img` of the app, so mount a volume there. The build context is the **monorepo root**, because the image needs the workspace lockfile and `packages/contracts`. The compose files for the dev, test and prod environments and the nginx configuration live in `deploy/` at the monorepo root.
 
 ```sh
-docker build --target runner -t manga-online-backend .
-docker build --target migrate -t manga-online-backend-migrate .
+# from the monorepo root
+docker build --target runner  -f apps/backend/Dockerfile -t manga-online-backend .
+docker build --target migrate -f apps/backend/Dockerfile -t manga-online-backend-migrate .
 ```
 
 ### Requirements

@@ -1,3 +1,5 @@
+name: manga-online-backend # keeps the existing container volumes
+
 services:
   postgres:
     image: postgres:16-alpine
