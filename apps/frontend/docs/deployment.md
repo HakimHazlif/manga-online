@@ -60,18 +60,20 @@ The following variables must be configured in the production environment (e.g., 
 
 ## 🐳 Docker Image
 
-The `Dockerfile` builds a production image from the Next.js standalone output (`output: 'standalone'`) and runs `node server.js` as the non-root `node` user on port 3000. `GET /healthz` is the liveness probe used by the container healthcheck.
+`apps/frontend/Dockerfile` builds a production image from the Next.js standalone output (`output: 'standalone'`) and runs `node apps/frontend/server.js` as the non-root `node` user on port 3000. `GET /healthz` is the liveness probe used by the container healthcheck. The build context is the **monorepo root** (workspace lockfile and `packages/contracts`), and `next.config.ts` sets `outputFileTracingRoot` to that root.
 
 ```sh
-docker build --target runner \
+# from the monorepo root
+docker build --target runner -f apps/frontend/Dockerfile \
   --build-arg SERVER_URL=https://example.com \
   --build-arg SERVER_API_BASE=https://example.com/api/v4 \
   -t manga-online-frontend .
 ```
 
 - `SERVER_URL` and `SERVER_API_BASE` are baked in at build time by `next.config.ts` (`env` block and the `/img` rewrite), so one image is tied to one domain.
+- The build calls the API (`generateStaticParams` on `/manga/[slug]/sub`), so `SERVER_API_BASE` must answer while the image is built; otherwise the build fails.
 - The build downloads Almarai and Cairo from Google Fonts (`next/font/google`), so it needs internet access.
-- The compose files (dev, test, prod) and the nginx configuration live in the `manga-online-deploy` repository.
+- The compose files (dev, test, prod) and the nginx configuration live in `deploy/` at the monorepo root.
 
 ---
 

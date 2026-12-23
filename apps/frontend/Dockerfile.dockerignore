@@ -1,0 +1,16 @@
+**/node_modules
+**/dist
+**/.next
+**/coverage
+.git
+**/.claude
+**/.env
+**/.env.*
+!**/.env.example
+**/*.log
+apps/backend/public
+apps/backend/docs
+apps/backend/database
+apps/frontend/cypress
+apps/frontend/docs
+deploy
