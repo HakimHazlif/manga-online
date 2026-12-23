@@ -1,6 +1,6 @@
 import { Expose } from 'class-transformer'
-import { IsEnum, IsOptional, IsString, IsUUID } from 'class-validator'
-import { BookmarkStatus } from '../enums/BookmarkStatus'
+import { IsEnum, IsOptional, IsUUID } from 'class-validator'
+import { BookmarkStatus } from '@manga-online/contracts'
 import { FindParams } from '../../../common/filter.params'
 
 export class FindBookmarkParams extends FindParams {

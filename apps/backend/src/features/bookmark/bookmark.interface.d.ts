@@ -1,3 +1,5 @@
+import { BookmarkStatus } from '@manga-online/contracts'
+
 export interface IBookmark {
   id: string
 

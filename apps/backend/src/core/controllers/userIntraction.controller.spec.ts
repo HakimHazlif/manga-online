@@ -1,5 +1,5 @@
 import { IBookmark } from '../../features/bookmark/bookmark.interface'
-import { BookmarkStatus } from '../../features/bookmark/enums/BookmarkStatus'
+import { BookmarkStatus } from '@manga-online/contracts'
 import { mockNext, mockRequest, mockResponse } from '../../test/mock/http.mock'
 import { mockUserIntractionService } from '../../test/mock/service.mock'
 import { UserInteractionController } from './userIntraction.controller'

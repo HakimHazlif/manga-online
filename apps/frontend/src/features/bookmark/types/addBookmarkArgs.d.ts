@@ -1,4 +1,4 @@
-import { BookmarkStatus } from '../enums/bookmarkStatus';
+import { BookmarkStatus } from '@manga-online/contracts';
 
 export type AddBookmarkArgs = {
   id: string;

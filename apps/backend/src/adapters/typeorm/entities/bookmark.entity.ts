@@ -6,10 +6,9 @@ import {
   Index,
   ManyToOne,
   PrimaryGeneratedColumn,
-  Unique,
   UpdateDateColumn
 } from 'typeorm'
-import { BookmarkStatus } from '../../../features/bookmark/enums/BookmarkStatus'
+import { BookmarkStatus } from '@manga-online/contracts'
 import { Manga } from './manga.entity'
 import { User } from './users.entity'
 import { Chapter } from './chapter.entity'

@@ -1,6 +1,6 @@
 import { MANGA_ROUTE } from '@/features/manga/apis/manga.apis';
 import { EndpointRequest } from '@/types/endpointRequest';
-import { BookmarkStatus } from '../../enums/bookmarkStatus';
+import { BookmarkStatus } from '@manga-online/contracts';
 import { AddBookmarkArgs } from '../../types/addBookmarkArgs';
 import { UpdateBookmarkStatusArgs } from '../../types/updateBookmarkStatus';
 

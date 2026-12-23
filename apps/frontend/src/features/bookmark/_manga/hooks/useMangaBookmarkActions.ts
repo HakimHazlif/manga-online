@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 import { Dispatch, SetStateAction, useState } from 'react';
 import { FORRBIDEN_MSG } from '@/lib/error/errorMsg';
 import { useMangaBookmark } from './useMangaBookmark';
-import { BookmarkStatus } from '../../enums/bookmarkStatus';
+import { BookmarkStatus } from '@manga-online/contracts';
 
 export function useMangaBookmarkActions(
   mangaId: string,

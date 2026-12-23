@@ -1,7 +1,7 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortingParams } from '../../common/sorting.params'
 import { BookmarkDto } from './dto/create-bookmark.dto'
-import { BookmarkStatus } from './enums/BookmarkStatus'
+import { BookmarkStatus } from '@manga-online/contracts'
 import AppError from '../../utils/error/AppError'
 import catchAsync from '../../utils/catchAsync'
 import { IBookmark } from './bookmark.interface'
@@ -79,7 +79,7 @@ export class BookmarkController implements IUserInteraction {
   // GET /api/v1/manga/[id]/bookmarks/count
   // GET /api/v1/chapters/[id]/bookmarks/count
   getCount = catchAsync(async (req, res, next) => {
-    let count = await this.specifyService(req).findCount(req.params.id)
+    const count = await this.specifyService(req).findCount(req.params.id)
 
     new OkResponse(res, { count }).send()
   })

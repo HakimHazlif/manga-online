@@ -1,6 +1,6 @@
 'use client';
 
-import { BookmarkStatus } from '@/features/bookmark/enums/bookmarkStatus';
+import { BookmarkStatus } from '@manga-online/contracts';
 import { useDropdown } from '@/hooks/useDropdown';
 import { ErrorMessage } from 'formik';
 import { KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
