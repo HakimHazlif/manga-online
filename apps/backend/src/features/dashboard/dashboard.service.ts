@@ -4,7 +4,7 @@ import { joinedUserSelector } from '../../adapters/prisma/selectors/user.selecto
 import { cacheService } from '../../config/cache'
 import { CacheService } from '../../core/cache/cache.service'
 import { CACHE_DISABLED, CachePolicy } from '../../core/cache/cachePolicy'
-import { DashboardStats, MonthlyGrowth } from './types/dashboard'
+import { DashboardStats, MonthlyGrowth } from '@manga-online/contracts'
 import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
 import { RecentComment } from './types/recentComment'
 import { CommentSource } from '@manga-online/contracts'

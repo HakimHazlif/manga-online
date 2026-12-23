@@ -1,7 +1,7 @@
 import { formatMangaStat } from '@/features/manga/utils/formatMangaStat';
 import { IconType } from 'react-icons';
 import { LuTrendingUp } from 'react-icons/lu';
-import { CountStat } from '../types/dashboard';
+import { CountStat } from '@manga-online/contracts';
 import { formatFullNumber } from '@/lib/number.helpers';
 
 const StatCard = ({

@@ -1,10 +1,7 @@
 import { Chapter } from '@/features/chapter/types/chapter';
 import { RecentComment } from '@/features/comment/types/recentComments';
 import { CommentSource, CommentStatus } from '@manga-online/contracts';
-import {
-  DashboardStats,
-  MonthlyGrowth,
-} from '@/features/dashboard/types/dashboard';
+import { DashboardStats, MonthlyGrowth } from '@manga-online/contracts';
 import { Manga, MangaStatus } from '@/features/manga/types/manga';
 import { Permission } from '@/features/permission/types/permission';
 import { RecentPost } from '@/features/post/types/post';

@@ -1,6 +1,6 @@
 import { Responser } from '@/lib/api/fetcher';
 import { DASHBOARD_API } from '../apis/dashboard.api';
-import { DashboardStats, MonthlyGrowth } from '../types/dashboard';
+import { DashboardStats, MonthlyGrowth } from '@manga-online/contracts';
 import { RecentComment } from '@/features/comment/types/recentComments';
 
 export class DashboardApiService {
