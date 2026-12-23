@@ -22,7 +22,7 @@ import { Favorite } from './favorite.entity'
 import { IUser } from '../../../features/user/user.interface'
 import { Theme } from '../../../features/user/enums/Theme.enum'
 import { UserStatus } from '../../../features/user/enums/UserStatus.enum'
-import { OAuthProviders } from '../../../features/user/oauth/enums/OAuthProviders.enum'
+import { OAuthProviders } from '@manga-online/contracts'
 import { Role } from './role.entity'
 
 @Entity('users', { schema: 'manga_online' })

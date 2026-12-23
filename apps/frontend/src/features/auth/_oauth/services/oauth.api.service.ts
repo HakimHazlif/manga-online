@@ -1,7 +1,7 @@
 import { SERVER_API } from '@/config/api';
 import { Responser } from '@/lib/api/fetcher';
 import { UserResponse } from '@/features/user/utils/userResponse.class';
-import { OAuthProviders } from '@/features/auth/_oauth/enums/oauthProviders.enum';
+import { OAuthProviders } from '@manga-online/contracts';
 import { OAuthCallbackParams } from '@/features/auth/_oauth/types/oauth';
 import { UserData } from '@/features/user/types/user';
 import { createAsyncThunk } from '@reduxjs/toolkit';

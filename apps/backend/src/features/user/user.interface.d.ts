@@ -1,6 +1,7 @@
-import { IRole, TRole } from '../permission/role/role.interface'
+import { IRole } from '../permission/role/role.interface'
 import { Theme } from './enums/Theme.enum'
 import { UserStatus } from './enums/UserStatus.enum'
+import { OAuthProviders } from '@manga-online/contracts'
 
 export interface IUser {
   id: string

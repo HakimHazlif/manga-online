@@ -1,5 +1,4 @@
-import { OAuthProviders } from '@/features/auth/_oauth/enums/oauthProviders.enum';
-import { UserStatus } from '../enums/userStatus.enum';
+import { OAuthProviders, UserStatus } from '@manga-online/contracts';
 
 /** A user row returned by `GET /users`. It never carries secrets. */
 export type ManagedUser = {

@@ -6,7 +6,7 @@ import {
   Length,
   MinLength
 } from 'class-validator'
-import { OAuthProviders } from '../oauth/enums/OAuthProviders.enum'
+import { OAuthProviders } from '@manga-online/contracts'
 
 export class CreateUserDto {
   @Expose()

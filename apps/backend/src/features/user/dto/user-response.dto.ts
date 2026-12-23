@@ -1,6 +1,6 @@
 import { IUser } from '../user.interface'
 import { Theme } from '../enums/Theme.enum'
-import { OAuthProviders } from '../oauth/enums/OAuthProviders.enum'
+import { OAuthProviders } from '@manga-online/contracts'
 
 export class UserResponseDto {
   id: string

@@ -3,7 +3,7 @@
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { OAuthApiService } from '@/features/auth/_oauth/services/oauth.api.service';
 import { authStatus } from '@/store/slices/user.slice';
-import { OAuthProviders } from '@/features/auth/_oauth/enums/oauthProviders.enum';
+import { OAuthProviders } from '@manga-online/contracts';
 
 const XButton = () => {
   const dispatch = useAppDispatch();
