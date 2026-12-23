@@ -1,0 +1,70 @@
+# Application services shared by test and prod. Images come from BACKEND_IMAGE,
+# BACKEND_MIGRATE_IMAGE and FRONTEND_IMAGE; the overlay decides whether they are built or pulled.
+services:
+  migrate:
+    image: ${BACKEND_MIGRATE_IMAGE:?set BACKEND_MIGRATE_IMAGE}
+    restart: 'no'
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [internal]
+
+  backend:
+    image: ${BACKEND_IMAGE:?set BACKEND_IMAGE}
+    restart: unless-stopped
+    env_file: ${BACKEND_ENV_FILE:?set BACKEND_ENV_FILE}
+    environment:
+      NODE_ENV: production
+      PORT: '8500'
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+      CACHE_ENABLED: 'true'
+      CACHE_REDIS_URL: redis://:${CACHE_REDIS_PASSWORD}@redis-cache:6379
+    volumes:
+      - media:/app/public
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      redis-cache:
+        condition: service_healthy
+    stop_grace_period: 15s
+    networks: [internal]
+
+  frontend:
+    image: ${FRONTEND_IMAGE:?set FRONTEND_IMAGE}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [internal]
+
+  # The only service that publishes a port. Same origin for pages, /api, /socket.io and /img.
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    environment:
+      BACKEND_UPSTREAM: backend:8500
+      FRONTEND_UPSTREAM: frontend:3000
+    volumes:
+      - ./nginx/templates:/etc/nginx/templates:ro
+      - media:/srv/media:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1/nginx-health >/dev/null || exit 1']
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks: [internal]
+
+volumes:
+  media:

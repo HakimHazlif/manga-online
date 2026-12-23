@@ -1,0 +1,4 @@
+# Real secrets never go to git. Only the *.example files and the throwaway test files are tracked.
+env/*.env
+!env/test.env
+!env/backend.test.env

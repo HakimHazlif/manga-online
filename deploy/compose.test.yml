@@ -1,0 +1,46 @@
+# Test: the production images built from the sibling repos, with throwaway data (tmpfs). Nothing survives `down`.
+# Postgres and Redis are published on the ports the backend e2e suite expects (5434 and 6381).
+name: manga-test
+services:
+  postgres:
+    volumes: !override
+      - type: tmpfs
+        target: /var/lib/postgresql/data
+    ports:
+      - '127.0.0.1:5434:5432'
+  redis:
+    volumes: !override
+      - type: tmpfs
+        target: /data
+    ports:
+      - '127.0.0.1:6381:6379'
+  redis-cache:
+    ports:
+      - '127.0.0.1:6383:6379'
+
+  migrate:
+    build:
+      context: ${BACKEND_CONTEXT:-../manga-online-backend}
+      target: migrate
+    image: manga-online-backend-migrate:test
+
+  backend:
+    build:
+      context: ${BACKEND_CONTEXT:-../manga-online-backend}
+      target: runner
+    image: manga-online-backend:test
+
+  frontend:
+    build:
+      context: ${FRONTEND_CONTEXT:-../manga-online-frontend}
+      target: runner
+      args:
+        # Until the same-origin configuration task is done these are baked into the build.
+        # The test stack is only exercised over HTTP from the host, so the server side URL is used.
+        SERVER_URL: http://nginx
+        SERVER_API_BASE: http://nginx/api/v4
+    image: manga-online-frontend:test
+
+  nginx:
+    ports:
+      - '127.0.0.1:8080:80'

@@ -1,0 +1,27 @@
+# Development: infrastructure in containers, backend and frontend run on the host (npm run dev).
+# Optional profile "proxy": nginx on http://localhost:8080 that routes to the apps on the host, to try the single-origin setup.
+name: manga-dev
+services:
+  postgres:
+    ports:
+      - '127.0.0.1:5433:5432'
+  redis:
+    ports:
+      - '127.0.0.1:6380:6379'
+  redis-cache:
+    ports:
+      - '127.0.0.1:6382:6379'
+
+  nginx:
+    profiles: [proxy]
+    image: nginx:1.27-alpine
+    environment:
+      BACKEND_UPSTREAM: host.docker.internal:8500
+      FRONTEND_UPSTREAM: host.docker.internal:3000
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    volumes:
+      - ./nginx/templates:/etc/nginx/templates:ro
+    ports:
+      - '127.0.0.1:8080:80'
+    networks: [internal]
