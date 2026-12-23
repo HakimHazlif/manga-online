@@ -1,4 +1,4 @@
-import { CommentableTypes, CommentStatus } from '../enums/enums';
+import { CommentableTypes, CommentStatus } from '@manga-online/contracts';
 import { MemeberUser } from '../../user/types/user';
 
 export type Reactions = 'like' | 'love' | 'haha' | 'wow' | 'sad' | 'angry';

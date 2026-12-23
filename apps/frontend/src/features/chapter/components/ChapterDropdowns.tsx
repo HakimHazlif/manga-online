@@ -3,7 +3,7 @@
 import Popup from '@/components/ui/containers/Popup';
 import { useReader } from '@/context/ReaderProvider.context';
 import { Chapter } from '@/features/chapter/types/chapter';
-import { CommentableTypes } from '@/features/comment/enums/enums';
+import { CommentableTypes } from '@manga-online/contracts';
 import { useClickOutside } from '@/hooks/useClickOutside';
 import { IoClose } from 'react-icons/io5';
 import Backdrop from '@/components/ui/containers/Backdrop';

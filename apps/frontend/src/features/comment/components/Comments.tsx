@@ -4,7 +4,7 @@ import UsersComments from './UsersComments';
 import { useEffect } from 'react';
 import { useCommentContext } from '@/context/CommentsProvider.context';
 import CommentFormik from '@/features/comment/components/CommentFormik';
-import { CommentableTypes } from '@/features/comment/enums/enums';
+import { CommentableTypes } from '@manga-online/contracts';
 import CommentsHeader from './CommentsHeader';
 
 const Comments = ({

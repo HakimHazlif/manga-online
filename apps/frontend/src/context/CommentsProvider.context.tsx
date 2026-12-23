@@ -2,7 +2,7 @@
 
 import { CommentsContextType } from '@/features/comment/types/commentsContext';
 import { createContext, ReactNode, useContext, useState } from 'react';
-import { CommentableTypes } from '@/features/comment/enums/enums';
+import { CommentableTypes } from '@manga-online/contracts';
 
 const CommentsContext = createContext<CommentsContextType | null>(null);
 

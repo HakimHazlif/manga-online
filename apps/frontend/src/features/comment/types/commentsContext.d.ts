@@ -1,6 +1,6 @@
 import { SetStateAction } from 'react';
 import { Comment } from './comment';
-import { CommentableTypes } from '../enums/enums';
+import { CommentableTypes } from '@manga-online/contracts';
 
 export interface CommentsContextType {
   openCommentField: string | null;

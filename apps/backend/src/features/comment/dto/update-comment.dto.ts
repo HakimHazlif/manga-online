@@ -1,7 +1,6 @@
 import {
   IsEnum,
   IsNotEmpty,
-  IsNumber,
   IsOptional,
   IsString,
   IsUUID,
@@ -9,6 +8,7 @@ import {
 } from 'class-validator'
 import { Expose } from 'class-transformer'
 import { CommentStatus } from '../enums/CommentStatus'
+import type { UpdateCommentBody } from '@manga-online/contracts'
 
 export class UpdateCommentImageDto {
   @Expose()
@@ -22,7 +22,7 @@ export class UpdateCommentImageDto {
   imageUrl: string
 }
 
-export class UpdateCommentDto {
+export class UpdateCommentDto implements UpdateCommentBody {
   @Expose()
   @IsOptional()
   @IsString()

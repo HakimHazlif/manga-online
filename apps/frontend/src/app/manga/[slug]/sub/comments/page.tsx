@@ -1,6 +1,6 @@
 import CommentsContextProvider from '@/context/CommentsProvider.context';
 import { MangaApiService } from '@/features/manga/services/manga.api.service';
-import { CommentableTypes } from '@/features/comment/enums/enums';
+import { CommentableTypes } from '@manga-online/contracts';
 import { Manga } from '@/features/manga/types/manga';
 import Comments from '@/features/comment/components/Comments';
 

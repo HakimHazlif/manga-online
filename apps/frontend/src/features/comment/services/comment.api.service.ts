@@ -9,7 +9,7 @@ import { WriteCommentArgs } from '../types/WriteCommentArgs';
 import { InsertCommentImage, WriteCommentImage } from '../types/commentImage';
 import { MetadataType } from '@/types/Metadata';
 import { CommentApis } from '../types/comment.api';
-import { CommentableTypes } from '../enums/enums';
+import { CommentableTypes } from '@manga-online/contracts';
 
 export abstract class CommentApiService {
   private COMMENT_API: CommentApis;

@@ -4,7 +4,6 @@ import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { CommentStatus } from './enums/CommentStatus'
 import { IComment } from './comment.interface'
 import { BaseService } from '../../core/services/base.service'
-import { CommentableTypes } from './enums/CommentableTypes'
 import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
 import { Op } from '../../core/constants/Operators'
 import {
@@ -20,15 +19,9 @@ import { IChapterCommentImage } from './chapter/chapterCommentImage.interface'
 import { IPost } from '../post/post.interface'
 import { IPostCommentImage } from './post/postCommentImage.interface'
 import { IPostReaction } from './post/postReaction.interface'
-import {
-  commentImageSelector,
-  commentSelector
-} from '../../adapters/prisma/selectors/comment.selector'
+import { commentImageSelector } from '../../adapters/prisma/selectors/comment.selector'
 import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
-import {
-  joinedUserSelector,
-  userSelector
-} from '../../adapters/prisma/selectors/user.selector'
+import { joinedUserSelector } from '../../adapters/prisma/selectors/user.selector'
 import { reactionSelector } from '../../adapters/prisma/selectors/reaction.selector'
 
 export type CommentModelName = 'mangaComment' | 'chapterComment' | 'postComment'
@@ -162,7 +155,7 @@ export class CommentService<
 
     if (!comments.length) return [[], total]
 
-    let repliesCountMap = await this.getRepliesCountMap(
+    const repliesCountMap = await this.getRepliesCountMap(
       {
         commentIds: comments.map((c) => c.id),
         userId

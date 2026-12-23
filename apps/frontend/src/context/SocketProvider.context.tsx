@@ -2,8 +2,6 @@
 
 import { getSocket } from '@/config/socket';
 import { Comment } from '@/features/comment/types/comment';
-import { CommentableTypes } from '@/features/comment/enums/enums';
-import { MetadataType } from '@/types/Metadata';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   createContext,

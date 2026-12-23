@@ -4,12 +4,6 @@ export enum CommentStatus {
   hidden = 'hidden',
 }
 
-export enum CommentableTypes {
-  manga = 'manga',
-  chapters = 'chapters',
-  posts = 'posts',
-}
-
 export enum CommentSource {
   MANGA = 'manga',
   CHAPTER = 'chapter',

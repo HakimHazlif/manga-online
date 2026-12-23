@@ -1,4 +1,4 @@
-import { CommentableTypes } from '../../enums/enums';
+import { CommentableTypes } from '@manga-online/contracts';
 import { CommentApiService } from '../../services/comment.api.service';
 
 export class ChapterCommentApiService extends CommentApiService {

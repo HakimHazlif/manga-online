@@ -12,14 +12,10 @@ import { WriteCommentArgs } from '../types/WriteCommentArgs';
 import { MetadataType } from '@/types/Metadata';
 import { CommentApiService } from '../services/comment.api.service';
 import { chapterCommentApiService } from '../_chapter/services/chapterComment.api.service';
-import { CommentableTypes } from '../enums/enums';
+import { CommentableTypes } from '@manga-online/contracts';
 
 type CommentActions =
-  | 'add'
-  | 'update'
-  | 'delete'
-  | 'insertImages'
-  | 'deleteImages';
+  'add' | 'update' | 'delete' | 'insertImages' | 'deleteImages';
 
 const translateAction = (action: CommentActions = 'add') => {
   let procedure = 'إضافة';

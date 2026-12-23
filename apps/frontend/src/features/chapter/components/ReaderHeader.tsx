@@ -8,7 +8,7 @@ import ChapterInfo from './ChapterInfo';
 import { Chapter } from '@/features/chapter/types/chapter';
 import { useEffect } from 'react';
 import { useCommentContext } from '@/context/CommentsProvider.context';
-import { CommentableTypes } from '@/features/comment/enums/enums';
+import { CommentableTypes } from '@manga-online/contracts';
 import ReaderSettingsButton from '@/components/ui/buttons/ReaderSettingsButton';
 import ShowCommentsButton from '@/components/ui/buttons/ShowCommentsButton';
 
