@@ -1,4 +1,4 @@
-import { UserStatus } from '@/features/user/enums/user.enum';
+import { UserStatus } from '@manga-online/contracts';
 import { ManagedUser } from '@/features/user/types/userManagement';
 
 export const ADMIN_ROLE = { id: 'role-admin', name: 'ADMIN' };
@@ -15,7 +15,7 @@ export const fakeManagedUser = (
   authProvider: null,
   roleId: USER_ROLE.id,
   role: USER_ROLE,
-  status: UserStatus.Active,
+  status: UserStatus.active,
   isVerified: true,
   createdAt: '2026-03-15T12:00:00.000Z',
   updatedAt: '2026-03-16T12:00:00.000Z',

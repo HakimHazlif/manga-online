@@ -1,6 +1,6 @@
 'use client';
 
-import { ThemeStatus } from '@/features/user/enums/user.enum';
+import { Theme } from '@manga-online/contracts';
 import { createSlice, isAnyOf } from '@reduxjs/toolkit';
 import { RootState } from '../store';
 import { User } from '@/features/user/types/user';
@@ -36,7 +36,7 @@ export type InitialState = {
   /** True once the session is known: `getMe` has settled or the user signed in. */
   sessionChecked: boolean;
   isOAuth: boolean;
-  theme: ThemeStatus;
+  theme: Theme;
   errors: {
     generalError: string | null;
     loginError: string | null;
@@ -49,14 +49,11 @@ export type InitialState = {
   };
 };
 
-const getInitialTheme = (): ThemeStatus => {
+const getInitialTheme = (): Theme => {
   if (typeof window !== 'undefined') {
-    return (
-      (localStorage.getItem('theme') as ThemeStatus | undefined) ??
-      ThemeStatus.Dark
-    );
+    return (localStorage.getItem('theme') as Theme | undefined) ?? Theme.dark;
   }
-  return ThemeStatus.Dark;
+  return Theme.dark;
 };
 
 export const initialState: InitialState = {
@@ -95,7 +92,7 @@ const authSlice = createSlice({
   initialState,
   reducers: {
     themeToggleByGuest: (state, action) => {
-      state.theme = action.payload as ThemeStatus;
+      state.theme = action.payload as Theme;
       localStorage.setItem('theme', action.payload);
     },
   },

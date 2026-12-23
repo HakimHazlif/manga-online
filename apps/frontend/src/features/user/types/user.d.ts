@@ -1,4 +1,5 @@
 import { OAuthProviders } from '../../auth/_oauth/enums/oauthProviders.enum';
+import { Theme } from '@manga-online/contracts';
 
 export type MemeberUser = {
   id: string;
@@ -16,4 +17,4 @@ export type User = {
   lastLogin: string;
 } & MemeberUser;
 
-export type UserData = User & { theme: ThemeStatus };
+export type UserData = User & { theme: Theme };

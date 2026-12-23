@@ -1,8 +1,3 @@
-export enum ThemeStatus {
-  Light = 'light',
-  Dark = 'dark',
-}
-
 /** Mirrors the backend `UserStatus` enum. */
 export enum UserStatus {
   Active = 'active',

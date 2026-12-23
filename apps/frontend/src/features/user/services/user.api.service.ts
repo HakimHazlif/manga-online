@@ -3,7 +3,7 @@ import { Responser } from '@/lib/api/fetcher';
 import { UserResponse } from '@/features/user/utils/userResponse.class';
 import { BioFormData } from '@/features/user/schemas/bioSchema';
 import { UserData } from '@/features/user/types/user';
-import { ThemeStatus, UserStatus } from '@/features/user/enums/user.enum';
+import { Theme, UserStatus } from '@manga-online/contracts';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { ClientResponser } from '@/lib/api/clientResponse';
 import { USER_APIS } from '../apis/user.api';
@@ -14,7 +14,7 @@ const URL_API = `${API_BASE}/users`;
 interface UpdateUserData {
   // username?: string;
   bio?: string;
-  theme?: ThemeStatus;
+  theme?: Theme;
   notify?: number;
 }
 

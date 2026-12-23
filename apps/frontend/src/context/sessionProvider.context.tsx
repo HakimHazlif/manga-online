@@ -3,20 +3,20 @@
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { UserApiService } from '@/features/user/services/user.api.service';
 import { authStatus, isLoggedIn, theme } from '@/store/slices/user.slice';
-import { ThemeStatus } from '@/features/user/enums/user.enum';
+import { Theme } from '@manga-online/contracts';
 import { createContext, ReactNode, useContext, useEffect } from 'react';
 import { ThemeContextType } from '@/features/user/types/themeContext';
 import { useQueryClient } from '@tanstack/react-query';
 
 export const SessionContext = createContext<ThemeContextType>({
-  theme: ThemeStatus.Dark,
+  theme: Theme.dark,
 });
 
 const SessionProvider = ({ children }: { children: ReactNode }) => {
   const client = useQueryClient();
   const dispatch = useAppDispatch();
   const isLogged = useAppSelector(isLoggedIn);
-  const themeUser = useAppSelector(theme) as ThemeStatus;
+  const themeUser = useAppSelector(theme) as Theme;
   const status = useAppSelector(authStatus);
 
   useEffect(() => {

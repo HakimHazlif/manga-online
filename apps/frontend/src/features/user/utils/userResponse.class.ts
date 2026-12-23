@@ -1,5 +1,5 @@
 import { User, UserData } from '@/features/user/types/user';
-import { ThemeStatus } from '@/features/user/enums/user.enum';
+import { Theme } from '@manga-online/contracts';
 
 export class UserResponse {
   constructor(private userResponse: UserData) {}
@@ -19,7 +19,7 @@ export class UserResponse {
         updatedAt: this.userResponse.updatedAt,
         lastLogin: this.userResponse.lastLogin,
       } as User,
-      theme: this.userResponse.theme as ThemeStatus,
+      theme: this.userResponse.theme as Theme,
     };
   }
 }

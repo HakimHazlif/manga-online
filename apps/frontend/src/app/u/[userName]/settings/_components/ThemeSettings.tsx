@@ -5,7 +5,7 @@ import Heading from '@/components/ui/headings/Heading';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { UserApiService } from '@/features/user/services/user.api.service';
 import { isLoggedIn, theme } from '@/store/slices/user.slice';
-import { ThemeStatus } from '@/features/user/enums/user.enum';
+import { Theme } from '@manga-online/contracts';
 
 const ThemeSettings = () => {
   const dispatch = useAppDispatch();
@@ -15,20 +15,20 @@ const ThemeSettings = () => {
 
   function handleChangeToDark() {
     if (isLogged)
-      if (userTheme === ThemeStatus.Light)
+      if (userTheme === Theme.light)
         dispatch(
           UserApiService.updateUserData({
-            theme: ThemeStatus.Dark,
+            theme: Theme.dark,
           }),
         );
   }
 
   function handleChangeToLight() {
     if (isLogged)
-      if (userTheme === ThemeStatus.Dark)
+      if (userTheme === Theme.dark)
         dispatch(
           UserApiService.updateUserData({
-            theme: ThemeStatus.Light,
+            theme: Theme.light,
           }),
         );
   }
@@ -43,7 +43,7 @@ const ThemeSettings = () => {
         <button
           type="button"
           className={`flex items-center gap-3 text-color-1 px-6 py-4 rounded-lg border-2 cursor-pointer transition-all ${
-            userTheme === ThemeStatus.Light
+            userTheme === Theme.light
               ? 'border-primary-500 bg-primary-600/40'
               : 'bg-surface-2'
           }`}
@@ -55,7 +55,7 @@ const ThemeSettings = () => {
         <button
           type="button"
           className={`flex items-center gap-3 px-6 py-4 rounded-lg border-2 cursor-pointer transition-all ${
-            userTheme === ThemeStatus.Dark
+            userTheme === Theme.dark
               ? 'border-primary-500 bg-primary-600/40'
               : 'bg-surface-2'
           }`}

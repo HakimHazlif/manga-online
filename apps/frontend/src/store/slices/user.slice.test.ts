@@ -1,5 +1,5 @@
 import { AuthApiService } from '@/features/auth/services/auth.api.service';
-import { ThemeStatus } from '@/features/user/enums/user.enum';
+import { Theme } from '@manga-online/contracts';
 import { UserApiService } from '@/features/user/services/user.api.service';
 import { loggedInState } from '@/__test__/utils/createProvidersWrapper';
 import { createTestStore } from '@/__test__/utils/testStore';
@@ -29,7 +29,7 @@ describe('user slice session check', () => {
 
     store.dispatch({
       type: UserApiService.getMe.fulfilled.type,
-      payload: { user: signedInUser, theme: ThemeStatus.Dark },
+      payload: { user: signedInUser, theme: Theme.dark },
     });
 
     expect(isSessionChecked(store.getState())).toBe(true);

@@ -1,6 +1,6 @@
 import ThemeToggle from './ThemeToggle';
 import { fireEvent, screen, waitFor } from '@testing-library/dom';
-import { ThemeStatus } from '@/features/user/enums/user.enum';
+import { Theme } from '@manga-online/contracts';
 import { renderWithProviders } from '@/__test__/utils/renderWithProviders';
 
 import '@testing-library/jest-dom';
@@ -41,7 +41,7 @@ describe('test ThemeToggle component', () => {
         data: {
           id: '1',
           username: 'Adam',
-          theme: ThemeStatus.Light,
+          theme: Theme.light,
         },
       }),
     });

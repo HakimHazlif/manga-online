@@ -1,7 +1,7 @@
 import { API_BASE } from '@/config/api';
 import { EndpointRequest } from '@/types/endpointRequest';
 import { ManagedUsersQuery } from '../types/userManagement';
-import { UserStatus } from '../enums/user.enum';
+import { UserStatus } from '@manga-online/contracts';
 
 export const USER_ROUTE = `${API_BASE}/users`;
 

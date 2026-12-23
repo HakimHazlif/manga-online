@@ -1,3 +1,5 @@
+import { Theme } from '@manga-online/contracts';
+
 export type ThemeContextType = {
-  theme: ThemeStatus;
+  theme: Theme;
 };

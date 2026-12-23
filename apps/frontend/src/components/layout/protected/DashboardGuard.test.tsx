@@ -13,7 +13,7 @@ import {
   loggedInState,
 } from '@/__test__/utils/createProvidersWrapper';
 import { InitialState } from '@/store/slices/user.slice';
-import { ThemeStatus } from '@/features/user/enums/user.enum';
+import { Theme } from '@manga-online/contracts';
 import DashboardGuard from './DashboardGuard';
 
 const mockReplace = jest.fn();
@@ -140,7 +140,7 @@ describe('DashboardGuard', () => {
       act(() => {
         store.dispatch({
           type: UserApiService.getMe.fulfilled.type,
-          payload: { user: session.user, theme: ThemeStatus.Dark },
+          payload: { user: session.user, theme: Theme.dark },
         });
       });
 
