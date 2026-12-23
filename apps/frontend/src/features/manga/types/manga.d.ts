@@ -1,11 +1,7 @@
+import type { MangaStatus as MangaStatusContract } from '@manga-online/contracts';
 import { Category } from '../../category/types/category';
 
-export interface MangaStatus {
-  id: string;
-  label: string;
-  createdAt: Date;
-  updatedAt: Date;
-}
+export type MangaStatus = MangaStatusContract<Date>;
 
 export interface Manga {
   id: string;

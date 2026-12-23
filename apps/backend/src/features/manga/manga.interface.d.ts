@@ -55,8 +55,3 @@ export interface IManga {
 
   ratings: IRating[]
 }
-
-export type {
-  MangaStatics,
-  MangaStaticsWithViews
-} from '@manga-online/contracts'

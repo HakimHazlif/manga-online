@@ -1,5 +1,4 @@
-import { Responser } from '@/lib/api/fetcher';
-import { FavoritesCount } from '@/features/favorite/types/favoriteCount';
+import { FavoritesCount } from '@manga-online/contracts';
 import { MANGA_FAVORITE_APIS } from '@/features/favorite/_manga/apis/mangaFavorite.api';
 import { MangaFavorite } from '../types/mangaFavorite';
 import { ClientResponser } from '@/lib/api/clientResponse';

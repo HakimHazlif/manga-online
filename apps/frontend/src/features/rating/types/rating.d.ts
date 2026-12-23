@@ -1,8 +1,3 @@
-export interface Rating {
-  id: string;
-  userId: string;
-  mangaId: string;
-  score: number;
-  createdAt: Date;
-  updatedAt: Date;
-}
+import type { Rating as RatingContract } from '@manga-online/contracts';
+
+export type Rating = RatingContract<Date>;

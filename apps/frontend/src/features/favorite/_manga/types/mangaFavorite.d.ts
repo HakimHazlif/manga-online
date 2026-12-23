@@ -1,7 +1,3 @@
-export interface MangaFavorite {
-  id: string;
-  userId: string;
-  mangaId: string;
-  createdAt: Date;
-  updatedAt: Date;
-}
+import type { MangaFavorite as MangaFavoriteContract } from '@manga-online/contracts';
+
+export type MangaFavorite = MangaFavoriteContract<Date>;

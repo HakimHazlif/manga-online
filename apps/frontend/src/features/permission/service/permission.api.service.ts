@@ -1,6 +1,6 @@
 import { API_BASE } from '@/config/api';
 import { Responser } from '@/lib/api/fetcher';
-import { Permission } from '../types/permission';
+import { Permission } from '@manga-online/contracts';
 
 const PERMISSION_API = `${API_BASE}/permissions`;
 

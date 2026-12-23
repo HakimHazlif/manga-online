@@ -9,7 +9,7 @@ import {
 } from '@/features/manga/types/manga';
 import { MANGA_API } from '../apis/manga.apis';
 import { ClientResponser } from '@/lib/api/clientResponse';
-import { MangaStatics } from '../types/mangaStatics';
+import { MangaStaticsWithViews } from '@manga-online/contracts';
 import { toMangaFormData } from '../utils/toMangaFormData';
 import { ManagedChapter } from '@/features/chapter/types/chapterManagement';
 import {
@@ -92,7 +92,7 @@ export class MangaApiService {
     });
   }
 
-  static async getStats(id: string): Promise<MangaStatics> {
+  static async getStats(id: string): Promise<MangaStaticsWithViews> {
     const fetcher = new ClientResponser();
     return await fetcher.fetchOne(MANGA_API.getStats.url(id), {
       options: MANGA_API.getStats.options,

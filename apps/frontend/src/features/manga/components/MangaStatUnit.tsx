@@ -7,7 +7,7 @@ import { FaHeart, FaRegEye } from 'react-icons/fa';
 import { FaStar } from 'react-icons/fa6';
 import { trimRatingDecimals } from '@/features/rating/types/utils/trimRatingDecimals';
 import { formatMangaStat } from '../utils/formatMangaStat';
-import { MangaRating } from '../types/mangaStatics';
+import { MangaRating } from '@manga-online/contracts';
 
 // TODO: remove useFavoriteCountForManga, useMangaBookmark, useBookmarkCountForManga if you don't need them anymore
 

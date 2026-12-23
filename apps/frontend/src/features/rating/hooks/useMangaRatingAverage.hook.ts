@@ -1,7 +1,7 @@
 'use client';
 
 import { mangaApi } from '@/constants/url';
-import { MangaRating } from '@/features/manga/types/mangaStatics';
+import { MangaRating } from '@manga-online/contracts';
 import { Responser } from '@/lib/api/fetcher';
 import { useQuery } from '@tanstack/react-query';
 
