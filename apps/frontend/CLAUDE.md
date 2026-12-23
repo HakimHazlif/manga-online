@@ -102,7 +102,13 @@ Read all skills relevant to the task; a UI task may require several of them.
 
 Follow `.claude/skills/api-data/SKILL.md` before implementing or changing API data access.
 
-## 10. Completion Report
+## 10. Shared Contracts
+
+Enums and types that cross the API live in `packages/contracts`
+(`@manga-online/contracts`). Do not redefine them in this app; see
+`packages/contracts/README.md`.
+
+## 11. Completion Report
 
 After completing a task, briefly summarize:
 
