@@ -56,11 +56,7 @@ export interface IManga {
   ratings: IRating[]
 }
 
-export type MangaStatics = {
-  rating: {
-    ratingScore: number
-    ratingsCount: number
-  }
-  bookmarksCount: number
-  favoritesCount: number
-}
+export type {
+  MangaStatics,
+  MangaStaticsWithViews
+} from '@manga-online/contracts'

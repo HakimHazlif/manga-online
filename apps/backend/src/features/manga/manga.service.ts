@@ -2,7 +2,7 @@ import { PaginationParams } from '../../common/pagination.params'
 import { SortingParams } from '../../common/sorting.params'
 import { QueriesFilter } from '../../utils/queriesFilter.class'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
-import { IManga, MangaStatics } from './manga.interface'
+import { IManga, MangaStatics, MangaStaticsWithViews } from './manga.interface'
 import { BaseService } from '../../core/services/base.service'
 import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
 import { Op } from '../../core/constants/Operators'
@@ -12,7 +12,6 @@ import { IRating } from '../rating/rating.interface'
 import { mangaSelector } from '../../adapters/prisma/selectors/manga.selector'
 import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
 import {
-  FindOneOptions,
   FindOptions,
   OrderConfig,
   SelectConfig,
@@ -244,9 +243,7 @@ export class MangaService extends BaseService<IManga> {
     })
   }
 
-  async findStats(
-    id: string
-  ): Promise<MangaStatics & { views: number | null }> {
+  async findStats(id: string): Promise<MangaStaticsWithViews> {
     const manga = await this.findOneOrFail({ where: { id } })
 
     const [aggregatedData] = await this.mergeMangaStats([manga])
