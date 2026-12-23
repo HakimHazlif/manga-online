@@ -1,5 +1,4 @@
-import { User, UserData } from '@manga-online/contracts';
-import { Theme } from '@manga-online/contracts';
+import { User, UserData, Theme } from '@manga-online/contracts';
 
 export class UserResponse {
   constructor(private userResponse: UserData) {}
