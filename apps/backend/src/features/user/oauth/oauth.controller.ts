@@ -77,7 +77,7 @@ export class OAuthController extends AuthController {
   })
 
   handleGoogleCallback = catchAsync(async (req, res, next) => {
-    const { code, state } = req.body
+    const { code } = req.body
 
     if (!code) return next(new AppError('كود المصادقة مفقود', 400))
 
@@ -155,7 +155,7 @@ export class OAuthController extends AuthController {
     let stateData
     try {
       stateData = this.oauthSecurityService.createState().parse(state)
-    } catch (e) {
+    } catch {
       return next(new AppError('State غير صالح', 400))
     }
 
