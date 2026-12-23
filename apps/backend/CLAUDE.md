@@ -89,7 +89,13 @@ Use the corresponding detailed guide when implementation specifics are needed:
 
 Do not recreate detailed documentation inside skills. Keep skills concise and use the docs for exact APIs, file locations, configuration, lifecycle details, and examples.
 
-## 7. Completion Report
+## 7. Shared Contracts
+
+Enums and types that cross the API live in `packages/contracts`
+(`@manga-online/contracts`). Do not redefine them in this app; see
+`packages/contracts/README.md`.
+
+## 8. Completion Report
 
 After completing a task, briefly summarize:
 
