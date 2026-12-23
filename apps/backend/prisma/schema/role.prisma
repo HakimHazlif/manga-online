@@ -1,0 +1,14 @@
+model Role {
+  id        String      @id @default(uuid())
+
+  name      String   @unique(map: "roles_name_unique") @db.VarChar(255)
+  slug      String   @unique(map: "roles_slug_unique") @db.VarChar(255)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  permissionRoles PermissionRole[]
+  users           User[]
+
+  @@map("roles")
+}

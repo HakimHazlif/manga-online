@@ -1,0 +1,25 @@
+model Post {
+  id        String   @id @default(uuid())
+
+  userId    String   @map("user_id")
+
+  title     String   @db.VarChar(255)
+
+// TODO: use enum for status instead of number
+  status    Int      @default(0)
+
+  content   String   @db.Text
+
+  mangaId   String?  @map("manga_id")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_userId_user_post")
+
+  manga     Manga?   @relation(fields: [mangaId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_mangaId_manga_post")
+
+  comments   PostComment[]
+
+  @@map("posts")
+}

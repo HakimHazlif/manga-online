@@ -1,0 +1,93 @@
+model User {
+  id                    String       @id @default(uuid())
+
+  providerId            String?      @map("provider_id") @db.VarChar(255)
+
+  authProvider          OAuthProvider? @map("auth_provider")
+
+  username              String       @unique(map: "users_username_unique") @db.VarChar(255)
+
+  email                 String?      @unique(map: "users_email_unique") @db.VarChar(255)
+
+  password              String?      @db.VarChar(255)
+
+  bio                   String?      @db.VarChar(400)
+
+  avatar                String?      @db.VarChar(255)
+
+  theme                 Theme        @default(dark)
+
+  notify                Boolean      @default(false)
+
+  roleId                String       @map("role_id")
+
+  status                UserStatus   @default(active)
+
+  refreshToken          String?      @map("refresh_token") @db.VarChar(255)
+
+  refreshTokenFamily    String?      @map("refresh_token_family")  @db.VarChar(100)
+
+  refreshTokenIssuedAt  DateTime?    @map("refresh_token_issued_at") @db.Timestamp(0)
+
+  isVerified            Boolean      @default(false) @map("is_verified")
+
+  createdAt             DateTime     @default(now()) @map("created_at") @db.Timestamp(0)
+
+  updatedAt             DateTime     @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  lastLogin             DateTime     @default(now()) @map("last_login") @db.Timestamp(0)
+
+  verificationToken     String?       @map("email_verification_token") @db.VarChar(255)
+
+  pendingEmail          String?
+  emailChangeToken      String?       @map("email_change_token") @db.VarChar(255)
+
+  lockedUntil           DateTime?    @map("locked_until") @db.Timestamp(0)
+
+  loginAttempts         Int          @default(0)
+  
+  passwordResetToken    String?      @map("password_reset_token") @db.VarChar(255)
+
+  passwordResetExpires  DateTime?    @map("password_reset_expires") @db.Timestamp(0)
+
+  passwordChangedAt     DateTime?    @map("password_changed_at") @db.Timestamp(0)
+
+  // TODO: remove Comment and Reaction models
+  chapters              Chapter[]
+  manga                 Manga[]
+  comments              Comment[]
+  mangaComments         MangaComment[]
+  chapterComments       ChapterComment[]
+  postComments          PostComment[]
+  reactions             Reaction[]
+  mangaReactions        MangaReaction[]
+  chapterReactions      ChapterReaction[]
+  postReactions         PostReaction[]
+  ratings               Rating[]
+  posts                 Post[]
+  mangabookmarks        MangaBookmark[]
+  chapterbookmarks      ChapterBookmark[]
+  mangaFavorites        MangaFavorite[]
+  chapterFavorites      ChapterFavorite[]
+
+  // TODO: because the role now is required, make sure when you migrate data from MySQL to handle roles
+  role                  Role        @relation(fields: [roleId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_roleId_role_user")
+
+  @@map("users")
+}
+
+enum OAuthProvider {
+  google
+  x
+}
+
+enum Theme {
+  dark
+  light
+}
+
+enum UserStatus {
+  active 
+  inactive 
+  banned 
+}

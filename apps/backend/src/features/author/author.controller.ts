@@ -1,0 +1,45 @@
+import catchAsync from '../../utils/catchAsync'
+import { AuthorService } from './author.service'
+import { PaginationParams } from '../../common/pagination.params'
+import { SortingParams } from '../../common/sorting.params'
+import { FindAuthorParams } from './dto/find-author.params'
+import { IAuthor } from './author.interface'
+import { BaseController } from '../../core/controllers/base.controller'
+import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
+import { OkResponse } from '../../utils/response/OkResponse'
+
+export class AuthorController extends BaseController<IAuthor, AuthorService> {
+  constructor(authorService: AuthorService) {
+    super(authorService)
+  }
+
+  findAuthorManga = catchAsync(async (req, res, next) => {
+    const { authorId, type } = req.params
+    const pagination: PaginationParams = res.locals.pagination
+    const sorting: SortingParams<IAuthor> = res.locals.sorting
+
+    const [manga, total] = await this.service.findMangaByAuthorAndType(
+      authorId,
+      type,
+      pagination,
+      sorting
+    )
+
+    new OkResponseWithMetadata(
+      res,
+      manga,
+      pagination.offset,
+      pagination.limit,
+      total
+    ).send()
+  })
+
+  bindAuthorToManga = catchAsync(async (req, res, next) => {
+    const authorId = req.params.id
+    const { mangaId, type } = req.body
+
+    await this.service.bindAuthorToManga(authorId, mangaId, type)
+
+    new OkResponse(res, undefined, 'تم ربط المؤلف مع المانجا').send()
+  })
+}
