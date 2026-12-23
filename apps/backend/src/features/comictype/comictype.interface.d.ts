@@ -1,12 +1,5 @@
-export interface IComictype {
-  id: string
-
-  label: string
-
-  createdAt: Date
-
-  updatedAt: Date
-
+import type { Comictype } from '@manga-online/contracts'
+export interface IComictype extends Comictype<Date> {
   manga: IManga[]
 }
 
