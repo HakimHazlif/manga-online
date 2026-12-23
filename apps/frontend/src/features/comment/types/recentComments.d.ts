@@ -1,25 +1,3 @@
-import { CommentSource, CommentStatus } from '@manga-online/contracts';
+import type { RecentComment as RecentCommentContract } from '@manga-online/contracts';
 
-export interface RecentComment {
-  id: string;
-  content: string;
-  status: CommentStatus;
-  userId: string;
-  parentId: string | null;
-  referenceId: string | null;
-  createdAt: Date;
-  updatedAt: Date;
-  source: CommentSource;
-  user: {
-    id: string;
-    username: string;
-    email: string | null;
-    avatar: string | null;
-  };
-  images: {
-    id: string;
-    createdAt: Date;
-    updatedAt: Date;
-    imageUrl: string;
-  }[];
-}
+export type RecentComment = RecentCommentContract<Date>;
