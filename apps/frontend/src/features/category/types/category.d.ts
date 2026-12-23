@@ -1,19 +1,7 @@
-export interface Category {
-  id: string;
-  name: string;
-  slug: string;
-  createdAt: Date;
-  updatedAt: Date;
-}
+import type {
+  Category as CategoryContract,
+  ManagedCategory as ManagedCategoryContract,
+} from '@manga-online/contracts';
 
-export interface CreateCategoryBody {
-  name: string;
-  slug: string;
-}
-
-export type UpdateCategoryBody = Partial<CreateCategoryBody>;
-
-/** A row of the dashboard list. */
-export interface ManagedCategory extends Category {
-  mangaCount: number;
-}
+export type Category = CategoryContract<Date>;
+export type ManagedCategory = ManagedCategoryContract<Date>;

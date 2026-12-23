@@ -1,12 +1,4 @@
-import {
-  Column,
-  Entity,
-  Index,
-  JoinColumn,
-  ManyToOne,
-  PrimaryColumn,
-  Unique
-} from 'typeorm'
+import { Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm'
 import { Manga } from './manga.entity'
 import { Category } from './category.entity'
 import { ICategoryManga } from '../../../features/category/categoryManga.interface'

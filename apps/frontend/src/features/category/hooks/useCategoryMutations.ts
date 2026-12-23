@@ -2,7 +2,10 @@ import { MY_MANGA_QUERY_KEY } from '@/features/manga/hooks/useMyManga';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 import { CategoryApiService } from '../services/category.api.service';
-import { CreateCategoryBody, UpdateCategoryBody } from '../types/category';
+import {
+  CreateCategoryBody,
+  UpdateCategoryBody,
+} from '@manga-online/contracts';
 import { CATEGORIES_QUERY_KEY } from './useCategories';
 import { MANAGED_CATEGORY_QUERY_KEY } from './useCategoryManga';
 import { MANAGED_CATEGORIES_QUERY_KEY } from './useManagedCategories';

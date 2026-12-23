@@ -1,10 +1,3 @@
-import { BookmarkStatus } from '@manga-online/contracts';
+import type { MangaBookmark as MangaBookmarkContract } from '@manga-online/contracts';
 
-export interface MangaBookmark {
-  id: string;
-  userId: string;
-  mangaId: string;
-  status: BookmarkStatus;
-  createdAt: Date;
-  updatedAt: Date;
-}
+export type MangaBookmark = MangaBookmarkContract<Date>;

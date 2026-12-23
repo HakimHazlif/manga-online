@@ -1,5 +1,5 @@
 import { Responser } from '@/lib/api/fetcher';
-import { BookmarksCount } from '@/features/bookmark/types/BookmarksCount';
+import { BookmarksCount } from '@manga-online/contracts';
 import { MangaBookmark } from '@/features/bookmark/_manga/types/mangaBookmark';
 import { BookmarkStatus } from '@manga-online/contracts';
 import { AddBookmarkArgs } from '@/features/bookmark/types/addBookmarkArgs';

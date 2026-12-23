@@ -5,7 +5,7 @@ import {
   CreateCategoryBody,
   ManagedCategory,
   UpdateCategoryBody,
-} from '../types/category';
+} from '@manga-online/contracts';
 import { CATEGORY_API } from '../apis/category.api';
 
 export class CategoryApiService {

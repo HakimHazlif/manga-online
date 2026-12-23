@@ -1,6 +1,9 @@
 import { API_BASE } from '@/config/api';
 import { EndpointRequest } from '@/types/endpointRequest';
-import { CreateCategoryBody, UpdateCategoryBody } from '../types/category';
+import {
+  CreateCategoryBody,
+  UpdateCategoryBody,
+} from '@manga-online/contracts';
 
 export const CATEGORY_ROUTE = `${API_BASE}/categories`;
 
