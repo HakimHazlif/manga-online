@@ -9,11 +9,11 @@ const MangaPoster = ({
 }: {
   slug: string;
   name: string;
-  status: MangaStatus;
+  status?: MangaStatus;
 }) => {
   let statusColor: string;
 
-  switch (status.label) {
+  switch (status?.label) {
     case 'مستمرة':
       statusColor = 'bg-[#1f72f8]';
       break;
@@ -36,13 +36,15 @@ const MangaPoster = ({
         fill
         className="object-cover rounded-md"
       />
-      <div className="absolute top-2 right-2">
-        <span
-          className={`${statusColor} px-1.5 py-0.5 text-white rounded-md text-xs`}
-        >
-          {status.label}
-        </span>
-      </div>
+      {status && (
+        <div className="absolute top-2 right-2">
+          <span
+            className={`${statusColor} px-1.5 py-0.5 text-white rounded-md text-xs`}
+          >
+            {status.label}
+          </span>
+        </div>
+      )}
     </div>
   );
 };

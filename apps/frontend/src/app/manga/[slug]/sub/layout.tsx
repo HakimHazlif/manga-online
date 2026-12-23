@@ -56,7 +56,7 @@ const MangaLayout = async ({
             <div className="absolute w-[500vw] top-0 positive-left h-screen bg-background -z-10 overflow-hidden"></div>
 
             <div className="max-xs:hidden mb-6">
-              <MangaCategories categories={categories} />
+              {categories && <MangaCategories categories={categories} />}
 
               {/* TODO: add a request to merge the guest rating as soon as the user logs in or signs up */}
               <MangaStats mangaId={id} />
@@ -79,7 +79,7 @@ const MangaLayout = async ({
       <div className="xs:hidden mt-4 space-y-4">
         <UserRating mangaId={id} />
 
-        <MangaCategories categories={categories} />
+        {categories && <MangaCategories categories={categories} />}
 
         <MangaStats mangaId={id} />
       </div>
