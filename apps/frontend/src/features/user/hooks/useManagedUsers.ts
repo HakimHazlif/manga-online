@@ -1,6 +1,6 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { UserApiService } from '../services/user.api.service';
-import { ManagedUsersQuery } from '../types/userManagement';
+import { ManagedUsersQuery } from '@manga-online/contracts';
 
 export const MANAGED_USERS_QUERY_KEY = 'managedUsers';
 
