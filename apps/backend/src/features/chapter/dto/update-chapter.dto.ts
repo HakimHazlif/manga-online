@@ -1,4 +1,4 @@
-import { Exclude, Expose } from 'class-transformer'
+import { Expose } from 'class-transformer'
 import {
   IsInt,
   IsNumber,
@@ -11,8 +11,9 @@ import {
   ValidateIf
 } from 'class-validator'
 import { NUMERIC_SLUG } from '../utils/patterns'
+import type { UpdateChapterBody } from '@manga-online/contracts'
 
-export class UpdateChapterDto {
+export class UpdateChapterDto implements UpdateChapterBody {
   // `null` must be rejected, which @IsOptional() would let through.
   @Expose()
   @ValidateIf((_, value) => value !== undefined)
