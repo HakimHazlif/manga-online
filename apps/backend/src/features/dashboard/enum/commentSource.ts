@@ -1,5 +1,1 @@
-export enum CommentSource {
-  MANGA = 'manga',
-  CHAPTER = 'chapter',
-  POST = 'post'
-}
+export { CommentSource } from '@manga-online/contracts'

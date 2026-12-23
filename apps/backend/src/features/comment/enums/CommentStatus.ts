@@ -1,5 +1,1 @@
-export enum CommentStatus {
-  active = 'active',
-  deleted = 'deleted',
-  hidden = 'hidden'
-}
+export { CommentStatus } from '@manga-online/contracts'

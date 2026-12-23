@@ -1,7 +1,7 @@
 import { PaginationParams } from '../../common/pagination.params'
 import AppError from '../../utils/error/AppError'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
-import { CommentStatus } from './enums/CommentStatus'
+import { CommentStatus } from '@manga-online/contracts'
 import { IComment } from './comment.interface'
 import { BaseService } from '../../core/services/base.service'
 import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
