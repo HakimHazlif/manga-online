@@ -1,5 +1,5 @@
 import { CheckEmailProcesses } from '@/features/auth/enums/checkEmailProcesses';
-import { EmailConfirmationTypes } from '@/features/auth/enums/emailConfirmationTypes';
+import { EmailConfirmationTypes } from '@manga-online/contracts';
 
 export const LOGIN_ROUTE = '/login';
 export const SIGNUP_ROUTE = '/signup';

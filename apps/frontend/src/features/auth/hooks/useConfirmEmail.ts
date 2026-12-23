@@ -8,7 +8,7 @@ import { useEffect } from 'react';
 import { AuthApiService } from '../services/auth.api.service';
 import { shouldBeOneFor } from '@/lib/error/paramsMsg';
 import { goToConfirmationStateRoute } from '@/config/route';
-import { EmailConfirmationTypes } from '../enums/emailConfirmationTypes';
+import { EmailConfirmationTypes } from '@manga-online/contracts';
 
 export function useConfirmEmail() {
   const router = useRouter();

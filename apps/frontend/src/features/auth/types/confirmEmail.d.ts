@@ -1,4 +1,4 @@
-import { EmailConfirmationTypes } from '../enums/emailConfirmationTypes';
+import { EmailConfirmationTypes } from '@manga-online/contracts';
 
 export type ConfirmEmailArgs = {
   token: string;
