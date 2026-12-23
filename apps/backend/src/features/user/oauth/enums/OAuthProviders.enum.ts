@@ -1,4 +1,1 @@
-export enum OAuthProviders {
-  GOOGLE = 'google',
-  X = 'x'
-}
+export { OAuthProviders } from '@manga-online/contracts'

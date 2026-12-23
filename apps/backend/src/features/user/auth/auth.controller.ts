@@ -1,3 +1,4 @@
+import type { EmailConfirmationTypes } from '@manga-online/contracts'
 import { JwtPayload } from 'jsonwebtoken'
 import { Response } from 'express'
 import AppError from '../../../utils/error/AppError'
@@ -45,7 +46,7 @@ export class AuthController {
   ) {}
 
   singup = catchAsync(async (req, res, next) => {
-    let createUserDto: CreateUserDto & { roleId: string } = {
+    const createUserDto: CreateUserDto & { roleId: string } = {
       ...req.body,
       roleId: res.locals.roleId // From roleController.getRoleId('User') middleware
     }
@@ -87,7 +88,7 @@ export class AuthController {
         new AppError('حقل إدخال الاسم أو البريد الالكتروني مطلوب', 400)
       )
 
-    let user = await this.userService.findUser({
+    const user = await this.userService.findUser({
       where: [{ email: email }, { username: email }]
     })
 
@@ -623,7 +624,7 @@ export class AuthController {
   private sendTokenViaEmail = async (
     res: Response,
     user: IUser,
-    process: 'confirm-signup' | 'confirm-update-email'
+    process: EmailConfirmationTypes
   ) => {
     const expectedEmail: string =
       process === 'confirm-update-email' ? user.pendingEmail! : user.email
@@ -649,12 +650,7 @@ export class AuthController {
             reset: { pendingEmail: null, emailChangeToken: null }
           }
 
-    const updated = await this.userService.updateUser(
-      user,
-      updateUserDto.update
-    )
-
-    // console.log('sendTokenViaEmail: the account has been updated', updated)
+    await this.userService.updateUser(user, updateUserDto.update)
 
     await mailQueue.add('send-mail', {
       username: user.username,

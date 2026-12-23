@@ -1,4 +1,1 @@
-export enum Theme {
-  dark = 'dark',
-  light = 'light'
-}
+export { Theme } from '@manga-online/contracts'

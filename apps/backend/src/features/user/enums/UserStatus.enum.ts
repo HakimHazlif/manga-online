@@ -1,5 +1,1 @@
-export enum UserStatus {
-  active = 'active',
-  inactive = 'inactive',
-  banned = 'banned'
-}
+export { UserStatus } from '@manga-online/contracts'
