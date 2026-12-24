@@ -8,7 +8,7 @@ services:
       - type: tmpfs
         target: /var/lib/postgresql/data
     ports:
-      - '127.0.0.1:5434:5432'
+      - '127.0.0.1:5433:5432'
   redis:
     volumes: !override
       - type: tmpfs
@@ -17,7 +17,7 @@ services:
       - '127.0.0.1:6381:6379'
   redis-cache:
     ports:
-      - '127.0.0.1:6383:6379'
+      - '127.0.0.1:6382:6379'
 
   migrate:
     build:
