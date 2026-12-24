@@ -7,10 +7,9 @@ const nextConfig: NextConfig = {
   output: 'standalone', // required by the Docker image (node apps/frontend/server.js)
   outputFileTracingRoot: path.join(__dirname, '../..'), // the monorepo root, so the standalone output keeps the workspace layout
   env: {
-    CLIENT_URL: 'http://localhost:3000',
+    CLIENT_URL: process.env.CLIENT_URL,
     SITE_URL: 'https://www.onma.me', // This only for developement mode to read images
     SERVER_URL: process.env.SERVER_URL,
-    SERVER_API_BASE: process.env.SERVER_API_BASE,
   },
   experimental: {
     optimizePackageImports: ['@chakra-ui/react'],
