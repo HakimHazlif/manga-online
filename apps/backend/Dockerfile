@@ -5,6 +5,7 @@
 #   docker build --target migrate -f apps/backend/Dockerfile -t manga-online-backend-migrate .
 #
 # Targets
+#   dev     : development image, runs nodemon; compose mounts the source for live reload
 #   migrate : one-off job that runs `prisma migrate deploy` (needs the prisma CLI, a devDependency)
 #   runner  : production API image (HTTP + Socket.IO + mail worker in one process)
 
@@ -44,6 +45,17 @@ RUN npx tsc -p tsconfig.build.json || echo "WARNING: tsc reported type errors" ;
  && mkdir -p dist/prisma \
  && cp -r prisma/generated dist/prisma/generated \
  && cp -r src/view dist/src/view
+
+FROM deps AS dev
+ENV NODE_ENV=development \
+    PORT=8500
+COPY apps/backend apps/backend
+WORKDIR /app/apps/backend
+RUN mkdir -p public/img/manga && chown -R node:node public /app/packages/contracts
+USER node
+EXPOSE 8500
+# -L: poll for changes, which bind mounts on macOS and Windows need
+CMD ["npx", "nodemon", "-L", "-w", "src", "-w", "/app/packages/contracts/dist", "src/server.ts"]
 
 FROM deps AS migrate
 COPY apps/backend/prisma apps/backend/prisma
