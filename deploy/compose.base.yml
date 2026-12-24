@@ -28,7 +28,11 @@ services:
     volumes:
       - redis_data:/data
     healthcheck:
-      test: ['CMD-SHELL', 'REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep -q PONG']
+      test:
+        [
+          'CMD-SHELL',
+          'REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep -q PONG'
+        ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -43,7 +47,11 @@ services:
       sh -c 'exec redis-server --requirepass "$$CACHE_REDIS_PASSWORD"
       --maxmemory 128mb --maxmemory-policy allkeys-lru --save "" --appendonly no'
     healthcheck:
-      test: ['CMD-SHELL', 'REDISCLI_AUTH="$$CACHE_REDIS_PASSWORD" redis-cli ping | grep -q PONG']
+      test:
+        [
+          'CMD-SHELL',
+          'REDISCLI_AUTH="$$CACHE_REDIS_PASSWORD" redis-cli ping | grep -q PONG'
+        ]
       interval: 10s
       timeout: 5s
       retries: 5

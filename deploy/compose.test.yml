@@ -1,5 +1,6 @@
-# Test: the production images built from the sibling repos, with throwaway data (tmpfs). Nothing survives `down`.
+# Test: the production images, built from this repository, with throwaway data (tmpfs). Nothing survives `down`.
 # Postgres and Redis are published on the ports the backend e2e suite expects (5434 and 6381).
+#   docker compose --env-file env/test.env -f compose.base.yml -f compose.app.yml -f compose.test.yml up --build
 name: manga-test
 services:
   postgres:
@@ -20,25 +21,23 @@ services:
 
   migrate:
     build:
-      context: ${BACKEND_CONTEXT:-../manga-online-backend}
+      context: ..
+      dockerfile: apps/backend/Dockerfile
       target: migrate
     image: manga-online-backend-migrate:test
 
   backend:
     build:
-      context: ${BACKEND_CONTEXT:-../manga-online-backend}
+      context: ..
+      dockerfile: apps/backend/Dockerfile
       target: runner
     image: manga-online-backend:test
 
   frontend:
     build:
-      context: ${FRONTEND_CONTEXT:-../manga-online-frontend}
+      context: ..
+      dockerfile: apps/frontend/Dockerfile
       target: runner
-      args:
-        # Until the same-origin configuration task is done these are baked into the build.
-        # The test stack is only exercised over HTTP from the host, so the server side URL is used.
-        SERVER_URL: http://nginx
-        SERVER_API_BASE: http://nginx/api/v4
     image: manga-online-frontend:test
 
   nginx:

@@ -1,5 +1,8 @@
-# Application services shared by test and prod. Images come from BACKEND_IMAGE,
-# BACKEND_MIGRATE_IMAGE and FRONTEND_IMAGE; the overlay decides whether they are built or pulled.
+# Application services, shared by dev, test and prod. The overlay of each environment decides where the images come
+# from (built here, or pulled) and what is mounted.
+#
+# Inside the compose network the services are always called postgres, redis, redis-cache, backend, frontend and nginx.
+# The frontend image has "backend" built into its rewrites, so do not rename that service.
 services:
   migrate:
     image: ${BACKEND_MIGRATE_IMAGE:?set BACKEND_MIGRATE_IMAGE}
@@ -23,7 +26,7 @@ services:
       CACHE_ENABLED: 'true'
       CACHE_REDIS_URL: redis://:${CACHE_REDIS_PASSWORD}@redis-cache:6379
     volumes:
-      - media:/app/public
+      - media:/app/apps/backend/public
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -31,6 +34,16 @@ services:
         condition: service_healthy
       redis-cache:
         condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('net').connect(8500,'127.0.0.1').on('connect',()=>process.exit(0)).on('error',()=>process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      start_period: 40s
+      retries: 5
     stop_grace_period: 15s
     networks: [internal]
 
@@ -38,13 +51,25 @@ services:
     image: ${FRONTEND_IMAGE:?set FRONTEND_IMAGE}
     restart: unless-stopped
     environment:
-      NODE_ENV: production
+      # Read at runtime by the server side of Next.js (the browser uses its own origin).
+      SERVER_API_BASE: http://backend:8500/api/v4
+      SERVER_URL: http://backend:8500
     depends_on:
       backend:
         condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
     networks: [internal]
 
-  # The only service that publishes a port. Same origin for pages, /api, /socket.io and /img.
+  # The only service that publishes a port. One origin for pages, /api, /socket.io and /img.
   nginx:
     image: nginx:1.27-alpine
     restart: unless-stopped
@@ -60,7 +85,11 @@ services:
       frontend:
         condition: service_healthy
     healthcheck:
-      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1/nginx-health >/dev/null || exit 1']
+      test:
+        [
+          'CMD-SHELL',
+          'wget -qO- http://127.0.0.1/nginx-health >/dev/null || exit 1'
+        ]
       interval: 15s
       timeout: 5s
       retries: 5

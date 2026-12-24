@@ -1,6 +1,15 @@
-# Development: infrastructure in containers, backend and frontend run on the host (npm run dev).
-# Optional profile "proxy": nginx on http://localhost:8080 that routes to the apps on the host, to try the single-origin setup.
+# Development: backend and frontend run in containers built from the same Dockerfiles (target "dev"), with the
+# source mounted so edits reload at once. Open http://localhost:8080.
+#   docker compose --env-file env/dev.env -f compose.base.yml -f compose.app.yml -f compose.dev.yml up --build
+# To run the apps on the host instead and keep only the databases in Docker, start just the infrastructure:
+#   make dev-infra
 name: manga-dev
+
+x-dev-polling:
+  &polling # Bind mounts on macOS and Windows do not always deliver file events; polling makes reload work everywhere.
+  WATCHPACK_POLLING: 'true'
+  CHOKIDAR_USEPOLLING: 'true'
+
 services:
   postgres:
     ports:
@@ -12,16 +21,71 @@ services:
     ports:
       - '127.0.0.1:6382:6379'
 
-  nginx:
-    profiles: [proxy]
-    image: nginx:1.27-alpine
-    environment:
-      BACKEND_UPSTREAM: host.docker.internal:8500
-      FRONTEND_UPSTREAM: host.docker.internal:3000
-    extra_hosts:
-      - 'host.docker.internal:host-gateway'
+  # Rebuilds packages/contracts when its source changes. The result is shared with the apps through a volume.
+  contracts:
+    build:
+      context: ..
+      dockerfile: apps/backend/Dockerfile
+      target: dev
+    image: manga-online-backend:dev
+    working_dir: /app
+    command: ['npm', 'run', 'watch', '-w', '@manga-online/contracts']
     volumes:
-      - ./nginx/templates:/etc/nginx/templates:ro
+      - ../packages/contracts/src:/app/packages/contracts/src
+      - contracts_dist:/app/packages/contracts/dist
+    healthcheck:
+      test: ['CMD', 'test', '-f', '/app/packages/contracts/dist/index.js']
+      interval: 5s
+      retries: 20
+    networks: [internal]
+
+  migrate:
+    build:
+      context: ..
+      dockerfile: apps/backend/Dockerfile
+      target: migrate
+    image: manga-online-backend-migrate:dev
+    volumes:
+      - ../apps/backend/prisma:/app/apps/backend/prisma
+
+  backend:
+    build:
+      context: ..
+      dockerfile: apps/backend/Dockerfile
+      target: dev
+    image: manga-online-backend:dev
+    environment:
+      <<: *polling
+      NODE_ENV: development
+    volumes:
+      - ../apps/backend/src:/app/apps/backend/src
+      - ../apps/backend/prisma:/app/apps/backend/prisma
+      - contracts_dist:/app/packages/contracts/dist
+    ports:
+      - '127.0.0.1:8500:8500'
+    depends_on:
+      contracts:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: apps/frontend/Dockerfile
+      target: dev
+    image: manga-online-frontend:dev
+    environment:
+      <<: *polling
+    volumes:
+      - ../apps/frontend/src:/app/apps/frontend/src
+      - ../apps/frontend/public:/app/apps/frontend/public
+      - contracts_dist:/app/packages/contracts/dist
+    depends_on:
+      contracts:
+        condition: service_healthy
+
+  nginx:
     ports:
       - '127.0.0.1:8080:80'
-    networks: [internal]
+
+volumes:
+  contracts_dist:
