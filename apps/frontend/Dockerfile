@@ -22,7 +22,7 @@ COPY packages/contracts packages/contracts
 COPY apps/frontend/package.json apps/frontend/
 COPY apps/backend/package.json apps/backend/
 # Cypress downloads a large binary on install; the image does not run Cypress. The root "prepare" script builds packages/contracts.
-RUN --mount=type=cache,target=/root/.npm CYPRESS_INSTALL_BINARY=0 npm ci -w my-app -w @manga-online/contracts
+RUN --mount=type=cache,target=/root/.npm CYPRESS_INSTALL_BINARY=0 npm ci -w manga-online-frontend -w @manga-online/contracts
 
 FROM deps AS dev
 ENV NODE_ENV=development \

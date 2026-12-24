@@ -5,7 +5,7 @@ Monorepo of the Manga Online backend and frontend, with the types they share and
 | Path                 | Contents                                                          |
 | -------------------- | ----------------------------------------------------------------- |
 | `apps/backend`       | Express API (workspace name `backend`)                            |
-| `apps/frontend`      | Next.js app (workspace name `my-app`)                             |
+| `apps/frontend`      | Next.js app (workspace name `manga-online-frontend`)              |
 | `packages/contracts` | Enums and types shared by both (`@manga-online/contracts`)        |
 | `deploy`             | Docker Compose files for dev, test and prod, and the nginx config |
 
@@ -56,7 +56,7 @@ How editing works:
 
 - `apps/backend/src`, `apps/backend/prisma`, `apps/frontend/src`, `apps/frontend/public` and `packages/contracts/src` are mounted into the containers. Edit them on your machine: the backend restarts (nodemon), the frontend hot-reloads, and the `contracts` container rebuilds the shared types and restarts the backend.
 - Changes to `package.json`, to a config file (`next.config.ts`, `tsconfig.json`) or to a Dockerfile need the image rebuilt: `make dev-up` does that.
-- New dependency: `npm install <name> -w backend` (or `-w my-app`) in the repository root updates the lockfile, then `make dev-up`. This is the one step that needs Node on the machine you edit from.
+- New dependency: `npm install <name> -w backend` (or `-w manga-online-frontend`) in the repository root updates the lockfile, then `make dev-up`. This is the one step that needs Node on the machine you edit from.
 - New database migration: `docker compose --env-file env/dev.env -f compose.base.yml -f compose.app.yml -f compose.dev.yml exec backend npm run prisma:migrate -- <name>`. The migration file appears in `apps/backend/prisma/migrations`.
 - Ports on 127.0.0.1: site 8080, backend API 8500, Postgres 5433, Redis 6380, Redis cache 6382.
 
@@ -172,4 +172,4 @@ Both `Dockerfile`s also have a `dev` target. The build context is **always the r
 - **A port is already in use**: stop whatever uses it (another stack, `apps/backend/docker-compose.yml`) or change the port in the overlay file.
 - **Dev: the frontend or the backend does not reload on macOS or Windows**: polling is already enabled; if it still fails, run `make dev-up` again after checking Docker Desktop's file sharing settings.
 - **Dev: stale shared types**: `make dev-reset` and `make dev-up` rebuild the volume that carries the compiled contracts.
-- **The frontend image fails to build**: the repository's own type errors (`npm run build -w my-app`) must be fixed, and the build needs internet access for the fonts.
+- **The frontend image fails to build**: the repository's own type errors (`npm run build -w manga-online-frontend`) must be fixed, and the build needs internet access for the fonts.
