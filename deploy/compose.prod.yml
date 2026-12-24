@@ -1,6 +1,6 @@
 # Production: images built once in CI and pulled here. Run on the server with:
 #   docker compose --env-file env/prod.env -f compose.base.yml -f compose.app.yml -f compose.prod.yml up -d
-name: manga-prod
+name: manga-online-prod
 services:
   nginx:
     ports:

@@ -1,7 +1,7 @@
 # Test: the production images, built from this repository, with throwaway data (tmpfs). Nothing survives `down`.
 # Postgres and Redis are published on the ports the backend e2e suite expects (5434 and 6381).
 #   docker compose --env-file env/test.env -f compose.base.yml -f compose.app.yml -f compose.test.yml up --build
-name: manga-test
+name: manga-online-test
 services:
   postgres:
     volumes: !override

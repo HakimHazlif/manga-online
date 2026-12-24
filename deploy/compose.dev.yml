@@ -3,7 +3,7 @@
 #   docker compose --env-file env/dev.env -f compose.base.yml -f compose.app.yml -f compose.dev.yml up --build
 # To run the apps on the host instead and keep only the databases in Docker, start just the infrastructure:
 #   make dev-infra
-name: manga-dev
+name: manga-online-dev
 
 x-dev-polling:
   &polling # Bind mounts on macOS and Windows do not always deliver file events; polling makes reload work everywhere.
