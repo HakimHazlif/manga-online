@@ -33,10 +33,9 @@ For more details on the internal architecture, see the [State Management Guide](
 
 The following environment variables are required:
 
-| Variable          | Description                                                     | Example                        |
-| :---------------- | :-------------------------------------------------------------- | :----------------------------- |
-| `SERVER_URL`      | Base URL of the backend server (used for image rewrites)        | `http://localhost:8500`        |
-| `SERVER_API_BASE` | Base URL for API requests (includes the `/api/v4` version path) | `http://localhost:8500/api/v4` |
+| Variable     | Description                                              | Example                 |
+| :----------- | :------------------------------------------------------- | :---------------------- |
+| `SERVER_URL` | Base URL of the backend server (used for image rewrites) | `http://localhost:8500` |
 
 ## 📜 Available Scripts
 

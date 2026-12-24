@@ -45,11 +45,10 @@ Once a PR is merged into the `main` branch:
 
 The following variables must be configured in the production environment (e.g., Vercel Project Settings):
 
-| Variable               | Purpose                                    | Example                      |
-| :--------------------- | :----------------------------------------- | :--------------------------- |
-| `SERVER_URL`           | Production backend URL for image rewrites. | `https://api.onma.me`        |
-| `SERVER_API_BASE`      | Production API base endpoint.              | `https://api.onma.me/api/v4` |
-| `NEXT_PUBLIC_SITE_URL` | The public URL of the frontend.            | `https://www.onma.me`        |
+| Variable               | Purpose                                    | Example               |
+| :--------------------- | :----------------------------------------- | :-------------------- | ---------------------------- |
+| `SERVER_URL`           | Production backend URL for image rewrites. | `https://api.onma.me` | `https://api.onma.me/api/v4` |
+| `NEXT_PUBLIC_SITE_URL` | The public URL of the frontend.            | `https://www.onma.me` |
 
 ### Production Optimization
 
@@ -66,12 +65,11 @@ The following variables must be configured in the production environment (e.g., 
 # from the monorepo root
 docker build --target runner -f apps/frontend/Dockerfile \
   --build-arg SERVER_URL=https://example.com \
-  --build-arg SERVER_API_BASE=https://example.com/api/v4 \
   -t manga-online-frontend .
 ```
 
-- `SERVER_URL` and `SERVER_API_BASE` are baked in at build time by `next.config.ts` (`env` block and the `/img` rewrite), so one image is tied to one domain.
-- The build calls the API (`generateStaticParams` on `/manga/[slug]/sub`), so `SERVER_API_BASE` must answer while the image is built; otherwise the build fails.
+- `SERVER_URL` is baked in at build time by `next.config.ts` (`env` block and the `/img` rewrite), so one image is tied to one domain.
+- The build calls the API (`generateStaticParams` on `/manga/[slug]/sub`).
 - The build downloads Almarai and Cairo from Google Fonts (`next/font/google`), so it needs internet access.
 - The compose files (dev, test, prod) and the nginx configuration live in `deploy/` at the monorepo root.
 

@@ -4,7 +4,7 @@
 #   docker build --target runner -f apps/frontend/Dockerfile -t manga-online-frontend .
 #
 # One image runs in every environment: the browser uses its own origin (/api, /img, /socket.io, routed by nginx),
-# and the server reads the backend's address at runtime (SERVER_API_BASE, SERVER_URL).
+# and the server reads the backend's address at runtime (SERVER_URL).
 #
 # Targets
 #   dev    : development image, runs `next dev`; compose mounts the source for live reload

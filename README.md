@@ -72,12 +72,11 @@ cd deploy && make dev-infra      # only Postgres and the two Redis servers
 Point `apps/backend/.env` at them (`PORT=8500`, Postgres `127.0.0.1:5433`, Redis `127.0.0.1:6380`, cache Redis `127.0.0.1:6382`, the passwords of `deploy/env/dev.env`), run `npx prisma migrate deploy` in `apps/backend`, and put this in `apps/frontend/.env`:
 
 ```
-SERVER_URL=http://localhost:8500
-SERVER_API_BASE=http://localhost:8500/api/v4
-NEXT_PUBLIC_SOCKET_URL=http://localhost:8500
+SERVER_URL=http://backend:8500
+NEXT_PUBLIC_SOCKET_URL=http://backend:8500
 ```
 
-Then `npm run dev:backend` and `npm run dev:frontend` (two terminals, root folder) and open http://localhost:3000. Do not run this mode and the dev containers at the same time: they use the same ports.
+Then `npm run dev:backend` and `npm run dev:frontend` (two terminals, root folder) and open http://frontend:3000. Do not run this mode and the dev containers at the same time: they use the same ports.
 
 ## Test
 

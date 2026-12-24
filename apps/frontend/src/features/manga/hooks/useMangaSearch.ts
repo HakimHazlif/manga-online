@@ -38,7 +38,7 @@ export function useMangaSearch(setIsSearchExpanded: () => void): {
     queryFn: async () => {
       const fetcher = new Responser();
       return await fetcher.fetchMany<Manga>(
-        `${process.env.SERVER_API_BASE}/manga?search=${searchQuery}`,
+        `${process.env.SERVER_URL}/api/v4/manga?search=${searchQuery}`,
       );
     },
     enable: searchQuery.length > 1,

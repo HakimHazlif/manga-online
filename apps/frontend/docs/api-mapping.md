@@ -1,6 +1,6 @@
 # API Mapping Guide
 
-This document provides a comprehensive mapping of the backend APIs used by the Manga Online Frontend. All endpoints are relative to the `SERVER_API_BASE` environment variable.
+This document provides a comprehensive mapping of the backend APIs used by the Manga Online Frontend.
 
 ## 🔐 Authentication (`/auth`)
 
