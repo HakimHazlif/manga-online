@@ -205,7 +205,6 @@ Notes:
 | `NODE_ENV`                                                                   | Yes                  | Environment mode: `development`, `production` or `e2e`                                              | `start:prod` sets `production` and the e2e scripts set `e2e`. In production (and `e2e`) the error handler hides unexpected errors behind a generic message |
 | `PORT`                                                                       | Yes                  | The port the server listens on                                                                      | Any free port locally; the port your server or proxy expects in production                                                                                 |
 | `CLIENT_URL`                                                                 | Yes                  | The address of the front end; used to build the links in e-mails (confirmation, password reset)     | `http://localhost:3000` locally; the public front-end address in production                                                                                |
-| `DOCKER_IP`                                                                  | Docker               | The address the PostgreSQL and MySQL ports are bound to                                             | Keep `127.0.0.1`; never expose the databases publicly                                                                                                      |
 | `REDIS_PASSWORD`                                                             | Docker               | Password of the Redis container                                                                     | Use a strong, different password in production                                                                                                             |
 | `REDIS_URL`                                                                  | Yes                  | Redis connection URL (the mail queue)                                                               | Local: host port `6380`. Production: the URL of the production Redis                                                                                       |
 | `CACHE_ENABLED`                                                              | No                   | `true` turns the cache on; anything else (or unset) leaves it off                                   | `true` in development and production; `false` in the e2e tests by default                                                                                  |
@@ -294,27 +293,26 @@ docker build --target migrate -f apps/backend/Dockerfile -t manga-online-backend
 
 ### Services
 
-| Service        | Container                  | Host address        | Purpose                                                              | Data volume                                       |
-| -------------- | -------------------------- | ------------------- | -------------------------------------------------------------------- | ------------------------------------------------- |
-| `postgres`     | `manga_online`             | `${DOCKER_IP}:5433` | Main PostgreSQL database (used through Prisma)                       | `postgres_data`                                   |
-| `mysql`        | `manga_online_mysql`       | `${DOCKER_IP}:3306` | MySQL database                                                       | none (data is lost when the container is removed) |
-| `redis`        | `manga_online_redis`       | `127.0.0.1:6380`    | Redis: cache and mail queue                                          | `redis_data`                                      |
-| `redis-cache`  | `manga_online_redis_cache` | `127.0.0.1:6382`    | Redis dedicated to the cache (`allkeys-lru`, 128 MB, no persistence) | none                                              |
-| `postgres-e2e` | `manga_online_e2e`         | `127.0.0.1:5434`    | Isolated PostgreSQL database for e2e tests                           | `postgres_e2e_data`                               |
-| `redis-e2e`    | `manga_online_redis_e2e`   | `127.0.0.1:6381`    | Isolated Redis for e2e tests                                         | none (persistence is disabled)                    |
+| Service        | Container                  | Host address     | Purpose                                                              | Data volume                                       |
+| -------------- | -------------------------- | ---------------- | -------------------------------------------------------------------- | ------------------------------------------------- |
+| `postgres`     | `manga_online`             | `127.0.0.1:5433` | Main PostgreSQL database (used through Prisma)                       | `postgres_data`                                   |
+| `mysql`        | `manga_online_mysql`       | `127.0.0.1:3306` | MySQL database                                                       | none (data is lost when the container is removed) |
+| `redis`        | `manga_online_redis`       | `127.0.0.1:6380` | Redis: cache and mail queue                                          | `redis_data`                                      |
+| `redis-cache`  | `manga_online_redis_cache` | `127.0.0.1:6382` | Redis dedicated to the cache (`allkeys-lru`, 128 MB, no persistence) | none                                              |
+| `postgres-e2e` | `manga_online_e2e`         | `127.0.0.1:5434` | Isolated PostgreSQL database for e2e tests                           | `postgres_e2e_data`                               |
+| `redis-e2e`    | `manga_online_redis_e2e`   | `127.0.0.1:6381` | Isolated Redis for e2e tests                                         | none (persistence is disabled)                    |
 
 > **Host ports and container ports.** Inside their containers PostgreSQL and Redis listen on their default ports (`5432`, `6379`). On your machine they are published on `5433` and `6380`, so they do not clash with a PostgreSQL or Redis already installed locally. Always use the **host** ports in connection URLs.
 
-All published ports are bound to `127.0.0.1` (or to `DOCKER_IP`, which must be `127.0.0.1` unless you know what you are doing), so the services are reachable from your machine only. Never expose them publicly.
+All published ports are bound to `127.0.0.1`, so the services are reachable from your machine only. Never expose them publicly.
 
 ### Variables Used by Compose
 
-| Variable                                            | Used by             | Notes                                                                                |
-| --------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------ |
-| `DOCKER_IP`                                         | `postgres`, `mysql` | The address the ports are bound to; use `127.0.0.1`                                  |
-| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | `postgres`          | Credentials of the main database (also used by the health check)                     |
-| `MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`    | `mysql`             | `MYSQL_PASSWORD` is also used as the root password                                   |
-| `REDIS_PASSWORD`                                    | `redis`             | The name must be exactly `REDIS_PASSWORD`; Redis refuses to start without a password |
+| Variable                                            | Used by    | Notes                                                                                |
+| --------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------ |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | `postgres` | Credentials of the main database (also used by the health check)                     |
+| `MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`    | `mysql`    | `MYSQL_PASSWORD` is also used as the root password                                   |
+| `REDIS_PASSWORD`                                    | `redis`    | The name must be exactly `REDIS_PASSWORD`; Redis refuses to start without a password |
 
 The e2e services (`postgres-e2e`, `redis-e2e`) do **not** read `.env`: their credentials are fixed in `docker-compose.yml` (`postgres` / `postgres` / `app_e2e`, and the Redis password `redis_e2e`) because they only contain disposable test data and are reachable from your machine only. Never reuse these credentials anywhere else.
 
