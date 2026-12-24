@@ -277,9 +277,9 @@ Start the e2e containers (`docker compose up -d postgres-e2e redis-e2e`) before 
 
 The backing services (databases and Redis) run in Docker containers defined in `docker-compose.yml`, so the only thing you have to install on your machine is Docker.
 
-### Production image
+### Docker image
 
-`apps/backend/Dockerfile` has two targets: `runner` (the API, `node dist/src/server.js`, non-root, port 8500) and `migrate` (a one-off job that runs `prisma migrate deploy`). Page images and covers are written to `public/img` of the app, so mount a volume there. The build context is the **monorepo root**, because the image needs the workspace lockfile and `packages/contracts`. The compose files for the dev, test and prod environments and the nginx configuration live in `deploy/` at the monorepo root.
+`apps/backend/Dockerfile` has three targets: `dev` (nodemon, for the development containers), `migrate` (a one-off job that runs `prisma migrate deploy`) and `runner` (the production API, `node dist/src/server.js`, non-root, port 8500). Page images and covers are written to `public/img` of the app, so mount a volume there. The build context is the **monorepo root**, because the image needs the workspace lockfile and `packages/contracts`. The compose files for the dev, test and prod environments and the nginx configuration live in `deploy/` at the monorepo root.
 
 ```sh
 # from the monorepo root
