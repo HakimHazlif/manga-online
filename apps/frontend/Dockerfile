@@ -1,12 +1,14 @@
 # syntax=docker/dockerfile:1
 
 # Build context: the MONOREPO ROOT (the workspace lockfile and packages/contracts live there).
-#   docker build --target runner -f apps/frontend/Dockerfile \
-#     --build-arg SERVER_URL=https://example.com \
-#     --build-arg SERVER_API_BASE=https://example.com/api/v4 \
-#     -t manga-online-frontend .
+#   docker build --target runner -f apps/frontend/Dockerfile -t manga-online-frontend .
 #
-# The build fetches data from the API (generateStaticParams), so SERVER_API_BASE must answer while the image is built.
+# One image runs in every environment: the browser uses its own origin (/api, /img, /socket.io, routed by nginx),
+# and the server reads the backend's address at runtime (SERVER_API_BASE, SERVER_URL).
+#
+# Targets
+#   dev    : development image, runs `next dev`; compose mounts the source for live reload
+#   runner : production image, `node apps/frontend/server.js` from the Next.js standalone output
 
 ARG NODE_VERSION=24
 FROM node:${NODE_VERSION}-bookworm-slim AS base
@@ -22,12 +24,21 @@ COPY apps/backend/package.json apps/backend/
 # Cypress downloads a large binary on install; the image does not run Cypress. The root "prepare" script builds packages/contracts.
 RUN --mount=type=cache,target=/root/.npm CYPRESS_INSTALL_BINARY=0 npm ci -w my-app -w @manga-online/contracts
 
+FROM deps AS dev
+ENV NODE_ENV=development \
+    PORT=3000
+COPY apps/frontend apps/frontend
+RUN chown -R node:node /app/apps/frontend /app/packages/contracts
+WORKDIR /app/apps/frontend
+USER node
+EXPOSE 3000
+CMD ["npx", "next", "dev", "-H", "0.0.0.0", "-p", "3000"]
+
 FROM deps AS build
-# next.config.ts bakes these into the bundle and the /img rewrite at build time, so the image is tied to them until the same-origin configuration task is done.
-ARG SERVER_URL
-ARG SERVER_API_BASE
-ENV SERVER_URL=${SERVER_URL} \
-    SERVER_API_BASE=${SERVER_API_BASE}
+# next.config.ts bakes the rewrites (/api and /img to the backend) at build time. "backend" is the service name on
+# the compose network, the same in dev, test and prod, so no domain is built into the image.
+ARG SERVER_URL=http://backend:8500
+ENV SERVER_URL=${SERVER_URL}
 COPY apps/frontend apps/frontend
 WORKDIR /app/apps/frontend
 # next/font/google downloads Almarai and Cairo during the build, so this stage needs internet access.
