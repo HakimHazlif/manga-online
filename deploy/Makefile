@@ -8,6 +8,7 @@ TEST = docker compose --env-file env/test.env $(BASE) $(APP) -f compose.test.yml
 PROD = docker compose --env-file env/prod.env $(BASE) $(APP) -f compose.prod.yml
 
 # make images REGISTRY=registry.example.com/manga TAG=<commit-sha>   (add PUSH=1 to push)
+# make images REGISTRY=registry.example.com TAG=$(git rev-parse --short HEAD)
 REGISTRY ?= manga-online
 TAG ?= latest
 
@@ -40,10 +41,10 @@ prod-logs:  ; $(PROD) logs -f --tail=100
 
 # Render every environment to catch YAML and variable errors (no Docker daemon needed).
 config:
-	cp -n env/dev.env.example env/dev.env || true
-	cp -n env/backend.dev.env.example env/backend.dev.env || true
+	cp -n env/dev.env || true
+	cp -n env/backend.dev.env || true
 	$(DEV) config -q
 	$(TEST) config -q
-	sed 's/=$$/=x/' env/prod.env.example > /tmp/manga-prod-check.env
-	echo BACKEND_ENV_FILE=./env/backend.prod.env.example >> /tmp/manga-prod-check.env
+	sed 's/=$$/=x/' env/prod.env > /tmp/manga-prod-check.env
+	echo BACKEND_ENV_FILE=./env/backend.prod.env >> /tmp/manga-prod-check.env
 	docker compose --env-file /tmp/manga-prod-check.env $(BASE) $(APP) -f compose.prod.yml config -q
