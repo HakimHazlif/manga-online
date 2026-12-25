@@ -9,7 +9,7 @@ PROD = docker compose --env-file env/prod.env $(BASE) $(APP) -f compose.prod.yml
 
 # make images REGISTRY=registry.example.com/manga TAG=<commit-sha>   (add PUSH=1 to push)
 # make images REGISTRY=registry.example.com TAG=$(git rev-parse --short HEAD)
-REGISTRY ?= manga-online
+REGISTRY ?= ghcr.io/HakimHazlif
 TAG ?= latest
 
 .PHONY: dev-up dev-infra dev-logs dev-down dev-reset test-up test-smoke test-down images prod-pull prod-up prod-down prod-logs config
@@ -28,7 +28,8 @@ images:
 	docker build --target runner  -f ../apps/backend/Dockerfile  -t $(REGISTRY)/manga-online-backend:$(TAG) ..
 	docker build --target migrate -f ../apps/backend/Dockerfile  -t $(REGISTRY)/manga-online-backend-migrate:$(TAG) ..
 	docker build --target runner  -f ../apps/frontend/Dockerfile -t $(REGISTRY)/manga-online-frontend:$(TAG) ..
-	if [ -n "$(PUSH)" ]; then \
+	if [ "$(PUSH)" = "1" ]; then \
+	  set -e; \
 	  docker push $(REGISTRY)/manga-online-backend:$(TAG); \
 	  docker push $(REGISTRY)/manga-online-backend-migrate:$(TAG); \
 	  docker push $(REGISTRY)/manga-online-frontend:$(TAG); \
