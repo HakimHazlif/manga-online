@@ -71,8 +71,6 @@ export abstract class BaseController<
         new AppError(`لم يتم العثور على العنصر المرتبط بـslug: ${slug}`, 404)
       )
 
-    console.log('result:', result)
-
     new OkResponse(res, result).send()
   })
 

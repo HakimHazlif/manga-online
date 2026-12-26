@@ -10,12 +10,16 @@ import { OkResponse } from '../../utils/response/OkResponse'
 import { CreatedResponse } from '../../utils/response/CreateResponse'
 import { FilterParams } from '../../common/filter.params'
 import AppError from '../../utils/error/AppError'
-import { WhereCondition } from '../../core/ports/RepositoryOptions'
+import {
+  IncludeConfig,
+  WhereCondition
+} from '../../core/ports/RepositoryOptions'
 import { RatingService } from '../rating/rating.service'
 import HttpRequest from '../../common/interfaces/HttpRequest'
 import { UpdateMangaDto } from './dto/update-manga.dto'
 import { CreateMangaDto } from './dto/create-manga.dto'
 import { PermissionsService } from '../permission/permissions.service'
+import { viewerKey } from '../../core/cache/cacheKey'
 
 const FORBIDDEN_MESSAGE = 'غير مسموح لك بالقيام بهذا الإجراء'
 
@@ -61,6 +65,26 @@ export class MangaController extends BaseController<IManga, MangaService> {
       pagination.offset,
       pagination.limit,
       total
+    ).send()
+  })
+
+  findOneBySlug = catchAsync(async (req, res, next) => {
+    const { slug } = req.params
+
+    const include: IncludeConfig<IManga> = res.locals.include ?? {}
+
+    const manga = await this.service.readOneBySlug(slug, { include })
+
+    if (!manga)
+      return next(
+        new AppError(`لم يتم العثور على العنصر المرتبط بـslug: ${slug}`, 404)
+      )
+
+    const counted = await this.service.countView(manga.id, viewerKey(req))
+
+    new OkResponse(
+      res,
+      counted ? { ...manga, views: (manga.views ?? 0) + 1 } : manga
     ).send()
   })
 

@@ -6,6 +6,7 @@ import { ratingRepository, ratingService } from '../rating/rating.module'
 import { permissionService } from '../permission/permission.module'
 import { MangaController } from './manga.controller'
 import { MangaService } from './manga.service'
+import { viewCounter } from '../../config/cache'
 
 const {
   repository: mangaRepository,
@@ -18,6 +19,7 @@ const {
     ratingRepository,
     mangaBookmarkRepository,
     mangaFavoriteRepository,
+    viewCounter,
     ormModule
   ]
 })

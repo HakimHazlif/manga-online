@@ -33,6 +33,7 @@ import {
   writeTempCover
 } from './utils/cover.file'
 import { ICategoryManga } from '../category/categoryManga.interface'
+import { ViewCounter } from '../../core/cache/viewCounter'
 
 // TODO: imporve filter of query parameters, pass a callback. use explicity instead of implicity
 
@@ -44,6 +45,7 @@ export class MangaService extends BaseService<IManga> {
     private readonly ratingRepository: IBaseRepository<IRating>,
     private readonly bookmarkRepository: IBaseRepository<IMangaBookmark>,
     private readonly favoriteRepository: IBaseRepository<IMangaFavorite>,
+    private readonly viewCounter: ViewCounter,
     private readonly ormModule: OrmModule
   ) {
     const selectManga: SelectConfig<IManga> = {
@@ -546,6 +548,19 @@ export class MangaService extends BaseService<IManga> {
         where: { id: manga.id },
         data: { cover: false }
       })
+    }
+  }
+
+  async countView(id: string, viewer: string): Promise<Boolean> {
+    if (!(await this.viewCounter.shouldCount(`manga:${id}`, viewer)))
+      return false
+
+    try {
+      await this.incrementBy({ where: { id }, field: 'views', value: 1 })
+      return true
+    } catch (error) {
+      console.error('[views] could not increment the chapter views', error)
+      return false
     }
   }
 }
