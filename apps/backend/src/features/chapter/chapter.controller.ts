@@ -134,20 +134,15 @@ export class ChapterController extends BaseController<
     const { mangaId } = res.locals
     const { chapterSlug } = req.params
 
-    let chapter = await this.service.findBySlug(chapterSlug, mangaId)
+    const chapter = await this.service.findBySlug(chapterSlug, mangaId)
 
-    try {
-      await this.service.incrementBy({
-        where: { slug: chapterSlug },
-        field: 'views',
-        value: 1
-      })
-      chapter = { ...chapter, views: chapter.views! + 1 }
-    } catch {
-      // silent error
-    }
+    // Counted by id: chapter slugs repeat across manga
+    const counted = await this.service.countView(chapter.id, viewerKey(req))
 
-    new OkResponse(res, chapter).send()
+    new OkResponse(
+      res,
+      counted ? { ...chapter, views: (chapter.views ?? 0) + 1 } : chapter
+    ).send()
   })
 
   // Use polymorphism principle to create this middleware in other controllers according to their needs.
