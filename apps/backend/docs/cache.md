@@ -276,6 +276,8 @@ The default model selection is part of the options, so it is part of the key.
 
 A feature that counts views does it in its own service method, with `incrementBy` (an atomic increment through `IBaseRepository.increment`). The chapter is the reference:
 
+Both public chapter reads count through `countView`: `GET /chapters/:id` (`findOneById`, shown below) and the reader route `GET /manga/slug/:slug/chapters/:chapterSlug` (`getBySlug`). They share one key per chapter, so a viewer who calls both within the hour counts once. Always increment by `id`: a chapter `slug` is only unique inside its manga, and `increment` updates every row that matches its `where`.
+
 ```ts
 // ChapterController.findOneById
 const result = await this.service.readOneBy({ where: { id } /* ... */ })
