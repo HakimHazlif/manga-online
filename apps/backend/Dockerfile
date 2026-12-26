@@ -24,12 +24,12 @@ COPY apps/frontend/package.json apps/frontend/
 # All backend dependencies. The root "prepare" script builds packages/contracts, so its sources must be present.
 FROM manifests AS deps
 COPY packages/contracts packages/contracts
-RUN --mount=type=cache,target=/root/.npm npm ci -w backend -w @manga-online/contracts
+RUN --mount=type=cache,target=/root/.npm npm ci -w manga-online-backend -w @manga-online/contracts
 
 # Runtime dependencies only. Scripts are skipped (the contracts build needs typescript); bcrypt, the only package here that compiles or fetches a native binary on install, is rebuilt explicitly. The contracts dist is copied from the build stage.
 FROM manifests AS prod-deps
 RUN --mount=type=cache,target=/root/.npm \
-    npm ci --omit=dev --ignore-scripts -w backend -w @manga-online/contracts \
+    npm ci --omit=dev --ignore-scripts -w manga-online-backend -w @manga-online/contracts \
  && npm rebuild bcrypt \
  && mkdir -p apps/backend/node_modules
 
